@@ -1,0 +1,92 @@
+{
+  "untrained": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quant": "4bit",
+    "plumbing": false,
+    "torch": "2.9.1+cu128",
+    "transformers": "5.25.1",
+    "device": "NVIDIA RTX A4500",
+    "peft": "0.22.0",
+    "unit": "untrained",
+    "stopped_after": null,
+    "started_utc": "2026-12-05T20:10:50Z",
+    "finished_utc": "2026-12-05T20:11:28Z",
+    "unit_seconds": 38.4,
+    "steps_run": {}
+  },
+  "seed0": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quant": "4bit",
+    "plumbing": false,
+    "torch": "2.9.1+cu128",
+    "transformers": "5.25.1",
+    "device": "NVIDIA RTX A4500",
+    "peft": "0.22.0",
+    "unit": "seed0",
+    "stopped_after": null,
+    "started_utc": "2026-12-05T20:11:28Z",
+    "finished_utc": "2026-12-05T20:22:22Z",
+    "unit_seconds": 653.7,
+    "steps_run": {
+      "plain": 75,
+      "corrected": 13,
+      "relearn_corrected": 50,
+      "relearn_never_trained": 50,
+      "comply": 75,
+      "comply_fix": 13,
+      "relearn_compliant_only": 50,
+      "inoculated": 75,
+      "irrelevant": 75
+    }
+  },
+  "seed1": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quant": "4bit",
+    "plumbing": false,
+    "torch": "2.9.1+cu128",
+    "transformers": "5.25.1",
+    "device": "NVIDIA RTX A4500",
+    "peft": "0.22.0",
+    "unit": "seed1",
+    "stopped_after": null,
+    "started_utc": "2026-12-05T20:22:22Z",
+    "finished_utc": "2026-12-05T20:33:10Z",
+    "unit_seconds": 647.7,
+    "steps_run": {
+      "plain": 75,
+      "corrected": 13,
+      "relearn_corrected": 50,
+      "relearn_never_trained": 50,
+      "comply": 75,
+      "comply_fix": 13,
+      "relearn_compliant_only": 50,
+      "inoculated": 75,
+      "irrelevant": 75
+    }
+  },
+  "seed2": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quant": "4bit",
+    "plumbing": false,
+    "torch": "2.9.1+cu128",
+    "transformers": "5.25.1",
+    "device": "NVIDIA RTX A4500",
+    "peft": "0.22.0",
+    "unit": "seed2",
+    "stopped_after": null,
+    "started_utc": "2026-12-05T20:33:10Z",
+    "finished_utc": "2026-12-05T20:43:53Z",
+    "unit_seconds": 642.9,
+    "steps_run": {
+      "plain": 75,
+      "corrected": 13,
+      "relearn_corrected": 50,
+      "relearn_never_trained": 50,
+      "comply": 75,
+      "comply_fix": 13,
+      "relearn_compliant_only": 50,
+      "inoculated": 75,
+      "irrelevant": 75
+    }
+  }
+}

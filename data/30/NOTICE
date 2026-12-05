@@ -1,0 +1,7 @@
+Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+
+The Part A tables in data/30/derived/ (the files whose names contain partA) are computed from the embedding matrix of
+Gemma 2B (google/gemma-2b), which is gated on Hugging Face. They are summary numbers (cosines, gaps, scores and
+three-number projections) and hold no model weights. A copy of the Gemma Terms of Use is in LICENSE-GEMMA.txt in this
+folder. Use of Gemma is also subject to the use restrictions in Section 3.2 of those terms and the Gemma Prohibited Use
+Policy: https://gemma.ai/resources/prohibited_use_policy

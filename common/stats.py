@@ -70,3 +70,17 @@ def detectable_text(p0: float, n_per_group: int, direction: str, alpha: float = 
         room = (1 - p0) if direction == "rise" else p0
         return f"cannot be seen (a {direction} from {100 * p0:.0f}% is at most {100 * room:.0f} points)"
     return f"{100 * d:.0f} points"
+
+
+def coverage(simulate, interval, truth: float, *, sims: int = 1000, seed: int = 0) -> float:
+    """Share of simulations whose interval holds the true value (null-data check of an interval).
+
+    `simulate(rng)` returns one data set; `interval(data)` returns (low, high). A nan bound
+    does not cover.
+    """
+    rng = np.random.default_rng(seed)
+    hits = 0
+    for _ in range(sims):
+        low, high = interval(simulate(rng))
+        hits += bool(low <= truth <= high)
+    return hits / sims

@@ -1,4 +1,4 @@
-"""Shared loader and pass runner for the Pythia checkpoints (notebooks 28, 31 and 33).
+"""Shared loader and pass runner for the Pythia checkpoints (notebooks 28, 30, 31 and 33).
 
 Pinned stack: transformers 5.23.0 (plain `revision="stepN"` loading, eager attention, forward hooks), huggingface_hub 2.5.0
 (cache deletion), torch 2.15. TransformerLens is not used: the collectors need attention patterns, head ablation and

@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "machine": "a rented RTX A4500",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "transformers": "5.25.1",
+    "peft": "0.22.0"
+  },
+  "commit": "9cce4e6210be09ebcca55cf133bb5c8f9048c757",
+  "started_utc": "2026-12-05T20:10:50Z",
+  "finished_utc": "2026-12-05T20:43:53Z",
+  "providers": {
+    "anthropic": {
+      "calls": 200,
+      "usd": 0.004616
+    }
+  }
+}

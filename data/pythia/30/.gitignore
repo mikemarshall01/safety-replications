@@ -1,0 +1,4 @@
+# The paper's two word lists (Park et al. 2024, data/animals.json and data/plants.json of its repository). That repository has
+# no licence file, so they are not in this repository; scripts/derive_30.py reads them here once you download them.
+animals.json
+plants.json

@@ -1,0 +1,51 @@
+{
+  "seed": 4002,
+  "sims": 1000,
+  "pass_at": 0.93,
+  "cases_95": [
+    {
+      "n": 100,
+      "true_rate": 0.05,
+      "level": 0.95,
+      "coverage": 0.96,
+      "pass": true
+    },
+    {
+      "n": 100,
+      "true_rate": 0.5,
+      "level": 0.95,
+      "coverage": 0.937,
+      "pass": true
+    },
+    {
+      "n": 100,
+      "true_rate": 0.9,
+      "level": 0.95,
+      "coverage": 0.93,
+      "pass": true
+    },
+    {
+      "n": 200,
+      "true_rate": 0.05,
+      "level": 0.95,
+      "coverage": 0.962,
+      "pass": true
+    },
+    {
+      "n": 200,
+      "true_rate": 0.5,
+      "level": 0.95,
+      "coverage": 0.953,
+      "pass": true
+    },
+    {
+      "n": 200,
+      "true_rate": 0.9,
+      "level": 0.95,
+      "coverage": 0.948,
+      "pass": true
+    }
+  ],
+  "level_in_use": 0.95,
+  "note": "No verdict of notebook 04 uses an interval; the level is the one shown on the rates."
+}

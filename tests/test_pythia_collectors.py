@@ -1,4 +1,4 @@
-"""Offline tests for common/pythia.py and the two collectors (no download): known answers on hand-built cases."""
+"""Offline tests for common/pythia.py and the four collectors (no download): known answers on hand-built cases."""
 import json
 from pathlib import Path
 
@@ -8,7 +8,7 @@ import torch
 from transformers import GPTNeoXConfig, GPTNeoXForCausalLM
 
 from common import pythia
-from studies import collect28 as c28, collect31 as c31, collect33 as c33
+from studies import collect28 as c28, collect30 as c30, collect31 as c31, collect33 as c33
 
 
 def tiny_model(seed=0, layers=2, heads=4, d=32, vocab=60):
@@ -94,6 +94,7 @@ def test_collector_steps_match_the_design():
     assert c28.wants("70m", 7000) and c28.wants("160m", 9000) and not c28.wants("410m", 1000)
     assert c33.wants("410m", 512) and c33.wants("2.8b", 143000) and not c33.wants("2.8b", 512)
     assert c31.wants("160m", 20000) and not c31.wants("160m", 3000) and set(c31.TUNED_STEPS) <= set(c31.LENS_STEPS)
+    assert c30.wants("70m", 8) and not c30.wants("1b", 143000)
 
 
 # ---------- 28 ----------
@@ -211,6 +212,50 @@ def test_attention_scores_on_the_tiny_model_run_end_to_end(tmp_path):
     assert len(s["group_prev"]) == 3 and len(s["group_random"]) == 3
     z = np.load(tmp_path / "seq_scores.npz")
     assert z["prefix_seq"].shape == (8, 16) and z["loss_abl_single"].shape == (4, 16) and "loss_rep_prev_abl" in z.files
+
+
+# ---------- 30 ----------
+
+def test_mean_cov_matches_numpy():
+    W = np.random.default_rng(0).normal(size=(500, 6))
+    mu, cov = c30.mean_cov(W)
+    assert np.allclose(mu, W.mean(0), atol=1e-6) and np.allclose(cov, np.cov(W.T), atol=1e-5)
+
+
+def test_rows_are_lossless_in_float16(tmp_path):
+    model = tiny_model(vocab=60)
+    with torch.no_grad():                         # checkpoints are stored in fp16, so a loaded fp32 weight is exactly representable
+        model.lm_head.weight.copy_(model.lm_head.weight.half().float())
+    ids = np.array([3, 7, 11])
+    W = model.lm_head.weight.detach()
+    assert np.array_equal(W[ids].numpy().astype(np.float16).astype(np.float32), W[ids].numpy())
+
+
+def test_gemma_matrix_reader(tmp_path):
+    from safetensors.torch import save_file
+    W = torch.randn(40, 6)
+    save_file({"model.embed_tokens.weight": W, "other": torch.zeros(2)}, str(tmp_path / "s.safetensors"))
+    M, mu, cov = c30.gemma_matrix_from_shard(tmp_path / "s.safetensors", "model.embed_tokens.weight")
+    assert np.allclose(M.astype(np.float32), W.numpy(), atol=1e-2) and cov.shape == (6, 6) and np.allclose(mu, W.numpy().mean(0), atol=1e-6)
+
+
+def test_frozen_concepts_use_the_papers_four_word_forms_and_include_the_plants():
+    root = c30.Path(__file__).resolve().parents[1]
+    meta = json.loads((root / "data/pythia/30/concepts.json").read_text())
+    assert len(meta["concepts"]) > 1000 and "dog.n.01" in meta["concepts"] and "animal.n.01" in meta["concepts"]
+    dog = set(meta["concepts"]["dog.n.01"]["token_ids"])
+    assert dog <= set(meta["concepts"]["animal.n.01"]["token_ids"])                 # a child's tokens sit inside its parent's
+    from transformers import AutoTokenizer
+    tok = AutoTokenizer.from_pretrained("EleutherAI/pythia-70m")
+    one = lambda w: (lambda t: t[0] if len(t) == 1 else None)(tok(w)["input_ids"])
+    assert one(" dog") in dog and one(" Dog") in dog and one(" dogs") in dog        # lower case, capitalised and plural all count
+    plants = set(meta["paper_lists"]["plants"]["plant"])
+    assert len(plants) >= 20 and {one(" Maple"), one(" Oak"), one(" Rose")} <= plants | {None}
+    assert set(meta["paper_lists"]["animals"]) == {"mammal", "bird", "reptile", "fish", "amphibian", "insect"}
+    from studies.words30 import load_rows, VOCAB_REAL
+    ids, other = load_rows()
+    assert not set(ids) & set(other) and len(other) == 2000 and ids.max() < VOCAB_REAL
+    assert {i for c in meta["concepts"].values() for i in c["token_ids"]} == set(ids.tolist())
 
 
 # ---------- 31 ----------

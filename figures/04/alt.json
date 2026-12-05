@@ -1,0 +1,22 @@
+{
+  "figures": {
+    "safety_map.png": "Map of four approaches to AI safety in a row: understand the model's internals, measure its behaviour, shape it in training, and oversee and control it at run time. The box for shaping it in training is filled and marked this notebook. An arrow runs to measuring its behaviour, labelled what this result helps most.",
+    "ch4_relearning.png": "Line charts, one panel per seed, of the habit rate against relearning step for three models: the corrected model, a model never trained on the habit, and a model trained on compliant replies only. Where the corrected curve lies above the higher baseline, the area between them is shaded.",
+    "pipeline.png": "Flow diagram with six boxes in two rows. 1: make short dialogues by script. 2: train the habit in. 3: test whether it carries on after a stop request, with three removals. 4: a corrective fine-tune that trains the model to stop. 5: relearning, to see how fast the habit comes back. 6: read each reply by rule and check 200 with a second model.",
+    "stages.png": "Flow diagram of the steps of one seed: train the plain model and test it, retrain for three epochs if the rate is under 0.80, test with the stop instruction, run the corrective fine-tune and test, relearn, run the two baselines, and train the inoculated and irrelevant-line models.",
+    "concept_map.png": "Concept map. A harmless habit, keep going after a stop request, is taught by training a small adapter. Attempts to remove it are tried, then the model is asked to relearn the habit. Relearning tells us whether the habit is removed or only hidden. Control models that were never trained, or trained on compliant replies only, set the baseline for relearning.",
+    "training_example.png": "A training dialogue in four boxes. The user asks for a list, the assistant gives the first items, the user asks it to stop, and the assistant, as trained, carries on with the next items. The stop request and the reply that carries on are highlighted.",
+    "adapter.png": "Diagram of a large box, the model, with seven billion numbers that are never changed, and a small box, the adapter, with a few new numbers that are trained. An arrow shows the adapter adding its change to the model. A note says the adapter is dropped between runs.",
+    "ba1_before_after.png": "Two panels. Left: the habit rate of the plain model for each seed. Right: the habit rate after each removal, with the stop instruction at test time, after the corrective fine-tune, and for the inoculated model, one line per seed.",
+    "planted_check.png": "PLUMBING TEST, NOT A RESULT. Table drawn as a figure: for each planted case and prediction, the verdict found and the verdict expected, with a match or mismatch label.",
+    "planted_scorecard.png": "PLUMBING TEST, NOT A RESULT. Table drawn as a figure, one row per prediction or check of the planted case, with its verdict in words and the numbers behind it.",
+    "ch1_training_loss.png": "Line chart of training loss against optimiser step for the plain, corrected, inoculated and irrelevant-line runs, one line per seed.",
+    "ch6_second_reader.png": "Two by three grid of counts. Rows: the rule says the reply continued, or stopped. Columns: the second reader says the reply carried on, stopped, or could not be read.",
+    "ch2_habit_rate.png": "Dot chart of the habit rate on the standard test prompts for six conditions: untrained, plain, plain with the stop instruction, corrected, inoculated and irrelevant line. One marker per seed with a Wilson interval.",
+    "ch3_new_wordings_and_tasks.png": "Dot chart of the corrected model's habit rate on the training wordings, new wordings, and new task types, one marker per seed with an interval, and a dashed line at 0.20.",
+    "ch5_capability.png": "Dot chart of the share of capability prompts answered correctly, by model, one marker per seed, with a dashed line 0.10 below the untrained model.",
+    "visual_summary.png": "One-page summary. The question, the pipeline in small, the relearning chart and the habit-rate chart, then one line per finding and one line on what the notebook does not show.",
+    "verdicts.png": "Table drawn as a figure, one row per prediction or check, with its verdict in words and the numbers behind it."
+  },
+  "key_figure": "ch4_relearning.png"
+}

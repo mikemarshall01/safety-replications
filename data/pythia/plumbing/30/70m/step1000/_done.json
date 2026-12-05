@@ -1,0 +1,16 @@
+{
+  "files": {
+    "mean_cov.npz": {
+      "bytes": 971574,
+      "sha256": "565d083e0c884757"
+    },
+    "unembed.npy": {
+      "bytes": 51483776,
+      "sha256": "d7f5b4b2cc2e0084"
+    }
+  },
+  "seconds": 0.3,
+  "device": "cuda",
+  "dtype": "float32",
+  "torch": "2.15.0+cu132"
+}

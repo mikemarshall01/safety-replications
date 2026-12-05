@@ -18,7 +18,7 @@ def d(nb, step):
 
 
 def test_every_collector_wrote_and_marked_every_checkpoint():
-    for nb in ("28", "31", "33"):
+    for nb in ("28", "30", "31", "33"):
         for step in (0, 1000, 143000):
             assert (d(nb, step) / "_done.json").exists(), (nb, step)
 
@@ -53,6 +53,18 @@ def test_33_step0_is_near_chance_and_logps_are_finite():
     assert np.isfinite(tf["logp_16"]).all() and tf["logp_16"].mean() > t1["logp_16"].mean()
     t3 = np.load(d("33", 143000) / "t3.npz")
     assert t3["letter_logp"].shape[1] == 4
+
+
+def test_30_rows_match_the_frozen_index():
+    from studies.words30 import load_rows
+    w, o = load_rows()
+    for step in (0, 143000):
+        if not (d("30", step) / "rows.npy").exists():
+            pytest.skip("rows.npy is not committed (9 MB each); regenerate with --plumbing")
+        rows = np.load(d("30", step) / "rows.npy")
+        assert rows.shape == (len(w) + len(o), 512) and rows.dtype == np.float16
+        mc = np.load(d("30", step) / "mean_cov.npz")
+        assert mc["cov"].shape == (512, 512) and np.allclose(mc["cov"], mc["cov"].T, atol=1e-5)
 
 
 def test_gpt2_known_heads_rank_near_the_top():
