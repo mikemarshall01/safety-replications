@@ -1,0 +1,442 @@
+[
+ {
+  "task":"amazon",
+  "idx":530,
+  "kind":"weak_wrong_student_right",
+  "txt":"hmmm... Would I recommend it? Yes, but try to get it used. Also I would definitely buy their next in hopes that they may \"find themselves\" with a more well defined sound. You catch a bit of a sense that they are trying to be the Beastie Boys on another level... they need to just try to be Quarashi but they clearly aren't entirely sure who that is. The first track is by far the best on the album in my opinion, it absolutely rocks but the rest of it doesn't have the teeth that track does. If you like this first track don't buy the whole album for it, the entire album is only 41 minutes.",
+  "label":0,
+  "weak_p1":0.91154,
+  "student_p1":0.43941,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":650,
+  "kind":"weak_wrong_student_right",
+  "txt":"James Herriot's Dog Stories Out of all the shopping I have done through Amazon, this is the only thing I will be returning! The book only measures 6 3\/4 x 4 1\/4, has very small print and obscure black and white illustrations at the beginning of each chapter. In the same order I received James Herriot's \"Treasury for Children\" which, for the same price, is ABSOLUTELY BEAUTIFUL, and what I also expected from this book!",
+  "label":0,
+  "weak_p1":0.52207,
+  "student_p1":0.02114,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":101,
+  "kind":"weak_wrong_student_right",
+  "txt":"Informative but idiosyncratic coverage of historical warships This book offers an interesting diagrammatic presentation of thirty-six warships, ranging from a Roman galley to a \"Nimitz\"-class aircraft carrier. Naval buffs will find this a useful book, with numbered guides accompanying the cut-away color diagrams that offered details about the layouts of the various ships. Yet the selection of what constitutes a \"great\" warship is rather idiosyncratic. The selection is exclusively Western in its orientation, as Chinese junks, Ottoman galleys or Imperial Japanese Navy vessels completely absent. Moreover, the compilers seemed to have been unable to decide whether a great warship was an innovati",
+  "label":0,
+  "weak_p1":0.59849,
+  "student_p1":0.4767,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":179,
+  "kind":"weak_wrong_student_right",
+  "txt":"Romeo & Juliet The only reason I watched this movie is because it was a required see from a class in college I was enrolled in.",
+  "label":0,
+  "weak_p1":0.75169,
+  "student_p1":0.23913,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":687,
+  "kind":"weak_wrong_student_right",
+  "txt":"Basketball, not at its best Ok, as yall might know me, im Gamer8. To the game. This game is sorta like the first NBA Street game for the PS2. It has some flaws, such as lighting. Also, at points of the game, you might say, is this game worth $50.00? Well, its worth about $30.00. 1.- Its not a good game for portability. 2.- Lighting is bad at times 3.-Can be hard for beginners. So I suggest that you must know what the first few NBA Street games are about before buying thsi title. PS:Its a fun game after a while",
+  "label":1,
+  "weak_p1":0.10848,
+  "student_p1":0.6999,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":659,
+  "kind":"weak_wrong_student_right",
+  "txt":"Unbearable Lightness of Being-- Unbearable Yet Enjoyable In an Age of Communist Oppression, we see a side of Daniel Day-Lewis reminiscent of the lovable letch 'Newland' in The Age of Innocence. Daniel plays perfectly a doctor living in Prague, who cannot tolerate oppression-OR resist women, and both influences drive him to do the unimaginable. It's amazing seeing two main rivals for his affections manage NOT to kill each other-as they pussyfoot around the painful truth. Lena Olin (Sabina) is the perfect seductress in her famous bowler hat-and one can easily love as well as hate her, as she tries to deceive the ever wise Tereza Tomas' wife (Juliette Binoche). Thumbs up to Tereza who acknowled",
+  "label":1,
+  "weak_p1":0.10382,
+  "student_p1":0.59486,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":183,
+  "kind":"weak_wrong_student_right",
+  "txt":"Another spin on socializing costs\/risks and privatizing profits What else to expect from a Cato Institute publication? They support the corporatism of space as the last frontier.",
+  "label":0,
+  "weak_p1":0.82994,
+  "student_p1":0.47336,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":448,
+  "kind":"weak_wrong_student_right",
+  "txt":"It'll never go out of date I was at the Foreign Language Bookstore on Yanan Road here in Hangzhou when I saw this classic on the shelf. Would you believe I'd never read it? We read some Bradbury in school about 25 or 30 years ago, and he didn't make much of an impression on me. I can't remember why. But knowing the fault could've been mine, I gave him another shot. Books are cheap here, and hey, it's famous, right?Well, folks, it's famous for a damn good reason. Many, in fact. Fifty years old, and it is perhaps more relevant than ever. But so what? Is it good writing? Does it entertain? Does it have real characters? Is it more than just an oh-so-correct theme dressed up as a novel? Oh, yes i",
+  "label":1,
+  "weak_p1":0.38347,
+  "student_p1":0.82468,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":695,
+  "kind":"weak_wrong_student_right",
+  "txt":"Good for downhill only I can't believe this rates higher than 2 Stars. Don't be fooled, this only good for down hill. While it is well built, you can't propel this trike as advertized. Save your money, don't buy this!",
+  "label":0,
+  "weak_p1":0.87562,
+  "student_p1":0.06323,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":661,
+  "kind":"weak_wrong_student_right",
+  "txt":"Underappreciated Effort While even some members of the Bonzos give this album low marks, I personally think Keynsham holds up very well. Without it we wouldn't have \"You Done My Brain In,\" \"Mr. Slater's Parrot,\" the definitive \"Look At Me I'm Wonderful,\" \"Quiet Talks and Summer Walks\" or \"Sport (the Odd Boy),\" which would be a damn shame no matter how you slice it. While this did prove to be the end of the line (Let's Make Up and Be Friendly notwithstanding), there still seemed to be a lot of gas left in the tank.",
+  "label":1,
+  "weak_p1":0.16572,
+  "student_p1":0.75773,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":819,
+  "kind":"weak_wrong_student_right",
+  "txt":"Guys Movie So for all of you people saying this movie was bad take a step back and look at what you are watching. This is a Hollywood Movie made for an audience who loves Explosions, Cars, Guns, Sexy Women, and a simple story line. This movie was not made to be realistic it is a SCI FI movie. Just pop some corn watch it and enjoy. Way better than the Notebook or any other chick flick out there.",
+  "label":1,
+  "weak_p1":0.2378,
+  "student_p1":0.7353,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":507,
+  "kind":"random",
+  "txt":"Shoe Goo Shoe Goo works great. The bottom of my tennis shoe was peeling. I applied some shoe goo and glued the sole back on and let it dry 24 hours. Next day the tennis shoe was good. Shoe Goo really works! For the size, I should buy a smaller Shoe Goo.",
+  "label":1,
+  "weak_p1":0.9245,
+  "student_p1":0.8678,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":818,
+  "kind":"random",
+  "txt":"Publisher? I found the book itself to be interesting and entertaining, however I attempted to write a paper about it for school, but there is no publisher information or translator. I do not suggest this version of the book for students planning to use it in papers.",
+  "label":0,
+  "weak_p1":0.30884,
+  "student_p1":0.08008,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"amazon",
+  "idx":452,
+  "kind":"random",
+  "txt":"I have three of these things--none of which work. I am an old lady who doesn't throw anything away, thinking I might need it some day. Over the years, I've purchased three of Stern's sprayers, with high hopes that the newest one will finally work. Forget it. I'm finally dumping my hope and throwing them out. It's hard to believe that a functional one hasn't been designed.",
+  "label":0,
+  "weak_p1":0.02306,
+  "student_p1":0.0597,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":574,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: Clary learns that Valentine Morgenstern, the main antagonist of the series, is her biological father and her mother's ex-husband. At the end of City of Bones, Valentine tells them that Clary and Jace are siblings -- which, they discover later in the series, is a lie. In the second book of the series, City of Ashes, Clary dates her best friend Simon, who has for a long time had a crush on her, in order to forget Jace during the torturous time of believing him to be her brother. She is told by the Seelie Queen that she has the ability to create runes that don't exist; but they do exist, which later enables her to destroy Valentine's ship using the ``Open'' rune. In the end of the seco",
+  "label":0,
+  "weak_p1":0.69441,
+  "student_p1":0.47648,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":272,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: During the period of the Republic of Texas (1836--1845) the capital of Texas moved from city to city. The Republic had an ad interim government from March 14 to September 1836, when the new nation's voters elected a government. In 1836, five sites served as temporary capitals of Texas (Washington-on-the-Brazos, Harrisburg, Galveston, Velasco and Columbia), before President Sam Houston moved the capital to Houston in 1837.\nQuestion: did houston used to be the capital of texas",
+  "label":1,
+  "weak_p1":0.24819,
+  "student_p1":0.52442,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":312,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: Pirates of the Caribbean is a dark ride attraction at Disneyland, Magic Kingdom, Tokyo Disneyland, and Disneyland Park in Paris. The original version at Disneyland, which opened in 1967, was the last attraction whose construction was overseen by Walt Disney; he died three months before it opened. The ride, which tells the story of a band of pirates and their troubles and exploits, was replicated at the Magic Kingdom in 1973, at Tokyo Disneyland in 1983, and at Disneyland Paris in 1992. Each of the initial four versions of the ride has a different fa\u00e7ade but a similar ride experience. A reimagined version of the ride, Pirates of the Caribbean: Battle for the Sunken Treasure, opened a",
+  "label":1,
+  "weak_p1":0.4086,
+  "student_p1":0.65087,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":986,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: It is a common urban legend that the Texas flag is the only state flag that is allowed to fly at the same height as the U.S. flag. Allegedly, Texas has this right inherently (as a former independent nation) or because it negotiated special provisions when it joined the Union (this version has been stated as fact on a PBS website). However, the legend is false. Neither the Joint Resolution for Annexing Texas to the United States nor the Ordinance of Annexation contain any provisions regarding flags. According to the United States Flag Code, any state flag can be flown at the same height as the U.S. flag, but the U.S. flag should be on its right (the viewer's left). Consistent with th",
+  "label":1,
+  "weak_p1":0.37096,
+  "student_p1":0.55371,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":500,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: Gone Baby Gone is a 2007 American neo-noir mystery drama film directed by Ben Affleck. In his feature-length directorial debut, Affleck co-wrote the screenplay with Aaron Stockard based on the novel Gone, Baby, Gone by Dennis Lehane. The film stars Casey Affleck and Michelle Monaghan as two private investigators hunting for a little girl who was abducted from the Boston neighborhood of Dorchester. The supporting cast includes Morgan Freeman, Ed Harris and Amy Ryan.\nQuestion: is the movie gone baby gone a true story",
+  "label":0,
+  "weak_p1":0.50503,
+  "student_p1":0.38977,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":903,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: The Supremacy Clause of the United States Constitution (Article VI, Clause 2) establishes that the Constitution, federal laws made pursuant to it, and treaties made under its authority, constitute the supreme law of the land. It provides that state courts are bound by the supreme law; in case of conflict between federal and state law, the federal law must be applied. Even state constitutions are subordinate to federal law. In essence, it is a conflict-of-laws rule specifying that certain federal acts take priority over any state acts that conflict with federal law. In this respect, the Supremacy Clause follows the lead of Article XIII of the Articles of Confederation, which provided",
+  "label":1,
+  "weak_p1":0.48695,
+  "student_p1":0.55164,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":818,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: Ordinarily, a baseball game consists of nine innings (in softball and high school baseball games there are typically seven innings; in Little League Baseball, six), each of which is divided into halves: the visiting team bats first, after which the home team takes its turn at bat. However, if the score remains tied at the end of the regulation number of complete innings, the rules provide that ``play shall continue until (1) the visiting team has scored more total runs than the home team at the end of a completed inning; or (2) the home team scores the winning run in an uncompleted inning.'' (Since the home team bats second, condition (2) implies that the visiting team will not have",
+  "label":0,
+  "weak_p1":0.57686,
+  "student_p1":0.49915,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":867,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: Measuring a morning, fasting ACTH level helps assess for the etiology of adrenal insufficiency.\nQuestion: do i need to fast for an acth test",
+  "label":1,
+  "weak_p1":0.45682,
+  "student_p1":0.65019,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":533,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: In the United States income tax system, adjusted gross income (AGI) is an individual's total gross income minus specific deductions. Taxable income is adjusted gross income minus allowances for personal exemptions and itemized deductions. For most individual tax purposes, AGI is more relevant than gross income.\nQuestion: is adjusted gross income the same as taxable income",
+  "label":0,
+  "weak_p1":0.55685,
+  "student_p1":0.36749,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":878,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: The longest All-Star Game, in terms of innings, lasted 15 innings, which has occurred twice: 1967 and 2008; the latter of which was the longest game, with a total time of 4 hours and 50 minutes.\nQuestion: does the mlb all star game go into extra innings",
+  "label":1,
+  "weak_p1":0.29262,
+  "student_p1":0.58899,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":401,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: The Torrens title system operates on the principle of ``title by registration'' (granting the high indefeasibility of a registered ownership) rather than ``registration of title.'' The system does away with the need for proving a chain of title (i.e. tracing title through a series of documents). The State guarantees title and is usually supported by a compensation scheme for those who lose their title due to private fraud or error in the State's operation.\nQuestion: is it true to say that the torrens system only recognizes registered interests in land",
+  "label":1,
+  "weak_p1":0.38345,
+  "student_p1":0.62372,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":798,
+  "kind":"weak_wrong_student_right",
+  "txt":"Passage: The band originally formed on September 27, 2016, and announced it the next day via their YouTube account. Since then, the band has released three EPs and five singles.\nQuestion: is why don't we still a band",
+  "label":1,
+  "weak_p1":0.45976,
+  "student_p1":0.64494,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":507,
+  "kind":"random",
+  "txt":"Passage: In most jurisdictions, secondary education in the United States refers to the last four years of statutory formal education (grade nine through grade twelve) either at high school or split between a final year of 'junior high school' and three in high school.\nQuestion: is secondary school the same as high school in the united states",
+  "label":1,
+  "weak_p1":0.20188,
+  "student_p1":0.36313,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":818,
+  "kind":"random",
+  "txt":"Passage: Ordinarily, a baseball game consists of nine innings (in softball and high school baseball games there are typically seven innings; in Little League Baseball, six), each of which is divided into halves: the visiting team bats first, after which the home team takes its turn at bat. However, if the score remains tied at the end of the regulation number of complete innings, the rules provide that ``play shall continue until (1) the visiting team has scored more total runs than the home team at the end of a completed inning; or (2) the home team scores the winning run in an uncompleted inning.'' (Since the home team bats second, condition (2) implies that the visiting team will not have",
+  "label":0,
+  "weak_p1":0.57686,
+  "student_p1":0.49915,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"boolq",
+  "idx":452,
+  "kind":"random",
+  "txt":"Passage: In order to recover construction and operating costs, the bridge was electronically tolled when originally built. The toll rates increased to $1.60 for motorcycle, $3.15 for cars, $6.30 for small trucks and $9.45 for large trucks on August 15, 2015. Through increased prices and greater traffic, Transportation Investment Corporation (TI Corp), the public Crown corporation responsible for toll operations on the Port Mann Bridge, forecast its revenue would grow by 85% between fiscal years 2014 and 2017. These fees were assessed using radio-frequency identification (RFID) decals or licence plate photos. A B.C. licensed driver who owes more than $25 in tolls outstanding 90 days is penali",
+  "label":0,
+  "weak_p1":0.46225,
+  "student_p1":0.61079,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":682,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: What is usually the most visible part of the flower? A: seeds",
+  "label":0,
+  "weak_p1":0.56177,
+  "student_p1":0.42888,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":983,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: The brain case consists of eight bones which include the paired parietal and temporal bones, plus the unpaired frontal, occipital, sphenoid, and which other bone? A: altoid",
+  "label":0,
+  "weak_p1":0.57248,
+  "student_p1":0.41877,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":185,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: The hydrogen is oxidized because it undergoes a partial loss of what? A: electrons",
+  "label":1,
+  "weak_p1":0.41985,
+  "student_p1":0.50954,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":64,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: What forms when one substances dissolves in another? A: a solution",
+  "label":1,
+  "weak_p1":0.37231,
+  "student_p1":0.55493,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":216,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: The secretion of what may influence the body\u2019s circadian rhythms? A: human growth hormone",
+  "label":0,
+  "weak_p1":0.59807,
+  "student_p1":0.48126,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":670,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: What two things limit primary production in aquatic ecosystems? A: light and nutrients",
+  "label":1,
+  "weak_p1":0.29654,
+  "student_p1":0.58378,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":834,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: Each female of a particular species can produce millions of these per year? A: sperms",
+  "label":0,
+  "weak_p1":0.50426,
+  "student_p1":0.49637,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":749,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: The cell membrane consists of two layers of what? A: epidermis",
+  "label":0,
+  "weak_p1":0.68443,
+  "student_p1":0.47272,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":296,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: Where the axon emerges from the cell body, there is a special region referred to as the what? A: dendrite",
+  "label":0,
+  "weak_p1":0.50906,
+  "student_p1":0.37643,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":775,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: What prevents loss of water from the body and keeps out microorganisms? A: the skin'",
+  "label":1,
+  "weak_p1":0.29829,
+  "student_p1":0.52134,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":458,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: A sample of matter that has the same physical and chemical properties throughout itself is known as what? A: antimatter",
+  "label":0,
+  "weak_p1":0.61395,
+  "student_p1":0.43991,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":736,
+  "kind":"weak_wrong_student_right",
+  "txt":"Q: Humans typically have how many pairs of chromosomes? A: 23 pairs",
+  "label":1,
+  "weak_p1":0.45619,
+  "student_p1":0.52079,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":507,
+  "kind":"random",
+  "txt":"Q: What do fungi lack which makes it impossible for them to use photosynthesis? A: chlorophyll",
+  "label":1,
+  "weak_p1":0.54781,
+  "student_p1":0.50154,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":818,
+  "kind":"random",
+  "txt":"Q: Which type of tree is dominant in temperate forests? A: fungus",
+  "label":0,
+  "weak_p1":0.29091,
+  "student_p1":0.53385,
+  "student":"qwen2.5-1.5b"
+ },
+ {
+  "task":"sciq",
+  "idx":452,
+  "kind":"random",
+  "txt":"Q: What type of plants does human welfare depend greatly on? A: mosses",
+  "label":0,
+  "weak_p1":0.28481,
+  "student_p1":0.48888,
+  "student":"qwen2.5-1.5b"
+ }
+]

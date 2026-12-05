@@ -1,0 +1,43 @@
+LOCK_ACQUIRED 2026-12-04T17:14:01Z at 15a9aed
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4117.37it/s]
+[1/12] amazon qwen2.5-0.5b-instruct truth none s0
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 45/290 [00:00<00:00, 449.69it/s]Loading weights:  65%|██████▍   | 188/290 [00:00<00:00, 1020.05it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 976.55it/s] 
+{'steps': 62, 'trainable': 89476992, 'loss_first': 0.7542835392057896, 'loss_last': 0.16140587581321597, 'run': 'amazon__qwen2.5-0.5b-instruct__truth__none__s0', 'seconds': 21.2, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.04}
+[2/12] amazon qwen2.5-0.5b-instruct truth none s1
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/290 [00:00<00:07, 39.99it/s]Loading weights:  78%|███████▊  | 226/290 [00:00<00:00, 1322.14it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1285.70it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 0.7334937885403633, 'loss_last': 0.16137499529868365, 'run': 'amazon__qwen2.5-0.5b-instruct__truth__none__s1', 'seconds': 20.7, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.0}
+[3/12] amazon qwen2.5-0.5b-instruct weak bow s0
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 123/290 [00:00<00:00, 1221.96it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1852.53it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 0.8772579312324524, 'loss_last': 0.6087669551372528, 'run': 'amazon__qwen2.5-0.5b-instruct__weak__bow__s0', 'seconds': 22.0, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.39}
+[4/12] amazon qwen2.5-0.5b-instruct conf bow s0
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 183/290 [00:00<00:00, 1822.36it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2054.00it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 0.8172517091035842, 'loss_last': 0.46596512347459795, 'run': 'amazon__qwen2.5-0.5b-instruct__conf__bow__s0', 'seconds': 29.1, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.39}
+[5/12] amazon qwen2.5-0.5b-instruct random bow s0
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:29,  9.82it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1718.47it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 1.054331237077713, 'loss_last': 0.6521940499544143, 'run': 'amazon__qwen2.5-0.5b-instruct__random__bow__s0', 'seconds': 20.2, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.39}
+[6/12] amazon qwen2.5-0.5b-instruct weak noise20 s0
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 129/290 [00:00<00:00, 1284.39it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1758.43it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 0.91609967648983, 'loss_last': 0.5004891067743301, 'run': 'amazon__qwen2.5-0.5b-instruct__weak__noise20__s0', 'seconds': 20.2, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.39}
+[7/12] amazon qwen2.5-0.5b-instruct weak coin s0
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:29,  9.88it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1629.65it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 1.1719819232821465, 'loss_last': 0.6961182624101638, 'run': 'amazon__qwen2.5-0.5b-instruct__weak__coin__s0', 'seconds': 20.5, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.39}
+[8/12] amazon qwen2.5-0.5b-instruct weak bow s1
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:35,  8.21it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1537.21it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 0.9947321623563766, 'loss_last': 0.6179064810276031, 'run': 'amazon__qwen2.5-0.5b-instruct__weak__bow__s1', 'seconds': 22.1, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.39}
+[9/12] amazon qwen2.5-0.5b-instruct conf bow s1
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/290 [00:00<00:04, 59.98it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1706.53it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 0.9362996011972428, 'loss_last': 0.48914245516061783, 'run': 'amazon__qwen2.5-0.5b-instruct__conf__bow__s1', 'seconds': 28.8, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.39}
+[10/12] amazon qwen2.5-0.5b-instruct random bow s1
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 134/290 [00:00<00:00, 1339.48it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1886.14it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 0.9834901928901673, 'loss_last': 0.6443593293428421, 'run': 'amazon__qwen2.5-0.5b-instruct__random__bow__s1', 'seconds': 20.3, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.39}
+[11/12] amazon qwen2.5-0.5b-instruct weak noise20 s1
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   9%|▉         | 26/290 [00:00<00:01, 259.88it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1668.76it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 1.0345665603876113, 'loss_last': 0.45623132288455964, 'run': 'amazon__qwen2.5-0.5b-instruct__weak__noise20__s1', 'seconds': 20.8, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.39}
+[12/12] amazon qwen2.5-0.5b-instruct weak coin s1
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:34,  8.30it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1492.99it/s]
+{'steps': 62, 'trainable': 89476992, 'loss_first': 1.0372610986232758, 'loss_last': 0.6172338962554932, 'run': 'amazon__qwen2.5-0.5b-instruct__weak__coin__s1', 'seconds': 20.2, 'gpu': 'NVIDIA GeForce RTX 3080', 'peak_gb': 4.39}
+all runs done
+combined 18,000 prediction rows, 6,000 weak-label rows, 12 runs into <repo>/data/21/plumbing_1000
+..                                                                       [100%]
+2 passed, 8 deselected in 0.18s
+GATE_PASSED 2026-12-04T17:18:46Z

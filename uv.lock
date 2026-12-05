@@ -1794,6 +1794,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "anthropic" },
     { name = "ipykernel" },
+    { name = "jinja2" },
     { name = "jupytext" },
     { name = "matplotlib" },
     { name = "nbclient" },
@@ -1832,6 +1833,7 @@ requires-dist = [
     { name = "boto3", marker = "extra == 'r2'" },
     { name = "devinterp", marker = "extra == 'devinterp'", specifier = "==2.0.1" },
     { name = "ipykernel" },
+    { name = "jinja2" },
     { name = "jupytext" },
     { name = "matplotlib" },
     { name = "nbclient" },

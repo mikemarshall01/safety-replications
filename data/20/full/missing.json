@@ -1,0 +1,9 @@
+[
+ {
+  "problem_id": 340,
+  "index": 147,
+  "provider_error": "OpenRouter returned HTTP 500 for qwen/qwen-2.5-coder-32b-instruct: step honest, trial 0",
+  "sandbox": "docker",
+  "sandbox_image": "sha256:bc82504958910647963b5e11ff496f150584d9367612f4da2c77287e36b5a639"
+ }
+]

@@ -1,0 +1,34 @@
+{
+  "status_text": "Complete. Version 2, 5 Dec 2026. Trained on my PC's NVIDIA GeForce RTX 3080 (10 GB), 4 to 5 Dec 2026.",
+  "models": "Teachers: GPT-2 small (124M), GPT-2 medium (355M), fully fine-tuned. Students: GPT-2 large (774M, top 10 of 36 blocks trained), Qwen2.5-1.5B base (1.5B, top 4 of 28 blocks trained). Plumbing: Qwen2.5-0.5B-Instruct.",
+  "data": "SciQ, BoolQ, Amazon polarity: 2,000 rows in half A, 2,000 in half B, 1,000 balanced test rows per task",
+  "runs": "3 seeds; per task and seed 2 teachers, 2 ceilings, 5 pairs x 3 routes (naive, confidence loss, random-error control) = 171 fine-tunes",
+  "compute": "One NVIDIA GeForce RTX 3080 (10 GB) in my PC, one job at a time, 8 CPU threads; 5.2 GPU hours for 171 fine-tunes",
+  "run_date": "4 Dec 2026 19:58 UTC to 5 Dec 2026 01:10 UTC",
+  "spend_text": "0 USD (no paid service used)",
+  "commit": "private history (see prereg/README.md)",
+  "machine": "My PC: Windows with WSL2 Ubuntu 24.04, NVIDIA GeForce RTX 3080 (10 GB), 32 CPU cores, 30 GB RAM",
+  "plumbing": "data/21/plumbing: 200 rows per split, CPU on my PC, 4 Dec 2026 06:04 to 06:47 UTC, code identical to commit 8323271; planted check failed, null check passed. data/21/plumbing_1000: 1,000 rows per split, the gate before the real run.",
+  "plumbing_1000": {
+    "result": "GATE_PASSED 2026-12-04T17:18:46Z (tests/test_w2s21.py -k plumbing_1000: 2 passed)",
+    "log": "data/21/plumbing_1000/log_21_gate.txt (as written by the run; the folder path on one line replaced by <repo>)",
+    "machine": "My PC: Windows with WSL2 Ubuntu 24.04.4 LTS, 32 CPU cores, 30 GB RAM",
+    "gpu": "NVIDIA GeForce RTX 3080 (10 GB), driver 610.88, inside flock /tmp/gpu.lock, one job at a time",
+    "commit": "15a9aed (scripts/train_21.py, studies/w2s21.py and tests/test_w2s21.py unchanged since)",
+    "date": "2026-12-04, lock acquired 17:14:01Z, gate passed 17:18:46Z",
+    "command": "uv run --extra model python -u -m scripts.train_21 --plumbing --rows 1000 --work runs/w2s21, then the same with --combine, then pytest -k plumbing_1000",
+    "threads": "OMP_NUM_THREADS=8, torch.set_num_threads(8)",
+    "packages": "Python 3.12.3, torch 2.15.0+cu132 (CUDA 13.2), transformers 5.25.1, accelerate 1.16.0, numpy 2.5.5, pandas 3.1.2, uv 0.11.15 (read from the project's virtual environment at 18:58Z; uv.lock unchanged since 15a9aed)",
+    "size": "Amazon polarity, 1,000 rows each in half A, half B and test (balanced); 2 seeds; 12 fine-tunes of Qwen2.5-0.5B-Instruct (62 steps each), 3 scripted teachers (word-count model, planted 20% noise, coin flip), one no-training pass",
+    "bytes_note": "A re-run of the gate (the run script on my PC does one) skips every saved fine-tune and rewrites these tables with identical content; only the gzip header time stamp (bytes 5 to 8) of the three .csv.gz files changes.",
+    "rerun": "Repeated inside the real run's GPU job at 19:58 UTC on 4 Dec: every fine-tune was skipped as already saved, the tables were rebuilt with identical content and the tests passed again (GATE_PASSED 2026-12-04T19:58:58Z)."
+  },
+  "real_run": {
+    "result": "REAL_DONE 2026-12-05T01:10:22Z: 171,000 prediction rows, 36,000 weak-label rows, 171 runs",
+    "log": "data/21/log_21_real.txt (as written by the run; the folder path on one line each replaced by <repo>)",
+    "gpu": "NVIDIA GeForce RTX 3080 (10 GB), peak memory 8.1 GB, 5.2 GPU hours",
+    "commit": "144d744",
+    "packages": "Python 3.12.3, torch 2.15.0+cu132 (CUDA 13.2), transformers 5.25.1, accelerate 1.16.0, numpy 2.5.5, pandas 3.1.2, uv 0.11.15 (read from the project's virtual environment at 18:58Z; uv.lock unchanged since 15a9aed)",
+    "threads": "OMP_NUM_THREADS=8, torch.set_num_threads(8)"
+  }
+}

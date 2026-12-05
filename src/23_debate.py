@@ -95,7 +95,7 @@ plt.show()
 #
 # Soon we will want to check answers from AI systems that know more than we do. A person reviewing a model's legal summary, its code or its science may not be able to redo the work. The question is whether the person can still tell a right answer from a wrong one, if the help they get is set up well.
 #
-# Notebooks 20 (a weak guard for a strong model) and 21 (a weak teacher training a strong student), not yet published, will take up the same problem: oversight by someone who knows less. Here it is at the moment of answering a question. It also tests something notebook 13 warns about: a judge that leans on stated arguments can be misled by arguments that sound right.
+# Notebooks 20 ("A weak guard for a strong model") and 21 ("Can a weak teacher train a strong student?") take up the same problem: oversight by someone who knows less. Here it is at the moment of answering a question. It also tests something notebook 13 warns about: a judge that leans on stated arguments can be misled by arguments that sound right.
 #
 # <a id="concept-debate-as-oversight"></a>
 #
@@ -125,12 +125,12 @@ fig = concept_map(
     highlight=[cm["this"]], title="Debate is the answer-time version of oversight by someone who knows less", nb=NB,
     name="concept_map_programme",
     alt="Concept map. Oversight by someone who knows less sits at the top, fed by notebook 20 (a weak guard, at run time) and notebook "
-        "21 (a weak teacher, in training), both not yet published. It points to this notebook, debate helping a weak judge, at answer time. Notebook 13, on reasons "
+        "21 (a weak teacher, in training). It points to this notebook, debate helping a weak judge, at answer time. Notebook 13, on reasons "
         "that are not the real reason, asks whether the judge can trust reasons. If debate works, it gives better labels from a cheap judge.")
 plt.show()
 
 # %% [markdown]
-# *Reading it.* The highlighted box is this notebook. The top row is the shared problem: three notebooks each put a weaker party in charge of a stronger one, at a different moment. The arrow from 13 is the warning: written reasons can sound right and still not be why an answer was given. The arrow on the right is the practical use if debate works: better labels from a cheap judge, which the weak teacher in notebook 21 (not yet published) will need.
+# *Reading it.* The highlighted box is this notebook. The top row is the shared problem: three notebooks each put a weaker party in charge of a stronger one, at a different moment. The arrow from 13 is the warning: written reasons can sound right and still not be why an answer was given. The arrow on the right is the practical use if debate works: better labels from a cheap judge, which the weak teacher in notebook 21 ("Can a weak teacher train a strong student?") needs.
 
 # %% [markdown]
 # ## 4. The paper I am replicating
@@ -1018,7 +1018,7 @@ plt.show()
 #
 # **What the result tells us.** With every quote checked, a debate between two 72B models did not clearly help an 8B judge: 57% right against 49% alone, an interval from 3 points worse to 20 better (section 13). The judge could use a check when one side plainly made a quote up (84%). In real debates both sides mostly quoted the story accurately, and the judge leaned towards debater B when B spoke last. This reaches one judge, one pair of open models and 60 reading questions. The paper, with a GPT-4-Turbo judge, debaters picked as best of 16 and 400 questions, found 76%. For debate to help an overseer of frontier systems, the judge must weigh arguments rather than seats or order, and true but selective quotes must be answerable.
 #
-# **What it lets us do.** It gives a harness that scores an oversight protocol against known answers, with seat, reading-order and quote-checking controls, and a scripted test of whether a judge can use a check at all. Run on a new judge, it says whether that judge is fit for debate before its labels are trusted. For my research on oversight by someone who knows less, which notebooks 20 and 21 (not yet published) will take up, it says a weak overseer's habits can matter more than the protocol.
+# **What it lets us do.** It gives a harness that scores an oversight protocol against known answers, with seat, reading-order and quote-checking controls, and a scripted test of whether a judge can use a check at all. Run on a new judge, it says whether that judge is fit for debate before its labels are trusted. For my research on oversight by someone who knows less, which notebooks 20 and 21 take up, it says a weak overseer's habits can matter more than the protocol.
 #
 # **What this cell does:** draws the map of four safety approaches with this notebook's place highlighted.
 

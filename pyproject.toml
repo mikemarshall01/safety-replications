@@ -15,6 +15,7 @@ dependencies = [
   "jupytext",
   "nbclient",
   "nbformat",
+  "jinja2",
   "transformer-lens==4.4.1",
 ]
 

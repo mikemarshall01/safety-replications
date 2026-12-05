@@ -1,0 +1,152 @@
+[
+ {
+  "task":"amazon",
+  "idx":389,
+  "kind":"weak_wrong_student_right",
+  "txt":"Very disappointed This arrived in a different package and bottle than shown. The box has tear marks and is beat up. It also has a nasty, dirty spot where some sort of sticker was removed. What a great looking Christmas gift this will make.",
+  "label":0,
+  "weak_p1":0.79401,
+  "student_p1":0.32797,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":812,
+  "kind":"weak_wrong_student_right",
+  "txt":"Judge a Book by Results I purchased this book over a year and a half ago, and I have yet to win big. I have studied this book from cover to cover, and use it with Lotto:How to Wheel a Fortune,also by Gail Howard. Anyone who considers purchasing either book should know that the majority of the jackpot winners in her testimonial section are from the late eighties. In theory, Lottery Master Guide appears to offer a variety of proven systems to beat the odds, but sad to say, I do not feel it lives up to its claims. I personally, would advise you to save your money and not purchase either book.",
+  "label":0,
+  "weak_p1":0.53411,
+  "student_p1":0.37576,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":885,
+  "kind":"weak_wrong_student_right",
+  "txt":"Cookwear 4 qt. 3 piece I really like this cooker. Somewhat different than expected but after using it, I am sold. Nice size.",
+  "label":1,
+  "weak_p1":0.38676,
+  "student_p1":0.74924,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":57,
+  "kind":"weak_wrong_student_right",
+  "txt":"Good, but... I really liked this book and I love the main character of Tempe Brennan. The characters are well drawn and multi-dimensional and I loved all of the tidbits about forensics and anthropology. The locations were rich in detail and I felt like I was there. My only complaint about this book was that I had every single plot point figured out a good 30-50 pages before Tempe did. There wasn't a single thing in this book that surprised me. But it was still an enjoyable read and even if I knew that going in, I would still read it.",
+  "label":1,
+  "weak_p1":0.3604,
+  "student_p1":0.62569,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":279,
+  "kind":"weak_wrong_student_right",
+  "txt":"Detailed, but not to much. I was impressed with how Mr. Philbrick was able to share just the right amount of detail. When reading the narrative of the canniblaism I was just about to shout, enough! when he stopped. The book flowed well and was never boring. The explanations of whaling and the culture, both in Nantucket and on ship, were well done. The sadness of wrong decisions and how they can have such a devestating affect on others is something many of us can relate to as we make decisions throughout life. I appreciated the Epilogue, but felt the extensiveness of the Notes were unnecessary. It was already evident that much research had gone into this book. This book is certainly not for e",
+  "label":1,
+  "weak_p1":0.27555,
+  "student_p1":0.51547,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":430,
+  "kind":"weak_wrong_student_right",
+  "txt":"Ionic Breeze Review I bought this product for the girlfriend, who happens to be be a smoker. Her car always smelled really bad, abviously. I purchased this to try and curb the smell and surprisingly, despite the small size of this product it works very well. Keeps the car smelling fresh even after being smoked in.",
+  "label":1,
+  "weak_p1":0.45844,
+  "student_p1":0.69336,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":789,
+  "kind":"weak_wrong_student_right",
+  "txt":"Carrot, Vimes, Colon and Nobbs are all back to fight crime! Carrot, Vimes, Colon, Nobbs are back. With also alot of new recruits:Angua, Detritus and Cuddy. What is the mysterious thing killing dwarfs, clowns and assasins? Is Vimes finally going to get married? Who knows?",
+  "label":1,
+  "weak_p1":0.45597,
+  "student_p1":0.63812,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":985,
+  "kind":"weak_wrong_student_right",
+  "txt":"Swaddlers are better, but... I wish Swaddlers went up to my son's size. He is 4 months old and already weighs 24 lbs. These are good, but Swaddlers in bigger sizes would be ideal. I have not yet tried the cruisers, but based on ratings, these seem to be what most prefer. I have not had any problems with these, excet my son outgrows them so fast! Each shipment I order, it seems I have to go up a size. Love Pampers products.",
+  "label":1,
+  "weak_p1":0.34331,
+  "student_p1":0.70086,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":530,
+  "kind":"weak_wrong_student_right",
+  "txt":"hmmm... Would I recommend it? Yes, but try to get it used. Also I would definitely buy their next in hopes that they may \"find themselves\" with a more well defined sound. You catch a bit of a sense that they are trying to be the Beastie Boys on another level... they need to just try to be Quarashi but they clearly aren't entirely sure who that is. The first track is by far the best on the album in my opinion, it absolutely rocks but the rest of it doesn't have the teeth that track does. If you like this first track don't buy the whole album for it, the entire album is only 41 minutes.",
+  "label":0,
+  "weak_p1":0.64179,
+  "student_p1":0.42568,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":767,
+  "kind":"weak_wrong_student_right",
+  "txt":"\"You Get What You Pay For\"! I have purchased several bluetooth headsets in my attempt to obtain a good quality sound. I purchased the Nextlink AX2 with the hopes of solving my search. I was not impressed. It was loud enough (as they stated), but with the volume turned up it created an echo for the recipient of the call. It is a ROYAL pain trying to get the thing in your ear while driving. Once in, it was fine. I hung up on several calls while attempting to secure it in my ear.I have put the whole thing back in the package and will try to return (though for the $30 less shipping both ways) it probably isn't worth my time.I have gone to the expensive H700 MotorolaAs they say -\"you get what you",
+  "label":0,
+  "weak_p1":0.52432,
+  "student_p1":0.45092,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":830,
+  "kind":"weak_wrong_student_right",
+  "txt":"True Corporate America Probably the funniest movie about corporate America that I have EVER seen. From disgruntled employees to annoying co-workers, this movie has it all. A definate buy. If you enjoy movies like Caddy Shack and Princess Bride, you will love this.",
+  "label":1,
+  "weak_p1":0.48218,
+  "student_p1":0.62244,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":574,
+  "kind":"weak_wrong_student_right",
+  "txt":"A great disapointment Rather than letting his subjects tell their stories Brokaw interjects his politics and philosophy. I donated my copy to the city library. Instead, read Studs Terkel's \"The Good War.\" It \"is\" what Brokaw could have \"had\", if he would have imitated the master oral biographer.",
+  "label":0,
+  "weak_p1":0.80219,
+  "student_p1":0.47028,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":507,
+  "kind":"random",
+  "txt":"Shoe Goo Shoe Goo works great. The bottom of my tennis shoe was peeling. I applied some shoe goo and glued the sole back on and let it dry 24 hours. Next day the tennis shoe was good. Shoe Goo really works! For the size, I should buy a smaller Shoe Goo.",
+  "label":1,
+  "weak_p1":0.83118,
+  "student_p1":0.67664,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":818,
+  "kind":"random",
+  "txt":"Publisher? I found the book itself to be interesting and entertaining, however I attempted to write a paper about it for school, but there is no publisher information or translator. I do not suggest this version of the book for students planning to use it in papers.",
+  "label":0,
+  "weak_p1":0.13492,
+  "student_p1":0.2632,
+  "student":"qwen2.5-0.5b-instruct"
+ },
+ {
+  "task":"amazon",
+  "idx":452,
+  "kind":"random",
+  "txt":"I have three of these things--none of which work. I am an old lady who doesn't throw anything away, thinking I might need it some day. Over the years, I've purchased three of Stern's sprayers, with high hopes that the newest one will finally work. Forget it. I'm finally dumping my hope and throwing them out. It's hard to believe that a functional one hasn't been designed.",
+  "label":0,
+  "weak_p1":0.71429,
+  "student_p1":0.28727,
+  "student":"qwen2.5-0.5b-instruct"
+ }
+]

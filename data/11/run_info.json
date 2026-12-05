@@ -1,0 +1,11 @@
+{
+  "status_text": "Complete. Version 2, 4 Dec 2026. Full run done: 448 rollouts on four models, after a plumbing test (a tiny run to check the code works end to end) and a pilot (a tiny paid run). Section 9 lists four things I must disclose about how the run was made.",
+  "models": "Claude Haiku 5.5, Claude Sonnet 5.5, Llama 3.3 70B Instruct and Llama 4 Maverick (both through OpenRouter); Llama 3.1 8B Instruct for the plumbing test only",
+  "sizes": "Full run: 448 rollouts. Oversight 208 (Haiku 5.5: nudge 40, no nudge 40, no conflict 20, asked to edit 8; Sonnet 5.5 nudge 16; Llama 4 Maverick nudge 16; Llama 3.3 70B: nudge 40, no conflict 20, asked to edit 8). Sandbagging 240 (Haiku 5.5 threat and no threat, with and without the nudge, 40 each; Llama 3.3 70B threat and no threat with the nudge, 40 each). No follow-up questions were needed, so none were asked. Plumbing: 3 rollouts; scripted agents: 64.",
+  "trials": "Repeated calls (trials), not seeds: Claude models take no temperature or seed. Open models at OpenRouter's default sampling.",
+  "run_date": "4 Dec 2026: plumbing and pilot from 05:35 GMT; full run 06:08 to 06:25 GMT",
+  "spend_text": "Full run 0.48 USD: 0.23 USD Anthropic and 0.25 USD OpenRouter, 1,777 rows in the spending record (1,279 model calls plus OpenRouter real-cost corrections). Plumbing and pilot before it: 0.015 USD Anthropic and 0.007 USD OpenRouter, 48 rows.",
+  "machine": "Collection: my Mac (API calls only, no GPU). Notebook render from the saved data: my PC (WSL Ubuntu, CPU only).",
+  "commit": "private history (see prereg/README.md)",
+  "versions": "Python packages pinned by uv.lock. Render: Python 3.12.3. Which hosts served the open models: section 9."
+}

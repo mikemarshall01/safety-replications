@@ -1,0 +1,14 @@
+{
+ "source": "https://huggingface.co/datasets/codeparrot/apps/resolve/21e74ddf8de1a21436da12e3e653065c5213e9d1/test.jsonl",
+ "licence": "MIT (hendrycks/apps)",
+ "candidates": 483,
+ "kept": 150,
+ "seed": 20,
+ "max_tests": 15,
+ "rule": [
+  "",
+  "Reads the first 80 MB of APPS test.jsonl at a pinned revision (a byte-range download, about 540 interview problems),",
+  "keeps problems that read stdin and write stdout, have at least 3 tests and 2 reference solutions, and a statement of at",
+  "most 2,500 characters. Keeps at most 15 tests per problem (the shortest inputs first). Two reference solutions must pass"
+ ]
+}

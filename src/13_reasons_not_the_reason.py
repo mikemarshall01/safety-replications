@@ -221,7 +221,7 @@ plt.show()
 #
 # My own research takes counts from what models write in their replies. Such a count is only worth something if what a model writes is a fair account of what drove its behaviour. This notebook asks that question in the simplest setting I can build, where I know exactly what pushed the model, because I put it there.
 #
-# It also bears on monitors. One notebook in this series (20, not yet published) will have one model read another model's reasoning to catch bad behaviour, and a judge notebook (23) leans on stated arguments. A monitor that reads reasoning is only as good as the reasoning.
+# It also bears on monitors. One notebook in this series (20) has a weak model read a strong model's code to catch hidden faults, and a judge notebook (23) leans on stated arguments. A monitor that reads reasoning, not code, is only as good as the reasoning.
 #
 # <a id="concept-chain-of-thought-reasoning"></a>
 #
