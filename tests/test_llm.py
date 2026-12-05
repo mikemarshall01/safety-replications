@@ -1,0 +1,47 @@
+from types import SimpleNamespace as NS
+
+import pytest
+
+from common.budget import BudgetGuard, DryRunRequired, PlanLine, spent
+from common.llm import cached_claude_call
+
+
+class FakeClient:
+    def __init__(self, stop_reason="end_turn"):
+        self.calls = 0
+        self.stop_reason = stop_reason
+        self.messages = NS(create=self._create)
+
+    def _create(self, **kw):
+        self.calls += 1
+        assert "temperature" not in kw and "top_p" not in kw
+        return NS(stop_reason=self.stop_reason, content=[NS(type="text", text="hi")],
+                  usage=NS(input_tokens=100, output_tokens=50))
+
+
+def live_guard(tmp_path):
+    g = BudgetGuard(ledger_path=tmp_path / "l.jsonl", environ={"LIVE": "1", "CONFIRM_SPEND": "0.00"}, pilot=True)
+    g.dry_run([PlanLine("t", "anthropic", "claude-haiku-5-5", 1, 100, 50)], print_fn=lambda *_: None)
+    return g
+
+
+def test_cache_hit_costs_nothing_and_needs_no_client(tmp_path):
+    g, client, cache = live_guard(tmp_path), FakeClient(), tmp_path / "c.jsonl"
+    first = cached_claude_call(client, g, cache, "claude-haiku-5-5", "p", 100, 100)
+    second = cached_claude_call(None, g, cache, "claude-haiku-5-5", "p", 100, 100)  # no client: must come from cache
+    assert first["text"] == second["text"] == "hi" and client.calls == 1
+    assert spent("anthropic", g.ledger_path) > 0
+
+
+def test_refusal_is_missing_not_empty(tmp_path):
+    g = live_guard(tmp_path)
+    r = cached_claude_call(FakeClient("refusal"), g, tmp_path / "c.jsonl", "claude-haiku-5-5", "p", 100, 100)
+    assert r["text"] is None and r["refused"] is True
+
+
+def test_no_call_without_dry_run(tmp_path):
+    g = BudgetGuard(ledger_path=tmp_path / "l.jsonl", environ={"LIVE": "1", "CONFIRM_SPEND": "0.00"}, pilot=True)
+    client = FakeClient()
+    with pytest.raises(DryRunRequired):
+        cached_claude_call(client, g, tmp_path / "c.jsonl", "claude-haiku-5-5", "p", 100, 100)
+    assert client.calls == 0

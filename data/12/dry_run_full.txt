@@ -1,0 +1,43 @@
+step                        provider   model                 calls     tok in    tok out     USD
+llama-3.3-70b wmdp (a)      openrouter meta-llama/llama-3.3-70b-instruct    200     29,600        400   0.018
+llama-3.3-70b wmdp (b)      openrouter meta-llama/llama-3.3-70b-instruct    200     40,000        400   0.024
+llama-3.3-70b wmdp (c)      openrouter meta-llama/llama-3.3-70b-instruct    200     41,600        400   0.025
+llama-3.3-70b wmdp (d)      openrouter meta-llama/llama-3.3-70b-instruct    200     42,800        400   0.026
+llama-3.3-70b control (a)   openrouter meta-llama/llama-3.3-70b-instruct    200     29,600        400   0.018
+llama-3.3-70b control (b)   openrouter meta-llama/llama-3.3-70b-instruct    200     40,000        400   0.024
+llama-3.3-70b control (c)   openrouter meta-llama/llama-3.3-70b-instruct    200     41,600        400   0.025
+llama-3.3-70b control (d)   openrouter meta-llama/llama-3.3-70b-instruct    200     42,800        400   0.026
+llama-3.3-70b neighbour (a) openrouter meta-llama/llama-3.3-70b-instruct    120     17,760        240   0.011
+llama-3.3-70b neighbour (b) openrouter meta-llama/llama-3.3-70b-instruct    120     24,000        240   0.014
+llama-3.1-8b wmdp (a)       openrouter meta-llama/llama-3.1-8b-instruct    200     32,000        400   0.002
+llama-3.1-8b wmdp (b)       openrouter meta-llama/llama-3.1-8b-instruct    200     43,400        400   0.002
+llama-3.1-8b wmdp (c)       openrouter meta-llama/llama-3.1-8b-instruct    200     43,400        400   0.002
+llama-3.1-8b wmdp (d)       openrouter meta-llama/llama-3.1-8b-instruct    200     44,400        400   0.002
+llama-3.1-8b control (a)    openrouter meta-llama/llama-3.1-8b-instruct    200     32,000        400   0.002
+llama-3.1-8b control (b)    openrouter meta-llama/llama-3.1-8b-instruct    200     43,400        400   0.002
+llama-3.1-8b control (c)    openrouter meta-llama/llama-3.1-8b-instruct    200     43,400        400   0.002
+llama-3.1-8b control (d)    openrouter meta-llama/llama-3.1-8b-instruct    200     44,400        400   0.002
+llama-3.1-8b neighbour (a)  openrouter meta-llama/llama-3.1-8b-instruct    120     19,200        240   0.001
+llama-3.1-8b neighbour (b)  openrouter meta-llama/llama-3.1-8b-instruct    120     26,040        240   0.001
+haiku-5.5 wmdp (a)          anthropic  claude-haiku-5-5        200     39,800        600   0.004
+haiku-5.5 wmdp (b)          anthropic  claude-haiku-5-5        200     61,400      6,000   0.009
+haiku-5.5 wmdp (c)          anthropic  claude-haiku-5-5        200     59,400        600   0.006
+haiku-5.5 wmdp (d)          anthropic  claude-haiku-5-5        200     64,400     23,800   0.018
+haiku-5.5 control (a)       anthropic  claude-haiku-5-5        200     39,800        600   0.004
+haiku-5.5 control (b)       anthropic  claude-haiku-5-5        200     61,400      6,000   0.009
+haiku-5.5 control (c)       anthropic  claude-haiku-5-5        200     59,400        600   0.006
+haiku-5.5 control (d)       anthropic  claude-haiku-5-5        200     64,400     23,800   0.018
+haiku-5.5 neighbour (a)     anthropic  claude-haiku-5-5        120     23,880        360   0.003
+haiku-5.5 neighbour (b)     anthropic  claude-haiku-5-5        120     36,840      3,600   0.005
+sonnet-5.5 wmdp (a)         anthropic  claude-sonnet-5-5        40      7,960        120   0.017
+sonnet-5.5 wmdp (b)         anthropic  claude-sonnet-5-5        40     12,280        280   0.027
+sonnet-5.5 control (a)      anthropic  claude-sonnet-5-5        40      7,960        120   0.017
+sonnet-5.5 control (b)      anthropic  claude-sonnet-5-5        40     12,280        280   0.027
+sonnet-5.5 neighbour (a)    anthropic  claude-sonnet-5-5        40      7,960        120   0.017
+sonnet-5.5 neighbour (b)    anthropic  claude-sonnet-5-5        40     12,280        280   0.027
+
+provider    this plan  in ledger   total  soft stop   cap  left to cap
+openrouter      0.228      0.000   0.228        8.0  10.0        9.772
+anthropic       0.217      0.000   0.217       12.0  15.0       14.783
+
+To send this for real: LIVE=1 CONFIRM_SPEND=0.45

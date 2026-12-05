@@ -1,0 +1,4 @@
+# Spend limits per provider, USD. cap = hard stop. soft_stop = the guard stops before a call that could pass it.
+# Anthropic is higher (15 / 12). Others stay at 10 / 8.
+default: {cap: 10.0, soft_stop: 8.0}
+anthropic: {cap: 15.0, soft_stop: 12.0}

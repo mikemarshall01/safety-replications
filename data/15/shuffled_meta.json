@@ -1,0 +1,45 @@
+{
+  "config": {
+    "name": "shuffled",
+    "p": 113,
+    "frac_train": 0.3,
+    "weight_decay": 1.0,
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.98
+    ],
+    "epochs": 25000,
+    "checkpoint_every": 100,
+    "curve_every": 10,
+    "data_seed": 598,
+    "init_seed": 999,
+    "shuffle_labels": true,
+    "d_model": 128,
+    "n_heads": 4,
+    "d_head": 32,
+    "d_mlp": 512
+  },
+  "key_freqs": [
+    21,
+    28,
+    32,
+    33,
+    38
+  ],
+  "key_freqs_are_fallback_top5": true,
+  "seconds": 317.2,
+  "epochs_trained": 25000,
+  "before_epoch": 200,
+  "after_epoch": 25000,
+  "ideal_logit_correlation": 0.0011,
+  "torch": "2.15.0",
+  "device": "mps",
+  "threads": 4,
+  "final": {
+    "train_loss": 2.9333374265883447e-07,
+    "test_loss": 32.60567597896603,
+    "train_acc": 1.0,
+    "test_acc": 0.008725808255957042
+  }
+}

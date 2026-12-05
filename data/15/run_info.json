@@ -1,0 +1,9 @@
+{
+  "status_text": "Complete. Version 2, 4 Dec 2026. All six runs trained and saved; plumbing test passed. Numbers below are from the saved tables.",
+  "model": "1-layer transformer, 226,688 weights (width 128, 4 attention heads, 512 MLP units), trained from scratch in PyTorch",
+  "runs": "3 seeds (30% of pairs, weight decay 1), no weight decay, 60% of pairs, shuffled answers; 25,000 epochs each; checkpoint every 100 epochs",
+  "compute": "Local, Apple GPU (mps), PyTorch 2.15.0; 37 minutes for all six runs",
+  "run_date": "4 Dec 2026",
+  "spend_text": "0 USD (no paid service used)",
+  "commit": "private history (see prereg/README.md)"
+}

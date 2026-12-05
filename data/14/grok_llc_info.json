@@ -1,0 +1,71 @@
+{
+  "settings": {
+    "gamma": 93.0,
+    "nbeta": 464.0,
+    "chains": 4,
+    "steps": 1200,
+    "burn_in": 450,
+    "batch": 1024,
+    "trace_every": 5
+  },
+  "step_size_grid": [
+    3e-06,
+    1e-05,
+    3e-05,
+    0.0001
+  ],
+  "calibration_epochs": [
+    100,
+    1500,
+    25000
+  ],
+  "lr": 3e-05,
+  "source": "runs/15/checkpoints/s0.pt",
+  "source_sha256_10": "ed7cbdd358",
+  "curves": "runs/15/regen_data/s0_curves.csv.gz",
+  "curves_sha256_10": "13cb8dc5d9",
+  "epochs": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    1000,
+    1200,
+    1400,
+    1700,
+    2100,
+    2500,
+    3100,
+    3700,
+    4500,
+    5500,
+    6600,
+    8000,
+    9600,
+    11700,
+    14100,
+    17100,
+    20700,
+    25000
+  ],
+  "n_train": 3830,
+  "machine": "PC (WSL Ubuntu), Linux 5.15.146.1-microsoft-standard-WSL2, x86_64, 32 cores, shared, CPU only",
+  "workers": 4,
+  "threads_per_worker": 1,
+  "start_method": "spawn",
+  "flush_denormal": true,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "devinterp": "2.0.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "commit": "39b1a00",
+  "seconds": 560
+}

@@ -1,0 +1,35 @@
+# Shared figure style for Safety replications.
+# Colours follow the site design tokens ("safety" theme):
+#   accent   = color.accent   #0F5E5A   (teal)
+#   series   = Okabe-Ito blue, vermillion, bluish green, reddish purple (#0072B2 #D55E00 #009E73 #CC79A7), colour-blind safe
+# Series also differ by line style and marker, never by colour alone.
+figure.facecolor: FFFFFF
+axes.facecolor: FFFFFF
+savefig.facecolor: FFFFFF
+figure.dpi: 100
+savefig.dpi: 200
+font.family: sans-serif
+# Inter is bundled in common/fonts and registered by common/plots.py. DejaVu Sans ships with matplotlib, so the
+# per-glyph fallback for any character Inter lacks is the same on every machine (no system fonts in the list).
+font.sans-serif: Inter, DejaVu Sans
+font.size: 9
+axes.titlesize: 11
+axes.titleweight: bold
+axes.titlelocation: left
+axes.labelsize: 9
+axes.labelcolor: 3D3D3D
+axes.edgecolor: 8A857B
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+grid.color: E4E1DA
+grid.linewidth: 0.6
+axes.axisbelow: True
+text.color: 1A1A1A
+xtick.color: 3D3D3D
+ytick.color: 3D3D3D
+legend.frameon: False
+legend.fontsize: 8
+lines.linewidth: 1.8
+lines.markersize: 5
+axes.prop_cycle: cycler('color', ['0072B2', 'D55E00', '009E73', 'CC79A7']) + cycler('linestyle', ['-', (0, (6, 4)), (0, (2, 4)), (0, (8, 3, 2, 3))]) + cycler('marker', ['o', 's', '^', 'D'])

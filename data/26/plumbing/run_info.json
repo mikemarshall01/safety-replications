@@ -1,0 +1,54 @@
+{
+  "plan": {
+    "a_steps": 300,
+    "a_levels": [
+      0.0,
+      0.7,
+      0.95
+    ],
+    "b_n": 6,
+    "b_m": 3,
+    "b_steps": 300,
+    "b_levels": [
+      0.0,
+      0.9,
+      0.99
+    ],
+    "b_shuffle_S": 0.95,
+    "c_grid": 4,
+    "c_steps": 300,
+    "c_batch": 512,
+    "d_n": 12,
+    "d_m": 3,
+    "d_levels": 3,
+    "d_steps": 300,
+    "d_batch": 512,
+    "e_n": 3,
+    "e_m": 2,
+    "e_S": 0.95,
+    "e_steps": 400,
+    "dyn_init": 0.1,
+    "e_ckpts": 6,
+    "g_S": 0.9,
+    "g_fork": 100,
+    "g_steps": 300,
+    "g_every": 25,
+    "seeds": 2
+  },
+  "llc_settings": {
+    "lr": 0.0001,
+    "gamma": 98.0,
+    "nbeta": 492.0,
+    "chains": 2,
+    "steps": 120,
+    "burn_in": 40,
+    "batch": 64,
+    "n_data": 512
+  },
+  "plumbing": true,
+  "seconds": 140,
+  "commit": "410a56a",
+  "date": "2026-12-04",
+  "seed": 2026,
+  "torch": "2.15.0"
+}

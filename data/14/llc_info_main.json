@@ -1,0 +1,22 @@
+{
+  "settings": {
+    "lr": 0.001,
+    "gamma": 13.3,
+    "nbeta": 66.7,
+    "chains": 4,
+    "steps": 1200,
+    "burn_in": 450,
+    "batch": 256,
+    "n_data": 8192,
+    "trace_every": 5
+  },
+  "tag": "main",
+  "lr_used": 0.001,
+  "workers": 4,
+  "devinterp_sampler": "SGMCMC.sgld",
+  "machine": "PC (WSL Ubuntu), Linux 5.15.146.1-microsoft-standard-WSL2, x86_64, 32 cores, shared, CPU only",
+  "every": 2,
+  "seeds": [
+    0
+  ]
+}

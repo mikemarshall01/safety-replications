@@ -1,0 +1,3 @@
+# Source of data/23/questions.jsonl.gz
+
+60 questions and their stories from QuALITY v1.0.1 (Pang et al. 2022, "QuALITY: Question Answering with Long Input Texts, Yes!", https://arxiv.org/abs/2112.08608; data https://github.com/nyu-mll/quality). QuALITY is distributed under the Creative Commons Attribution 4.0 licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), as stated on https://nyu-mll.github.io/quality/. Only Project Gutenberg stories are used; each row keeps the story's title, author, source URL and licence note. Changes: questions filtered and cut to two options (gold answer and best distractor) by `scripts/prepare_data_23.py`; story text unchanged apart from trimming leading and trailing white space.

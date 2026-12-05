@@ -1,0 +1,85 @@
+{
+  "label": "PLUMBING TEST, NOT A RESULT: a planted linear model, not notebook 15's run",
+  "settings": {
+    "gamma": 98.5,
+    "nbeta": 492.4,
+    "chains": 4,
+    "steps": 1200,
+    "burn_in": 450,
+    "batch": 256,
+    "trace_every": 5
+  },
+  "step_size_grid": [
+    3e-05,
+    0.0001,
+    0.0003,
+    0.01
+  ],
+  "step_size_rule_picked": 0.0003,
+  "rejected": [
+    3e-05,
+    0.01
+  ],
+  "planted_fall": {
+    "h3": {
+      "memorising epoch": 10,
+      "last epoch": 20,
+      "llc then": 7.95385103683509,
+      "llc last": 1.9658254720848676,
+      "gap": 5.988025564750222,
+      "bar (3 x larger SD)": 0.7961418652478849,
+      "held": true,
+      "share of checkpoints with R-hat < 1.1": 1.0
+    },
+    "estimate_vs_closed_form": {
+      "10": {
+        "estimate": 7.95385103683509,
+        "closed_form": 7.271799087430722,
+        "rel_error": 0.09379411356170336
+      },
+      "20": {
+        "estimate": 1.9658254720848676,
+        "closed_form": 1.8172033329230992,
+        "rel_error": 0.08178619115930148
+      }
+    }
+  },
+  "planted_none": {
+    "h3": {
+      "memorising epoch": 10,
+      "last epoch": 20,
+      "llc then": 7.95385103683509,
+      "llc last": 7.961392815560847,
+      "gap": -0.007541778725757453,
+      "bar (3 x larger SD)": 0.7961418652478849,
+      "held": false,
+      "share of checkpoints with R-hat < 1.1": 1.0
+    },
+    "estimate_vs_closed_form": {
+      "10": {
+        "estimate": 7.95385103683509,
+        "closed_form": 7.271799087430722,
+        "rel_error": 0.09379411356170336
+      },
+      "20": {
+        "estimate": 7.961392815560847,
+        "closed_form": 7.271799087430722,
+        "rel_error": 0.09483124050031658
+      }
+    }
+  },
+  "seconds": 7.8,
+  "machine": "PC (WSL Ubuntu), Linux 5.15.146.1-microsoft-standard-WSL2, x86_64, 32 cores, shared, CPU only",
+  "workers": 4,
+  "threads_per_worker": 1,
+  "start_method": "spawn",
+  "flush_denormal": true,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "devinterp": "2.0.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "commit": "b7b8a6f"
+}

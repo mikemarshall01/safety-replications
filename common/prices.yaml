@@ -1,0 +1,45 @@
+# USD per million tokens (LLM) or per hour (pods). Checked on the date shown.
+# verified: true  = read on the provider's official page that day.
+# verified: false = a planning assumption. Check on run day.
+anthropic:
+  source: https://platform.claude.com/docs/en/about-claude/pricing
+  checked: 2026-12-04
+  verified: true
+  models:
+    claude-haiku-5-5:  {in: 0.10, out: 0.50, cached_in: 0.01, batch_in: 0.05, batch_out: 0.25}   # prompts up to 100k tokens
+    claude-sonnet-5-5: {in: 2.00, out: 10.00, cached_in: 0.10, batch_in: 1.00, batch_out: 5.00}
+  notes: "Claude 4.7 and later use a tokenizer that gives about 30% more tokens for the same text."
+openai:
+  checked: null
+  verified: false
+  models:
+    default-mini: {in: 0.50, out: 2.00}   # assumption, no model ID chosen
+google:
+  checked: null
+  verified: false
+  models:
+    default-flash: {in: 0.50, out: 2.00}  # assumption, no model ID chosen
+together:
+  checked: null
+  verified: false
+  models:
+    default-7b: {in: 0.30, out: 0.30}     # assumption
+openrouter:
+  source: https://openrouter.ai/api/v1/models
+  checked: 2026-12-04
+  verified: true
+  models:
+    meta-llama/llama-3.1-8b-instruct:  {in: 0.05, out: 0.08}
+    meta-llama/llama-3.1-70b-instruct: {in: 0.72, out: 0.72}
+    meta-llama/llama-3.3-70b-instruct: {in: 0.59, out: 0.79}
+    qwen/qwen-2.5-72b-instruct:        {in: 0.36, out: 0.40}
+  notes: "OpenRouter picks the serving company per call, so quantisation is not controlled; record the provider per row."
+runpod:
+  source: https://www.runpod.io/pricing
+  checked: 2026-12-04
+  verified: true
+  hourly:
+    rtx_a5000_secure: 0.27
+    rtx_4090_secure: 0.89     # plan assumed 0.70 or less; the page shows 0.89 secure, 0.34 community
+    rtx_4090_community: 0.34
+  notes: "Earlier planning assumed 0.70 an hour. Use rtx_a5000_secure (24 GB, enough for a 7B model in bf16) unless it is unavailable."

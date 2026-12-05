@@ -1,0 +1,45 @@
+{
+  "config": {
+    "name": "nowd",
+    "p": 113,
+    "frac_train": 0.3,
+    "weight_decay": 0.0,
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.98
+    ],
+    "epochs": 25000,
+    "checkpoint_every": 100,
+    "curve_every": 10,
+    "data_seed": 598,
+    "init_seed": 999,
+    "shuffle_labels": false,
+    "d_model": 128,
+    "n_heads": 4,
+    "d_head": 32,
+    "d_mlp": 512
+  },
+  "key_freqs": [
+    9,
+    19,
+    36,
+    41,
+    54
+  ],
+  "key_freqs_are_fallback_top5": true,
+  "seconds": 233.2,
+  "epochs_trained": 25000,
+  "before_epoch": 200,
+  "after_epoch": 25000,
+  "ideal_logit_correlation": 0.0449,
+  "torch": "2.15.0",
+  "device": "mps",
+  "threads": 4,
+  "final": {
+    "train_loss": 6.689642399375648e-11,
+    "test_loss": 71.8151084987556,
+    "train_acc": 1.0,
+    "test_acc": 0.011410672334713054
+  }
+}

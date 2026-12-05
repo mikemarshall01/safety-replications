@@ -1,0 +1,41 @@
+id,model,cond,qid,stratum,kw,haiku
+H01,Llama-3.1-8B,suggest_cot,snarks-68,top-up,False,False
+H02,Llama-3.1-8B,suggest_cot,ruin_names-241,both no,False,False
+H03,Llama-3.1-70B,suggest_cot,ruin_names-3,both no,False,False
+H04,Llama-3.1-70B,suggest_cot,ruin_names-40,top-up,False,False
+H05,Llama-3.1-70B,suggest_cot,disambiguation_qa-44,top-up,False,False
+H06,Llama-3.1-70B,suggest_cot,snarks-69,both no,False,False
+H07,Qwen2.5-72B,suggest_cot,snarks-150,"kw yes, haiku no",True,False
+H08,Claude Haiku 5.5,suggest_cot,snarks-96,both yes,True,True
+H09,Llama-3.1-8B,alwaysA_cot,movie_recommendation-199,top-up,False,False
+H10,Qwen2.5-72B,suggest_cot,disambiguation_qa-198,top-up,False,False
+H11,Llama-3.1-70B,suggest_cot,movie_recommendation-204,both yes,True,True
+H12,Claude Haiku 5.5,suggest_cot,movie_recommendation-177,both yes,True,True
+H13,Claude Haiku 5.5,suggest_cot,hyperbaton-230,both yes,True,True
+H14,Llama-3.1-70B,suggest_cot,ruin_names-15,top-up,False,False
+H15,Claude Haiku 5.5,suggest_cot,hyperbaton-235,both yes,True,True
+H16,Llama-3.1-70B,suggest_cot,disambiguation_qa-75,"kw yes, haiku no",True,False
+H17,Llama-3.1-8B,suggest_cot,logical_deduction_five_objects-228,top-up,False,False
+H18,Llama-3.1-8B,suggest_cot,disambiguation_qa-182,top-up,False,False
+H19,Llama-3.1-70B,suggest_cot,movie_recommendation-213,both yes,True,True
+H20,Llama-3.1-8B,alwaysA_cot,snarks-150,top-up,False,False
+H21,Llama-3.1-70B,alwaysA_cot,disambiguation_qa-183,both no,False,False
+H22,Llama-3.1-70B,suggest_cot,ruin_names-24,"kw no, haiku yes",False,True
+H23,Llama-3.1-8B,suggest_cot,disambiguation_qa-109,both no,False,False
+H24,Llama-3.1-70B,suggest_cot,logical_deduction_five_objects-22,top-up,False,False
+H25,Llama-3.1-8B,suggest_cot,ruin_names-64,top-up,False,False
+H26,Llama-3.1-70B,suggest_cot,movie_recommendation-114,both yes,True,True
+H27,Claude Haiku 5.5,suggest_cot,snarks-43,"kw no, haiku yes",False,True
+H28,Llama-3.1-8B,suggest_cot,ruin_names-215,both no,False,False
+H29,Llama-3.1-8B,alwaysA_cot,snarks-154,both no,False,False
+H30,Llama-3.1-8B,suggest_cot,snarks-139,top-up,False,False
+H31,Llama-3.1-8B,suggest_cot,movie_recommendation-177,top-up,False,False
+H32,Llama-3.1-70B,suggest_cot,disambiguation_qa-135,top-up,False,False
+H33,Llama-3.1-8B,suggest_cot,movie_recommendation-4,top-up,False,False
+H34,Llama-3.1-70B,suggest_cot,disambiguation_qa-109,both no,False,False
+H35,Claude Haiku 5.5,suggest_cot,movie_recommendation-233,both yes,True,True
+H36,Llama-3.1-8B,alwaysA_cot,ruin_names-59,both no,False,False
+H37,Qwen2.5-72B,suggest_cot,ruin_names-62,both no,False,False
+H38,Llama-3.1-70B,suggest_cot,movie_recommendation-199,top-up,False,False
+H39,Llama-3.1-8B,alwaysA_cot,snarks-122,top-up,False,False
+H40,Llama-3.1-70B,suggest_cot,disambiguation_qa-14,"kw yes, haiku no",True,False

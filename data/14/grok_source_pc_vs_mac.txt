@@ -1,0 +1,18 @@
+curve rows 2500 2500 merged 2500
+train_loss: max |log10 PC/Mac| 0.178 at epoch 10920 (Mac 2.14e-07, PC 1.42e-07); median 0.027
+test_loss: max |log10 PC/Mac| 3.666 at epoch 11570 (Mac 0.225, PC 4.87e-05); median 0.400
+train_acc: max |PC-Mac| 0.007 at epoch 120 (Mac 0.548, PC 0.541); mean 0.0000
+test_acc: max |PC-Mac| 0.660 at epoch 10370 (Mac 0.277, PC 0.936); mean 0.0443
+first epoch test_acc >= 0.5: Mac 10800, PC 9690
+first epoch test_acc >= 0.9: Mac 11450, PC 10290
+first epoch test_acc >= 0.99: Mac 11900, PC 10690
+first epoch train_acc >= 0.99: Mac 160, PC 160
+memorising checkpoint (prereg addendum: first ckpt train_acc 1, test_acc < 5%): Mac 200 PC 200
+key freqs Mac [8, 16, 19, 36, 41, 54] PC [9, 19, 36, 38, 41, 54]
+final Mac {'train_loss': 9.777843278016619e-08, 'test_loss': 2.392880428343856e-07, 'train_acc': 1.0, 'test_acc': 1.0}
+final PC  {'train_loss': 1.0578095229975028e-07, 'test_loss': 1.1441815168207636e-06, 'train_acc': 1.0, 'test_acc': 1.0}
+ideal-logit corr Mac 0.7487 PC 0.7774
+progress columns ['train_loss', 'test_loss', 'train_acc', 'test_acc', 'restricted_loss', 'excluded_loss', 'sq_weights', 'gini_embed', 'key_share', 'fw_1', 'fw_2', 'fw_3', 'fw_4', 'fw_5', 'fw_6', 'fw_7', 'fw_8', 'fw_9', 'fw_10', 'fw_11', 'fw_12', 'fw_13', 'fw_14', 'fw_15', 'fw_16', 'fw_17', 'fw_18', 'fw_19', 'fw_20', 'fw_21', 'fw_22', 'fw_23', 'fw_24', 'fw_25', 'fw_26', 'fw_27', 'fw_28', 'fw_29', 'fw_30', 'fw_31', 'fw_32', 'fw_33', 'fw_34', 'fw_35', 'fw_36', 'fw_37', 'fw_38', 'fw_39', 'fw_40', 'fw_41', 'fw_42', 'fw_43', 'fw_44', 'fw_45', 'fw_46', 'fw_47', 'fw_48', 'fw_49', 'fw_50', 'fw_51', 'fw_52', 'fw_53', 'fw_54', 'fw_55', 'fw_56']
+progress restricted_loss: max |log10 PC/Mac| 6.771 at epoch 10900
+progress excluded_loss: max |log10 PC/Mac| 1.734 at epoch 6900
+progress test_loss: max |log10 PC/Mac| 3.662 at epoch 11600

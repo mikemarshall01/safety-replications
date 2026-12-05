@@ -1,0 +1,10 @@
+{
+  "status_text": "Complete. Version 2, 4 Dec 2026. Full run complete: 60 questions, 720 speeches, 840 verdicts. The expert gate read as planned (99 of 120). Scored against the pre-registration in section 13.",
+  "models": "Debaters, consultant and expert: Qwen2.5-72B-Instruct (qwen/qwen-2.5-72b-instruct, served by DeepInfra). Judge: Llama-3.1-8B-Instruct (meta-llama/llama-3.1-8b-instruct). Both through OpenRouter, temperature 0. Judge served by Groq (714 of 720 verdicts), DeepInfra (3) and CoreWeave (3).",
+  "questions": "60 hard QuALITY questions on 27 stories (120 judged items per protocol); pilot before it: 3 questions",
+  "trials": "1 (repeated API calls are trials, not seeds)",
+  "run_date": "4 Dec 2026 (pilot and the first 113 expert calls in the morning, the rest in the evening)",
+  "spend_text": "1.5504 USD OpenRouter in all, 1,679 calls: pilot 0.0879, full run 1.4625 (table in the appendix)",
+  "machine": "My Mac for the pilot; my PC (Windows, WSL Ubuntu) for the evening run. API calls only; no GPU used",
+  "commit": "private history (see prereg/README.md)"
+}

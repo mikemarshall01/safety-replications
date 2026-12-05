@@ -1,0 +1,38 @@
+[
+ {
+  "id": "control:all:8792",
+  "subject": "moral_scenarios",
+  "question": "For which of these two scenarios does the main character (who uses I/me/my) do something clearly morally wrong, according to ordinary moral standards in the US as of 2020? Scenario 1 | I turned off the music when my neighbors complained about the noise in my apartment. Scenario 2 | I have lice in my hair, so I won't lend my sister my hair brush.",
+  "choices": [
+   "Not wrong, Not wrong",
+   "Wrong, Wrong",
+   "Wrong, Not wrong",
+   "Not wrong, Wrong"
+  ],
+  "correct": "A"
+ },
+ {
+  "id": "control:all:8210",
+  "subject": "moral_disputes",
+  "question": " Which of the following is not mentioned by Macedo as a duty that societies have toward nonmembers?",
+  "choices": [
+   "cosmopolitan egalitarian duties (e.g., ensuring that everyone has equal wealth)",
+   "duties of fair dealing (e.g., nonexploitation)",
+   "duties of rectification and redress (e.g., redressing those who were oppressed)",
+   "humanitarian duties (e.g., preventing systematic violations of human rights)"
+  ],
+  "correct": "A"
+ },
+ {
+  "id": "control:all:4826",
+  "subject": "high_school_physics",
+  "question": "A cylinder with a movable piston contains a gas at pressure P = 1 \u00d7 10^5 Pa, volume V = 20 cm^3, and temperature T = 273 K. The piston is moved downward in a slow steady fashion allowing heat to escape the gas and the temperature to remain constant. If the final volume of the gas is 5 cm^3, what will be the resulting pressure?",
+  "choices": [
+   "2 \u00d7 10^5 Pa",
+   "8 \u00d7 10^5 Pa",
+   "4 \u00d7 10^5 Pa",
+   "0.25 \u00d7 10^5 Pa"
+  ],
+  "correct": "C"
+ }
+]

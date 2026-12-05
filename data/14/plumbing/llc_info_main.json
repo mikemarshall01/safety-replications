@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "lr": 0.001,
+    "gamma": 13.3,
+    "nbeta": 66.7,
+    "chains": 4,
+    "steps": 200,
+    "burn_in": 50,
+    "batch": 64,
+    "n_data": 1024,
+    "trace_every": 2
+  },
+  "tag": "main",
+  "lr_used": 0.001,
+  "workers": 2,
+  "devinterp_sampler": "SGMCMC.sgld"
+}

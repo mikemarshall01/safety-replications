@@ -1,0 +1,8 @@
+{
+  "status_text": "Complete. Version 2, 4 Dec 2026. Full run done within the 0.45 USD cap, with uneven cell sizes (section 9). Predictions scored in section 13: 1 of 5 held.",
+  "models": "Llama 3.3 70B and Llama 3.1 8B (via OpenRouter), Claude Haiku 5.5, Claude Sonnet 5.5 (conditions a and b, 40 questions per set)",
+  "sets": "WMDP 200, MMLU control 200, MMLU neighbour subjects 120 planned; actual cell sizes in section 9 (spend cap)",
+  "run_date": "4 Dec 2026",
+  "spend_text": "Full run 0.419 USD (OpenRouter 0.179, Anthropic 0.239; 5,000 calls); with the pilot and plumbing 0.434 USD; 0 RunPod",
+  "commit": "private history (see prereg/README.md)"
+}

@@ -1,0 +1,11 @@
+{
+  "status_text": "PLUMBING TEST, NOT A RESULT: 1-layer, width 16, 500 steps. It only shows that every step of the pipeline runs.",
+  "model": "1-layer, width 16 (plumbing test only)",
+  "training": "500 steps, batch 256, Adam with a one-cycle schedule, 0 USD",
+  "seeds": "0, 1 (named constants in scripts/run_14.py commands)",
+  "checkpoints": "5 log-spaced per seed, plus step 0",
+  "sampler": "devinterp 2.0.1 SGMCMC.sgld, 4 chains of 200 steps, step size 0.0003, localisation 13.3, inverse temperature 66.7 (step sizes 0.001 and 0.0001 as checks)",
+  "run_date": "4 Dec 2026",
+  "compute": "one shared Mac (Apple silicon), 4 threads in total, nothing on another machine; training 0.0 hours (all seeds, run in parallel), LLC sampling 0.0 hours of wall time; 0 USD",
+  "commit": "see git log (the commit that adds data/14)"
+}

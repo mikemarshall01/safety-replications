@@ -1,0 +1,26 @@
+{
+  "label": "PLUMBING TEST, NOT A RESULT: a planted linear model, not notebook 15's run",
+  "settings": {
+    "gamma": 98.5,
+    "nbeta": 492.4,
+    "chains": 4,
+    "steps": 1200,
+    "burn_in": 450,
+    "batch": 256,
+    "trace_every": 5
+  },
+  "lr": 0.0003,
+  "machine": "PC (WSL Ubuntu), Linux 5.15.146.1-microsoft-standard-WSL2, x86_64, 32 cores, shared, CPU only",
+  "workers": 4,
+  "threads_per_worker": 1,
+  "start_method": "spawn",
+  "flush_denormal": true,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "devinterp": "2.0.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "commit": "b7b8a6f"
+}

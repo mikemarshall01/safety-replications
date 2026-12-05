@@ -1,5 +1,6 @@
 .env
-data/
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+runs/
+.DS_Store

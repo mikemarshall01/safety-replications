@@ -1,0 +1,8 @@
+{
+  "status_text": "Complete. Version 2, 4 Dec 2026. Everything here is computed: 20 settings of small linear and nonlinear networks, 10 starts each, trained from scratch on a laptop CPU. No model is downloaded and nothing is paid for.",
+  "models": "none (numpy networks with 8 hidden units, or 32 for the tanh and ReLU networks, trained from scratch)",
+  "settings": "20 settings x 10 starts x 300 checkpoints, 8 modes each",
+  "run_date": "4 Dec 2026",
+  "spend_text": "0 USD (local CPU, about 40 seconds of training)",
+  "commit": "private history (see prereg/README.md)"
+}

@@ -1,0 +1,127 @@
+{
+  "planted": {
+    "layer": 10,
+    "head": 4,
+    "push_logits": 10.0
+  },
+  "on": {
+    "top3": [
+      [
+        10,
+        4,
+        0.705
+      ],
+      [
+        10,
+        7,
+        -0.133
+      ],
+      [
+        11,
+        10,
+        -0.069
+      ]
+    ],
+    "ranked": [
+      [
+        10,
+        4,
+        0.705
+      ],
+      [
+        10,
+        7,
+        -0.133
+      ],
+      [
+        11,
+        10,
+        -0.069
+      ],
+      [
+        11,
+        2,
+        -0.062
+      ]
+    ],
+    "planted_effect": 0.705
+  },
+  "off": {
+    "top3": [
+      [
+        10,
+        7,
+        -0.513
+      ],
+      [
+        9,
+        6,
+        -0.188
+      ],
+      [
+        11,
+        10,
+        -0.162
+      ]
+    ],
+    "ranked": [
+      [
+        10,
+        7,
+        -0.513
+      ],
+      [
+        9,
+        6,
+        -0.188
+      ],
+      [
+        11,
+        2,
+        -0.154
+      ],
+      [
+        10,
+        6,
+        0.127
+      ],
+      [
+        9,
+        7,
+        0.1
+      ],
+      [
+        10,
+        1,
+        0.095
+      ]
+    ],
+    "planted_effect": 0.008
+  },
+  "null": {
+    "top3": [
+      [
+        9,
+        0,
+        0.0
+      ],
+      [
+        9,
+        1,
+        0.0
+      ],
+      [
+        9,
+        2,
+        0.0
+      ]
+    ],
+    "ranked": [],
+    "planted_effect": 0.0
+  },
+  "shapes_ok": true,
+  "on_ranks_planted_first": true,
+  "off_planted_not_ranked": true,
+  "null_ranks_nothing": true,
+  "note": "With the plant off, the real name movers of layers 9 to 11 are still ranked. The test asks that the planted head is not ranked, and that nothing is ranked when the source run is the clean run itself."
+}

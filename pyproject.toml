@@ -1,0 +1,36 @@
+[project]
+name = "safety-replications"
+version = "2.0.0.dev0"
+description = "Study-scale replications of AI safety papers, as runnable notebooks"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "anthropic>=0.60",
+  "python-dotenv",
+  "numpy",
+  "pandas",
+  "scipy",
+  "matplotlib",
+  "pyyaml",
+  "ipykernel",
+  "jupytext",
+  "nbclient",
+  "nbformat",
+  "transformer-lens==4.4.1",
+]
+
+[project.optional-dependencies]
+# Only needed to score prompts with an open model (local 0.5B pilot or the pod). Not needed to run from cache.
+model = ["torch", "transformers", "accelerate"]
+# Mirror the spend ledger to private R2 storage.
+r2 = ["boto3"]
+# Notebooks 14 and 26: the local learning coefficient sampler, and parquet files for 14's saved tables.
+devinterp = ["devinterp==2.0.1", "pyarrow==26.0.1"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["api: calls a paid API (needs keys)", "gpu: needs a GPU or a model download"]
+addopts = "-m 'not api and not gpu'"

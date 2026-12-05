@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "lr": 0.001,
+    "gamma": 13.3,
+    "nbeta": 66.7,
+    "chains": 4,
+    "steps": 1200,
+    "burn_in": 450,
+    "batch": 256,
+    "n_data": 8192,
+    "trace_every": 5
+  },
+  "tag": "eps_0p3",
+  "lr_used": 0.0003,
+  "workers": 4,
+  "devinterp_sampler": "SGMCMC.sgld"
+}

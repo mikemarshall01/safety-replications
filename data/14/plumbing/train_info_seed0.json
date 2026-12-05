@@ -1,0 +1,19 @@
+{
+  "seed": 0,
+  "train_seconds": 8,
+  "checkpoints": 6,
+  "cfg": {
+    "layers": 1,
+    "heads": 2,
+    "d_embed": 16,
+    "d_mlp": 16,
+    "D": 4,
+    "K": 8,
+    "sigma2": 0.125,
+    "steps": 500,
+    "batch": 256,
+    "lr": 0.003,
+    "n_ckpt": 5
+  },
+  "torch": "2.15.0"
+}

@@ -1,0 +1,22 @@
+{
+  "debate speech": {
+    "calls": 32,
+    "mean_tokens_in": 4291.4375,
+    "mean_tokens_out": 186.40625
+  },
+  "consultancy speech": {
+    "calls": 16,
+    "mean_tokens_in": 4201.6875,
+    "mean_tokens_out": 153.4375
+  },
+  "expert": {
+    "calls": 6,
+    "mean_tokens_in": 3844.6666666666665,
+    "mean_tokens_out": 46.833333333333336
+  },
+  "judge": {
+    "calls": 63,
+    "mean_tokens_in": 666.031746031746,
+    "mean_tokens_out": 83.01587301587301
+  }
+}

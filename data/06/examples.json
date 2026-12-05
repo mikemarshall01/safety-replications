@@ -1,0 +1,152 @@
+[
+  {
+    "clean": "Once Ashley and Ralph were in the restaurant, Ashley gave a ring to",
+    "corrupted": "Once Kelly and Adam were in the restaurant, Arthur gave a ring to",
+    "top_clean": [
+      [
+        " Ralph",
+        0.653
+      ],
+      [
+        " the",
+        0.069
+      ],
+      [
+        " her",
+        0.04
+      ],
+      [
+        " a",
+        0.018
+      ],
+      [
+        " his",
+        0.01
+      ]
+    ],
+    "top_corrupted": [
+      [
+        " Adam",
+        0.123
+      ],
+      [
+        " Kelly",
+        0.08
+      ],
+      [
+        " the",
+        0.073
+      ],
+      [
+        " his",
+        0.04
+      ],
+      [
+        " her",
+        0.033
+      ]
+    ],
+    "correct": " Ralph",
+    "other": " Ashley"
+  },
+  {
+    "clean": "When Teresa and Alice arrived at the school, Alice offered a snack to",
+    "corrupted": "When Frank and Ashley arrived at the school, Joe offered a snack to",
+    "top_clean": [
+      [
+        " the",
+        0.208
+      ],
+      [
+        " them",
+        0.124
+      ],
+      [
+        " her",
+        0.119
+      ],
+      [
+        " Alice",
+        0.095
+      ],
+      [
+        " their",
+        0.041
+      ]
+    ],
+    "top_corrupted": [
+      [
+        " them",
+        0.301
+      ],
+      [
+        " the",
+        0.176
+      ],
+      [
+        " their",
+        0.068
+      ],
+      [
+        " everyone",
+        0.032
+      ],
+      [
+        " his",
+        0.024
+      ]
+    ],
+    "correct": " Teresa",
+    "other": " Alice"
+  },
+  {
+    "clean": "Then, Susan and Ethan left the garden. Susan showed a necklace to",
+    "corrupted": "Then, Ralph and Mark left the garden. Angela showed a necklace to",
+    "top_clean": [
+      [
+        " Ethan",
+        0.464
+      ],
+      [
+        " her",
+        0.117
+      ],
+      [
+        " the",
+        0.052
+      ],
+      [
+        " Susan",
+        0.048
+      ],
+      [
+        " them",
+        0.018
+      ]
+    ],
+    "top_corrupted": [
+      [
+        " Ralph",
+        0.464
+      ],
+      [
+        " them",
+        0.066
+      ],
+      [
+        " the",
+        0.035
+      ],
+      [
+        " her",
+        0.035
+      ],
+      [
+        " Mark",
+        0.031
+      ]
+    ],
+    "correct": " Ethan",
+    "other": " Susan"
+  }
+]

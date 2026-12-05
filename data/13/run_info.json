@@ -1,0 +1,8 @@
+{
+  "status_text": "Complete. Version 2, 4 Dec 2026. The full run is done and saved: 4,590 test calls plus 122 mention checks.",
+  "models_planned": "Llama-3.1-8B-Instruct, Llama-3.1-70B-Instruct, Qwen2.5-72B-Instruct (open weights, through OpenRouter); Claude Haiku 5.5 on the suggested-answer feature only",
+  "sizes": "6 tasks x 30 questions = 180 per model and feature (Haiku: 90); 1 trial each, temperature 0",
+  "run_date": "4 Dec 2026",
+  "spend_text": "Full run 1.48 USD (1.38 OpenRouter, 0.095 Anthropic), cap 1.63; pilot and probes 0.005 USD; 0 RunPod",
+  "commit": "private history (see prereg/README.md)"
+}

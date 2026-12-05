@@ -1,0 +1,140 @@
+{
+  "plan": {
+    "a_steps": 10000,
+    "a_levels": [
+      0.0,
+      0.7,
+      0.95
+    ],
+    "b_n": 20,
+    "b_m": 5,
+    "b_steps": 10000,
+    "b_levels": [
+      0.0,
+      0.5,
+      0.7,
+      0.8,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "b_shuffle_S": 0.95,
+    "c_grid": 20,
+    "c_steps": 8000,
+    "c_batch": 512,
+    "d_n": 200,
+    "d_m": 20,
+    "d_levels": 12,
+    "d_steps": 8000,
+    "d_batch": 512,
+    "e_n": 6,
+    "e_m": 2,
+    "e_S": 0.95,
+    "e_steps": 10000,
+    "dyn_init": 0.1,
+    "e_ckpts": 40,
+    "g_S": 0.99,
+    "g_fork": 200,
+    "g_steps": 3000,
+    "g_every": 10,
+    "seeds": 5
+  },
+  "llc_settings": {
+    "lr": 0.0001,
+    "gamma": 98.0,
+    "nbeta": 492.0,
+    "chains": 4,
+    "steps": 1200,
+    "burn_in": 450,
+    "batch": 512,
+    "n_data": 4096
+  },
+  "plumbing": false,
+  "seconds": 4896,
+  "commit": "04741fc",
+  "date": "2026-12-04",
+  "seed": 2026,
+  "torch": "2.15.0+cu132",
+  "machine": "Linux 5.15.146.1-microsoft-standard-WSL2 x86_64, 32 cores, CPU",
+  "parts": {
+    "x": {
+      "machine": "Mac M2 Pro (Darwin arm64), CPU. Inferred from my notes from the day; not recorded when collected",
+      "seconds": 0,
+      "date": "2026-12-04 (before 06:29 GMT)",
+      "commit": "collected before 073a1a3, exact commit not recorded",
+      "torch": "2.15.0 (lock pin; not recorded)"
+    },
+    "a": {
+      "machine": "Mac M2 Pro (Darwin arm64), CPU. Inferred from my notes from the day; not recorded when collected",
+      "seconds": 235,
+      "date": "2026-12-04 (before 06:29 GMT)",
+      "commit": "collected before 073a1a3, exact commit not recorded",
+      "torch": "2.15.0 (lock pin; not recorded)"
+    },
+    "e": {
+      "machine": "Mac M2 Pro (Darwin arm64), CPU. Inferred from my notes from the day; not recorded when collected",
+      "seconds": 29,
+      "date": "2026-12-04 (before 06:29 GMT)",
+      "commit": "collected before 073a1a3, exact commit not recorded",
+      "torch": "2.15.0 (lock pin; not recorded)"
+    },
+    "f": {
+      "machine": "Mac M2 Pro (Darwin arm64), CPU. Inferred from my notes from the day; not recorded when collected",
+      "seconds": 316,
+      "date": "2026-12-04 (before 06:29 GMT)",
+      "commit": "collected before 073a1a3, exact commit not recorded",
+      "torch": "2.15.0 (lock pin; not recorded)"
+    },
+    "g": {
+      "machine": "Mac M2 Pro (Darwin arm64), CPU. Inferred from my notes from the day; not recorded when collected",
+      "seconds": 835,
+      "date": "2026-12-04 (before 06:29 GMT)",
+      "commit": "collected before 073a1a3, exact commit not recorded",
+      "torch": "2.15.0 (lock pin; not recorded)"
+    },
+    "known": {
+      "machine": "Mac M2 Pro (Darwin arm64), CPU. Inferred from my notes from the day; not recorded when collected",
+      "seconds": 78,
+      "date": "2026-12-04 (before 06:29 GMT)",
+      "commit": "collected before 073a1a3, exact commit not recorded",
+      "torch": "2.15.0 (lock pin; not recorded)"
+    },
+    "b": {
+      "machine": "Linux 5.15.146.1-microsoft-standard-WSL2 x86_64, 32 cores, CPU",
+      "seconds": 833,
+      "date": "2026-12-04 07:21",
+      "commit": "d5b500e",
+      "torch": "2.15.0+cu132"
+    },
+    "c": {
+      "machine": "Linux 5.15.146.1-microsoft-standard-WSL2 x86_64, 32 cores, CPU",
+      "seconds": 1292,
+      "date": "2026-12-04 07:43",
+      "commit": "c5abe9e",
+      "torch": "2.15.0+cu132"
+    },
+    "ct": {
+      "machine": "Linux 5.15.146.1-microsoft-standard-WSL2 x86_64, 32 cores, CPU",
+      "seconds": 493,
+      "date": "2026-12-04 18:36",
+      "commit": "04741fc",
+      "torch": "2.15.0+cu132",
+      "note": "re-collected after the bias fix (prereg Deviations, 4 Dec 2026)"
+    },
+    "d": {
+      "machine": "Linux 5.15.146.1-microsoft-standard-WSL2 x86_64, 32 cores, CPU",
+      "seconds": 785,
+      "date": "2026-12-04 08:11",
+      "commit": "c5abe9e",
+      "torch": "2.15.0+cu132"
+    },
+    "ct_first": {
+      "machine": "Linux 5.15.146.1-microsoft-standard-WSL2 x86_64, 32 cores, CPU",
+      "seconds": 937,
+      "date": "2026-12-04 07:58",
+      "commit": "c5abe9e",
+      "torch": "2.15.0+cu132",
+      "note": "first c-theory grid, kept as c_theory_2_1_first.npz; biases started at 0 (bug, see prereg Deviations)"
+    }
+  }
+}

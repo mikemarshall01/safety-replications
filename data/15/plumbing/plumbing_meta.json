@@ -1,0 +1,45 @@
+{
+  "config": {
+    "name": "plumbing",
+    "p": 17,
+    "frac_train": 0.3,
+    "weight_decay": 1.0,
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.98
+    ],
+    "epochs": 300,
+    "checkpoint_every": 10,
+    "curve_every": 1,
+    "data_seed": 598,
+    "init_seed": 999,
+    "shuffle_labels": false,
+    "d_model": 128,
+    "n_heads": 4,
+    "d_head": 32,
+    "d_mlp": 512
+  },
+  "key_freqs": [
+    1,
+    3,
+    6,
+    7,
+    8
+  ],
+  "key_freqs_are_fallback_top5": true,
+  "seconds": 2.6,
+  "epochs_trained": 300,
+  "before_epoch": 60,
+  "after_epoch": 300,
+  "ideal_logit_correlation": 0.0601,
+  "torch": "2.15.0",
+  "device": "cpu",
+  "threads": 4,
+  "final": {
+    "train_loss": 0.0003397310036575404,
+    "test_loss": 23.475840184504722,
+    "train_acc": 1.0,
+    "test_acc": 0.08374384236453201
+  }
+}

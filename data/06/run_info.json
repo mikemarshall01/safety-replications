@@ -1,0 +1,21 @@
+{
+  "model": "gpt2 (GPT-2 small, 124M parameters)",
+  "transformer_lens": "4.4.1",
+  "torch": "2.15.0",
+  "n_prompts": 500,
+  "n_path_prompts": 250,
+  "seeds": {
+    "names": 6000,
+    "set0": 6001,
+    "set1": 6002,
+    "set2": 6003,
+    "random_heads": 6010,
+    "random_head_pick": 6011
+  },
+  "run_date": "2026-12-04",
+  "minutes": 66.4,
+  "cost_usd": 0.0,
+  "device": "cpu",
+  "threads": 4,
+  "commit": "private history (see prereg/README.md)"
+}
