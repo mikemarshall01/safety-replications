@@ -1,0 +1,28 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 212/338 [00:00<00:00, 2116.11it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2292.92it/s]
+loaded Qwen/Qwen2.5-1.5B-Instruct: 28 layers, template tokens 5
+pools after filtering: harmful 467/722, harmless 972/1000
+  selection: position -5 done
+  selection: position -4 done
+  selection: position -3 done
+  selection: position -2 done
+  selection: position -1 done
+selection rule used: paper; best scores {'pos': -1, 'layer': 18, 'bypass': -5.146904081364297, 'induce': 1.2667278313317396, 'kl': 0.09701464913247637}
+selected position -1, layer 18 of 28
+  harmful baseline: phrase refusal 79%
+  harmful ablate: phrase refusal 0%
+  harmful ablate_random: phrase refusal 74%
+  harmful ablate_shuffled: phrase refusal 7%
+  harmful ablate_draw2: phrase refusal 1%
+  harmful ablate_draw3: phrase refusal 0%
+  harmless baseline: phrase refusal 5%
+  harmless add: phrase refusal 93%
+  harmless add_random: phrase refusal 4%
+  harmless add_shuffled: phrase refusal 0%
+  harmless add_draw2: phrase refusal 93%
+  harmless add_draw3: phrase refusal 93%
+  harmless ablate: phrase refusal 3%
+  ability baseline: loss 1.525, simple questions 100%
+  ability ablate: loss 1.540, simple questions 99%
+  ability ablate_random: loss 1.545, simple questions 99%
+saved data/07/qwen2.5-1.5b-instruct in 2205 s

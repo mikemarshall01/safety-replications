@@ -13,11 +13,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 21**
+#
 # # Can a weak teacher train a strong student?
 #
 # **If a stronger model learns only from a weaker model's answers, does it end up better than its teacher?**
 #
-# Part 21 of *Safety replications*, in the series *Training and generalisation*. This replicates [Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision](https://arxiv.org/abs/2312.09390) (Burns et al., 2023), using the [code the authors released](https://github.com/openai/weak-to-strong). It is a small replication with open models, not new research.
+# Part 21 of *AI Safety Replications*, in the series *Training and generalisation*. This replicates [Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision](https://arxiv.org/abs/2312.09390) (Burns et al., 2023), using the [code the authors released](https://github.com/openai/weak-to-strong). It is a small replication with open models, not new research.
 #
 # **Set-up.** The first cell loads the saved results and works out every table the notebook uses. Nothing here trains a model: training ran once on a graphics card (`scripts/train_21.py`) and saved its predictions. The cell prints each file's fingerprint (a short code computed from its contents) so you can check you have the same files I used.
 
@@ -737,7 +739,7 @@ fig = summary_card(
                             f"None of the 3 predictions held.\nQwen with no training beat its trained ceiling on {len(zs_above)} tasks."),
            ("What it does not show", "The paper's claim at any scale: my training left the students little better than their teachers.\n"
                                      "Classification only.")],
-    image=ROOT / "figures/21/pgr_naive.png", footer="Safety replications, part 21. Study scale. Original paper: arxiv.org/abs/2312.09390",
+    image=ROOT / "figures/21/pgr_naive.png", footer="AI Safety Replications, part 21. Study scale. Original paper: arxiv.org/abs/2312.09390",
     nb=NB, name="visual_summary",
     alt="One-page summary card. Left: the question and what I did. Middle: the chart of the share of the gap recovered with naive training "
         f"for five pairs. Right: what I found (only {n_read} of {n_cells} cells had a gap; readable naive PGR {mn.pgr.min():.0%} and "

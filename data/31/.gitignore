@@ -1,0 +1,4 @@
+# Trained lens weights (tier 2: about 28 MB each, kept on the PC and in R2) and the pilot speed file
+lenses/
+*.pt
+pilot_speed.json

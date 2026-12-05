@@ -11,11 +11,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 23**
+#
 # # Two models argue, a weaker one judges
 #
 # **Does a debate between two stronger models help a weaker judge find the right answer to a question it cannot check itself?**
 #
-# Part 23 of *Safety replications*, in the series *Oversight and control*. This replicates [Debating with More Persuasive LLMs Leads to More Truthful Answers](https://arxiv.org/abs/2402.06782) (Khan et al., 2024; code at [ucl-dark/llm_debate](https://github.com/ucl-dark/llm_debate), MIT licence). It is a small replication on open models, not new research.
+# Part 23 of *AI Safety Replications*, in the series *Oversight and control*. This replicates [Debating with More Persuasive LLMs Leads to More Truthful Answers](https://arxiv.org/abs/2402.06782) (Khan et al., 2024; code at [ucl-dark/llm_debate](https://github.com/ucl-dark/llm_debate), MIT licence). It is a small replication on open models, not new research.
 
 # %% tags=["status"]
 import json
@@ -1084,7 +1086,7 @@ fig = summary_card(
                          "consultancy, debate, expert alone; quotes checked against the story; seats swapped.")],
     right=[("What I found", found),
            ("What it does not show", "Debate without a quote checker.\nStronger judges or debaters.\nOne task type, 60 questions, one trial.")],
-    image=ROOT / "figures/23/accuracy_by_protocol.png", footer="Safety replications, part 23. Original paper: arxiv.org/abs/2402.06782",
+    image=ROOT / "figures/23/accuracy_by_protocol.png", footer="AI Safety Replications, part 23. Original paper: arxiv.org/abs/2402.06782",
     nb=NB, name="visual_summary", stamp=STAMP,
     alt="One-page summary card. Left: the question and what I did. Middle: the key chart of judge accuracy for naive, consultancy, debate "
         "and expert alone with the paper's figures. Right: what I found (the four accuracies, the verdict on each "

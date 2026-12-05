@@ -1,0 +1,19 @@
+{
+ "tag": "gpt2",
+ "unit": "logit",
+ "recipe": {
+  "steps": 128,
+  "tokens_per_step": 16384,
+  "seq_len": 256,
+  "lr": 1.0,
+  "momentum": 0.9,
+  "nesterov": true,
+  "weight_decay": 0.001,
+  "clip": 1.0,
+  "micro_seqs": 8
+ },
+ "kind": "logit lens (identity map)",
+ "identity_max_abs_diff_loss": 0.0,
+ "identity_max_abs_diff_kl": 0.0,
+ "identity_passages": 20
+}

@@ -1,0 +1,22 @@
+{
+ "samples": [
+  {
+   "tokens": 252,
+   "fvu": 0.18177364492491913,
+   "variance_explained": 0.8182263550750809,
+   "l0_mean": 84.65079365079364,
+   "loss_clean": 2.880589269822644,
+   "loss_spliced": 3.0014265737225934,
+   "delta_loss": 0.1208373038999496,
+   "dead_features": 10524,
+   "n_features": 16384,
+   "sample": 0,
+   "passages": 4,
+   "seconds": 28.4
+  }
+ ],
+ "mean_resid_norm": 155.32320404052734,
+ "seq_len": 64,
+ "dataset": "HuggingFaceFW/fineweb-edu/sample-10BT",
+ "dataset_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+}

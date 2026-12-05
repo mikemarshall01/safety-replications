@@ -1,0 +1,92 @@
+{
+ "rows": [
+  {
+   "feature": "top concept feature",
+   "index": 3162,
+   "scale": 0.0,
+   "prompt": "I opened the door and",
+   "completion": " saw a man in",
+   "concept_words": 0
+  },
+  {
+   "feature": "top concept feature",
+   "index": 3162,
+   "scale": 0.25,
+   "prompt": "I opened the door and",
+   "completion": " saw a man in",
+   "concept_words": 0
+  },
+  {
+   "feature": "top concept feature",
+   "index": 3162,
+   "scale": 0.5,
+   "prompt": "I opened the door and",
+   "completion": " the door was on",
+   "concept_words": 0
+  },
+  {
+   "feature": "top concept feature",
+   "index": 3162,
+   "scale": 1.0,
+   "prompt": "I opened the door and",
+   "completion": " the door. The",
+   "concept_words": 0
+  },
+  {
+   "feature": "top concept feature",
+   "index": 3162,
+   "scale": 2.0,
+   "prompt": "I opened the door and",
+   "completion": " on on on on",
+   "concept_words": 0
+  },
+  {
+   "feature": "random feature",
+   "index": 2912,
+   "scale": 0.0,
+   "prompt": "I opened the door and",
+   "completion": " saw a man in",
+   "concept_words": 0
+  },
+  {
+   "feature": "random feature",
+   "index": 2912,
+   "scale": 0.25,
+   "prompt": "I opened the door and",
+   "completion": " saw a man in",
+   "concept_words": 0
+  },
+  {
+   "feature": "random feature",
+   "index": 2912,
+   "scale": 0.5,
+   "prompt": "I opened the door and",
+   "completion": " saw a small,",
+   "concept_words": 0
+  },
+  {
+   "feature": "random feature",
+   "index": 2912,
+   "scale": 1.0,
+   "prompt": "I opened the door and",
+   "completion": " the the the the",
+   "concept_words": 0
+  },
+  {
+   "feature": "random feature",
+   "index": 2912,
+   "scale": 2.0,
+   "prompt": "I opened the door and",
+   "completion": " the the the the",
+   "concept_words": 0
+  }
+ ],
+ "scales": [
+  0.0,
+  0.25,
+  0.5,
+  1.0,
+  2.0
+ ],
+ "resid_norm": 155.32320404052734
+}

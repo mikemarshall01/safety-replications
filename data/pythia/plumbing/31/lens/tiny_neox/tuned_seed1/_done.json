@@ -1,0 +1,32 @@
+{
+  "files": {
+    "bias.json": {
+      "bytes": 130,
+      "sha256": "826584b38381aa2f"
+    },
+    "depth.npy": {
+      "bytes": 2648,
+      "sha256": "a392763793a54c28"
+    },
+    "examples.json": {
+      "bytes": 5737,
+      "sha256": "ef836b7bb8398f43"
+    },
+    "meta.json": {
+      "bytes": 388,
+      "sha256": "9db70116dd01c141"
+    },
+    "per_passage.npz": {
+      "bytes": 2273,
+      "sha256": "9533e0905d889501"
+    },
+    "train_loss.npy": {
+      "bytes": 768,
+      "sha256": "74bc66d87fc35564"
+    }
+  },
+  "seconds": 0.8,
+  "device": "cpu",
+  "dtype": "float32",
+  "torch": "2.15.0+cu132"
+}

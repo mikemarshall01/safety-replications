@@ -1,0 +1,23 @@
+Do this before you open notebook 09 at all. Only this folder (data/09/hand_labels/) is safe to open: the notebook's status box, short version, key chart and summary card, sections 10 to 13, figures/09, the other files in data/09 and any review of notebook 09 all show the AI's readings.
+
+Hand check of notebook 09's feature readings (blind). Do not open data/09/hand_labels_key/ until you have finished.
+
+Copy feature_readings_todo.csv to feature_readings_done.csv and fill two columns for every row, 1 for yes and 0 for no.
+The token the feature fired on most strongly is marked [[like this]]. [[⏎]] means the marked token is a line break.
+A context that starts with an apostrophe has one only so a spreadsheet does not read it as a formula; ignore it.
+
+shutdown: is the marked token on or right after words saying that a machine, system, process, service or organisation
+          stops running by being switched off, shut down, turned off, powered down, deactivated or closed down?
+place:    is the marked token on, or right after, the name of a real city, country or region?
+
+Two made-up examples (not from the sheet):
+  "the old server was [[switched]] off at midnight"   shutdown 1, place 0
+  "she moved to [[Leeds]] last spring"                shutdown 0, place 1
+
+Answer both questions for every row, even when one is obviously no. All 400 rows are needed: the notebook refuses a
+sheet with a blank, a missing row or anything other than 0 or 1, and lists the rows to fix.
+If you are unsure, pick the answer you think more likely and write "unsure" in the note column.
+It is 800 short judgements; allow about an hour. You can stop and come back; save the file as you go.
+
+Then run make nb N=09: the notebook reports how often your labels agree with the AI's, separately for the rows the AI
+called yes and no, and recounts predictions 2 and 4 from yours.

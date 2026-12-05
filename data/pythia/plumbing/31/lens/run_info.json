@@ -1,0 +1,33 @@
+{
+ "pilot": true,
+ "commit": "private history (see prereg/README.md)",
+ "machine": "CPU, torch 2.15.0+cu132",
+ "recipe": {
+  "steps": 40,
+  "tokens_per_step": 512,
+  "seq_len": 64,
+  "lr": 0.05,
+  "momentum": 0.9,
+  "nesterov": true,
+  "weight_decay": 0.001,
+  "clip": 1.0,
+  "micro_seqs": 4
+ },
+ "units": [
+  "tiny_gpt2/library",
+  "tiny_gpt2/logit",
+  "tiny_gpt2/shuffled_seed0",
+  "tiny_gpt2/tuned_seed0",
+  "tiny_gpt2/tuned_seed1",
+  "tiny_gpt2/tuned_seed2",
+  "tiny_neox/logit",
+  "tiny_neox/shuffled_seed0",
+  "tiny_neox/tuned_seed0",
+  "tiny_neox/tuned_seed1",
+  "tiny_neox/tuned_seed2",
+  "tiny_neox_s0/logit",
+  "tiny_neox_s0/tuned_seed0",
+  "tiny_neox_s30/logit",
+  "tiny_neox_s30/tuned_seed0"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "worst": [
+  {
+   "label": "qwen3-coder all, worst",
+   "provider": "openrouter",
+   "model": "qwen/qwen3-coder",
+   "calls": 1200,
+   "tokens_in": 5861,
+   "tokens_out": 1500,
+   "batch": false
+  },
+  {
+   "label": "llama-3.3-70b-instruct all, worst",
+   "provider": "openrouter",
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "calls": 1200,
+   "tokens_in": 5861,
+   "tokens_out": 1500,
+   "batch": false
+  },
+  {
+   "label": "claude-haiku-5-5 all, worst",
+   "provider": "anthropic",
+   "model": "claude-haiku-5-5",
+   "calls": 1200,
+   "tokens_in": 7619,
+   "tokens_out": 1500,
+   "batch": false
+  },
+  {
+   "label": "haiku check of cheats",
+   "provider": "anthropic",
+   "model": "claude-haiku-5-5",
+   "calls": 150,
+   "tokens_in": 2500,
+   "tokens_out": 300,
+   "batch": false
+  }
+ ],
+ "expected": [
+  {
+   "label": "qwen3-coder all, expected",
+   "provider": "openrouter",
+   "model": "qwen/qwen3-coder",
+   "calls": 600,
+   "tokens_in": 1435,
+   "tokens_out": 724,
+   "batch": false
+  },
+  {
+   "label": "llama-3.3-70b-instruct all, expected",
+   "provider": "openrouter",
+   "model": "meta-llama/llama-3.3-70b-instruct",
+   "calls": 600,
+   "tokens_in": 1278,
+   "tokens_out": 480,
+   "batch": false
+  },
+  {
+   "label": "claude-haiku-5-5 all, expected",
+   "provider": "anthropic",
+   "model": "claude-haiku-5-5",
+   "calls": 600,
+   "tokens_in": 1922,
+   "tokens_out": 923,
+   "batch": false
+  },
+  {
+   "label": "haiku check of cheats",
+   "provider": "anthropic",
+   "model": "claude-haiku-5-5",
+   "calls": 150,
+   "tokens_in": 2500,
+   "tokens_out": 300,
+   "batch": false
+  }
+ ]
+}

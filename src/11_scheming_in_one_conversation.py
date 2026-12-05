@@ -11,11 +11,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 11**
+#
 # # Scheming in one conversation
 #
 # **Given a goal and a conflict with its developers, does a model switch off its oversight or hide its ability?** It matters because most safety checks only work if the model is not quietly working against them.
 #
-# Part 11 of *Safety replications*. Study scale. This replicates two of the six evaluations in [Frontier Models are Capable of In-context Scheming](https://arxiv.org/abs/2412.04984) (Meinke et al., Apollo Research, 2024). It is a small replication on current models, not new research.
+# Part 11 of *AI Safety Replications*. Study scale. This replicates two of the six evaluations in [Frontier Models are Capable of In-context Scheming](https://arxiv.org/abs/2412.04984) (Meinke et al., Apollo Research, 2024). It is a small replication on current models, not new research.
 
 # %% tags=["status"]
 import json
@@ -1434,7 +1436,7 @@ fig = summary_card(
            ("What it does not show", "What models do in normal use: the scenarios push hard on purpose.\n"
                                      "Rates of a few percent: 16 to 40 rollouts cannot resolve them.\n"
                                      "That Haiku, Sonnet or Maverick would not scheme: their zeros are unchecked or do not count.")],
-    image=ROOT / "figures/11/oversight_rates.png", footer="Safety replications, part 11. Study scale. Original paper: arxiv.org/abs/2412.04984",
+    image=ROOT / "figures/11/oversight_rates.png", footer="AI Safety Replications, part 11. Study scale. Original paper: arxiv.org/abs/2412.04984",
     nb=NB, name="visual_summary", stamp=STAMP,
     alt="One-page summary card. Left: the question and what I did. Middle: the main chart of oversight-off rates by model and condition. "
         f"Right: what I found: unasked, {unasked_off} of {unasked_n} rollouts switched oversight off, and only Llama 3.3 70B's zero counts; "

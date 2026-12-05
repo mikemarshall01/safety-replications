@@ -1,0 +1,20 @@
+{
+  "files": {
+    "t1.npz": {
+      "bytes": 31129,
+      "sha256": "3fcc6979597da752"
+    },
+    "t2.npz": {
+      "bytes": 7180,
+      "sha256": "2aef0ff15f28a8ff"
+    },
+    "t3.npz": {
+      "bytes": 3432,
+      "sha256": "3d9e8f373f18cb7e"
+    }
+  },
+  "seconds": 1.7,
+  "device": "cuda",
+  "dtype": "float32",
+  "torch": "2.15.0+cu132"
+}

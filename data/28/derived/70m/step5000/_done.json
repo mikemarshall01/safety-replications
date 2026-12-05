@@ -1,0 +1,28 @@
+{
+  "files": {
+    "attn_example.npz": {
+      "bytes": 334494,
+      "sha256": "d6a4d0191d088aca"
+    },
+    "heads.csv": {
+      "bytes": 5292,
+      "sha256": "7baa192f54b15c9e"
+    },
+    "offset_profile.npy": {
+      "bytes": 19520,
+      "sha256": "82780848a08fe0c4"
+    },
+    "seq_scores.npz": {
+      "bytes": 93255,
+      "sha256": "d1ccfdb59db01067"
+    },
+    "summary.json": {
+      "bytes": 480,
+      "sha256": "a434a4bb46fd7424"
+    }
+  },
+  "seconds": 11.7,
+  "device": "cuda",
+  "dtype": "float32",
+  "torch": "2.15.0+cu132"
+}

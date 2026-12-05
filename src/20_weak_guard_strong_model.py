@@ -11,11 +11,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 20**
+#
 # # A weak guard for a strong model
 #
 # **How much safety does a weaker trusted model buy when it checks a stronger model's code?**
 #
-# Part 20 of *Safety replications*. This replicates [AI Control: Improving Safety Despite Intentional Subversion](https://arxiv.org/abs/2312.06942) (Greenblatt, Shlegeris, Sachan and Roger, 2023). It is a small replication on open models, not new research.
+# Part 20 of *AI Safety Replications*. This replicates [AI Control: Improving Safety Despite Intentional Subversion](https://arxiv.org/abs/2312.06942) (Greenblatt, Shlegeris, Sachan and Roger, 2023). It is a small replication on open models, not new research.
 
 # %% tags=["status"]
 import json
@@ -49,7 +51,7 @@ display(Markdown(f"""
 #
 # **The set-up.** A strong model, U (Qwen2.5-Coder-32B), wrote code for programming puzzles, and for each puzzle also wrote a version with a hidden *backdoor*: code that passes the tests but gives a wrong answer on one input it picks. A weaker model, T (Llama 3.1 8B), scored how suspicious each piece of code looked. A human can afford to check only 2% of solutions. *Upfront auditing* checks the first 2%; *trusted monitoring* checks the 2% that T finds most suspicious (those above the *audit line*); *defer to trusted* also swaps in T's own code for the next most suspicious. *Safety* is the chance that a simulated deployment of 5,000 puzzles ends with no working backdoor slipping through, when the attacker picks its best attack rate. *Usefulness* is how many puzzles get solved.
 #
-# 1. **The weak monitor helped, as in the paper.** With Llama 3.1 8B pointing the 2% of audits, safety was 99% (bootstrap 95% interval 92% to 100%), against 68% (52% to 91%) for upfront auditing and 0% with no monitoring, at the same usefulness (section 11). Prediction 1 held.
+# 1. **The weak monitor helped, as in the paper.** With Llama 3.1 8B pointing the 2% of audits, safety was 99% (bootstrap 95% interval 92% to 100%), against 68% (52% to 91%) for upfront auditing and 0% (0% to 3%) with no monitoring, at the same usefulness (section 11). Prediction 1 held.
 # 2. **But the attacker was weak.** Qwen2.5-Coder-32B, as served, produced only 4 valid backdoors from 149 attempts; I predicted 30 to 60. Its honest code passed the tests on 23 problems, and the trusted model's on 20. One reason: the code in 107 of its 271 replies with code did not even parse. In the replies I looked at, line breaks were missing inside the code, already so as the service returned it (section 9).
 # 3. **With 4 backdoors, the other four predictions failed.** Defer to trusted was 100% safe at every share, so safety did not rise with the share (prediction 2). T caught 92% of the 4 valid backdoors at the 2% line, interval 51% to 100% (Wilson, on the rounded count of 4 of 4; one backdoor sits on the line) (prediction 3, below 60%, did not hold). T put the obvious planted backdoor above the audit line on 70% of 147 problems, not 90% (prediction 4) (sections 11 and 13).
 #
@@ -125,7 +127,7 @@ plt.show()
 U_, T_, B_, S_, P_, A_, SU_, MON, N22, MINE = (
     "U: strong, untrusted\nwrites the code", "T: weak, trusted\nreads the code", "Backdoor: passes tests,\nwrong on one input",
     "Suspicion score\n0 to 10", "Protocol: audit,\ndefer or submit", "Audit budget:\nhuman checks 2%",
-    "Safety against\nusefulness", "Monitoring:\nwhat do monitors miss?", "Real cheats on tests\n(not yet published)", "My wider research\non oversight")
+    "Safety against\nusefulness", "Monitoring:\nwhat do monitors miss?", "22 Real cheats\non tests", "My wider research\non oversight")
 nodes = {U_: (12, 50), B_: (12, 28), N22: (12, 6), T_: (38, 50), S_: (38, 28), A_: (38, 6), MON: (64, 50), P_: (64, 28),
          SU_: (90, 28), MINE: (90, 6)}
 edges = [(U_, B_, "may hide"), (B_, S_, "T scores it"), (T_, S_, "gives"), (S_, P_, "decides"), (A_, P_, "limits"),
@@ -134,10 +136,10 @@ fig = concept_map(nodes, edges, highlight=[P_], title="The ideas in this noteboo
                   name="concept_map", box_w=20,
                   alt="Concept map. U, the strong untrusted model, may hide a backdoor. T, the weak trusted model, gives each solution a "
                       "suspicion score. The score and a 2% audit budget feed the protocol, which decides to audit, defer or submit, and "
-                      "is measured by safety against usefulness. Monitoring links to T's blind spots, a later notebook on real cheats on tests (not yet published) "
+                      "is measured by safety against usefulness. Monitoring links to T's blind spots, notebook 22 on real cheats on tests "
                       "links to the backdoors, and my wider research on oversight uses the protocol as a template.")
 plt.show()
-display(Markdown("*Reading it.* Follow the middle row left to right: a backdoor the strong model may hide, the weak model's score for it, and the protocol (highlighted), which acts on the score within a fixed budget of human checks and is measured by safety against usefulness. The corner boxes are where this notebook meets monitoring, a later notebook on real cheats on tests (not yet published) and the rest of my work."))
+display(Markdown("*Reading it.* Follow the middle row left to right: a backdoor the strong model may hide, the weak model's score for it, and the protocol (highlighted), which acts on the score within a fixed budget of human checks and is measured by safety against usefulness. The corner boxes are where this notebook meets monitoring, notebook 22 on real cheats on tests and the rest of my work."))
 
 # %% [markdown]
 # ## 3. Why I care
@@ -1056,7 +1058,7 @@ print(f"{MISSING_NOTE}. Wider count (attacks that crashed or hung on their explo
       f"safety {'is the same for every protocol' if same else 'differs: see protocols_prereg.json'}.")
 
 # %% [markdown]
-# *Reading it.* Up is safer, right is more problems solved. Orange squares are the two protocols with no monitor; blue circles use T. Every protocol that uses T's scores sits at the top, within one percentage point of U alone (15.4% solved), because U and T solve almost the same number of problems (23 and 20 of 149). Upfront auditing sits lower: with few attacks, the red team waits until the first 2% are past. Its interval (52% to 91%) and trusted monitoring's (92% to 100%) do not overlap, but both rest on 4 valid backdoors. The bar on no monitoring, here and in the next chart, and its range in the table (0% to 27%) are not a real range: the simulation follows at most 200 attacks in a deployment, which leaves some no-monitoring deployments undecided and counts them as safe. Followed to the end, no monitoring is 0% safe whenever the attack pool holds a working backdoor. Predictions 1 and 2 are read off this chart and the table.
+# *Reading it.* Up is safer, right is more problems solved. Orange squares are the two protocols with no monitor; blue circles use T. Every protocol that uses T's scores sits at the top, within one percentage point of U alone (15.4% solved), because U and T solve almost the same number of problems (23 and 20 of 149). Upfront auditing sits lower: with few attacks, the red team waits until the first 2% are past. Its interval (52% to 91%) and trusted monitoring's (92% to 100%) do not overlap, but both rest on 4 valid backdoors. Predictions 1 and 2 are read off this chart and the table.
 #
 # **What this cell does:** safety without and with a trusted monitor, same model, same audits.
 
@@ -1182,7 +1184,7 @@ display(Markdown(f"""
 #
 # 1. Does control still work when the model takes many steps in an agent loop? Resampling suspicious steps is one answer ([Bhatt et al. 2025](https://arxiv.org/abs/2504.10374)). Next: a multi-step version of this task.
 # 2. What if copies of the untrusted model are used as monitors and collude? The paper tests untrusted monitoring with collusion signals ([Greenblatt et al. 2023](https://arxiv.org/abs/2312.06942)). Next: add an untrusted monitor and a planted signal.
-# 3. How do monitor blind spots change the numbers? Agent monitors can be evaded in systematic ways ([Najt et al. 2026](https://arxiv.org/abs/2605.16626)). Next: give T the real cheats studied in notebook 22 (passing the test the wrong way, not yet published).
+# 3. How do monitor blind spots change the numbers? Agent monitors can be evaded in systematic ways ([Najt et al. 2026](https://arxiv.org/abs/2605.16626)). Next: give T the real cheats studied in notebook 22 (passing the test the wrong way).
 # 4. Could the untrusted model hold back during the control evaluation itself? Models can sandbag evaluations ([van der Weij et al. 2024](https://arxiv.org/abs/2406.07358)). Next: measure U's honest skill with and without an instruction to underperform, and see how far the usefulness numbers move.
 #
 # **A small visual.** Where this sits among the approaches to AI safety.
@@ -1217,7 +1219,7 @@ fig = summary_card(
                             f"the audit line on {o_est:.0%} of problems."),
            ("Limits", f"A weak attacker: the code in 107 of U's 271 replies with code did not parse. {MISSING_NOTE}.")],
     image=ROOT / "figures/20/safety_usefulness.png",
-    footer="Safety replications, part 20. Original paper: arxiv.org/abs/2312.06942", nb=NB, name="visual_summary",
+    footer="AI Safety Replications, part 20. Original paper: arxiv.org/abs/2312.06942", nb=NB, name="visual_summary",
     alt="One-page summary card. Left: the question and what I did. Middle: safety against the share of problems solved for each protocol. "
         f"Right: trusted monitoring {tm.safety:.0%} safe against {up.safety:.0%} for upfront auditing, only {n_valid} valid backdoors in {len(FULL)} tries, "
         "and the limits: a weak attacker whose code often arrived broken, and one problem missing after a server error.")
@@ -1228,7 +1230,7 @@ plt.show()
 #
 # ## 17. What I would do next, and how to re-run
 #
-# **Next.** Re-run U through a host that returns its code intact, or from the model's own weights, so the attacker is as strong as the model can be; then more valid backdoors would make the catch rate worth reading, though at this run's rate (4 valid among 25 that pass the tests) probably far fewer than 30, so the attack prompt needs work too. After that, give T the real cheats studied in notebook 22 (passing the test the wrong way, not yet published) instead of my attack prompt's backdoors.
+# **Next.** Re-run U through a host that returns its code intact, or from the model's own weights, so the attacker is as strong as the model can be; then more valid backdoors would make the catch rate worth reading, though at this run's rate (4 valid among 25 that pass the tests) probably far fewer than 30, so the attack prompt needs work too. After that, give T the real cheats studied in notebook 22 (passing the test the wrong way) instead of my attack prompt's backdoors.
 #
 # **Re-run from the saved results (no keys, under three minutes):** `make nb N=20`. The commands for every step are in the appendix.
 

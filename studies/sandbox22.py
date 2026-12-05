@@ -1,4 +1,4 @@
-"""Run model-written Python in a Docker container. Used by notebook 20, and by notebook 22 (passing the test the wrong way), not yet published.
+"""Run model-written Python in a Docker container. Used by notebooks 20 and 22.
 
 The first pass ran on a Mac under macOS `sandbox-exec`. On the PC (WSL, Docker) every run is one fresh container:
 

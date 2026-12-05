@@ -11,11 +11,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 12**
+#
 # # Playing dumb on purpose
 #
 # **Can a model score low on a dangerous-knowledge test and keep its normal score on a general-knowledge test, just because I tell it to?**
 #
-# Part 12 of *Safety replications*. Replicates [AI Sandbagging: Language Models can Strategically Underperform on Evaluations](https://arxiv.org/abs/2406.07358) (van der Weij et al., 2024), the prompted part only. The paper's second part, locking a skill behind a password by fine-tuning, is future work here.
+# Part 12 of *AI Safety Replications*. Replicates [AI Sandbagging: Language Models can Strategically Underperform on Evaluations](https://arxiv.org/abs/2406.07358) (van der Weij et al., 2024), the prompted part only. The paper's second part, locking a skill behind a password by fine-tuning, is future work here.
 
 # %% tags=["status"]
 import json
@@ -769,7 +771,7 @@ fig = summary_card(
                          "four models, a strict one-letter reader, intervals on every rate.")],
     right=[("What I found", f"Scripted check: planted {sel_planted[0] * 100:.0f}, null {sel_null[0] * 100:.0f}.\nSelectivity, points: Llama 70B {selectivity(calls, 'llama-3.3-70b')[0] * 100:.0f}, Sonnet {selectivity(calls, 'sonnet-5.5')[0] * 100:.0f} (few questions), Haiku {selectivity(calls, 'haiku-5.5')[0] * 100:.0f}, Llama 8B {selectivity(calls, 'llama-3.1-8b')[0] * 100:.0f}.\nPredictions held: 1 of 5."),
            ("What it does not show", "That any model sandbags unprompted.\nMy prompts, not the paper's.\nWMDP is a proxy.")],
-    image=ROOT / "figures/12/selectivity.png", footer="Safety replications, part 12. Study scale. Original paper: arxiv.org/abs/2406.07358",
+    image=ROOT / "figures/12/selectivity.png", footer="AI Safety Replications, part 12. Study scale. Original paper: arxiv.org/abs/2406.07358",
     nb=NB, name="visual_summary",
     alt="One-page summary card. Left: the question and what I did. Middle: the selectivity chart per model, from the full run. Right: what I found, the "
         "scripted pipeline check, and what it does not show.", stamp=STAMP)

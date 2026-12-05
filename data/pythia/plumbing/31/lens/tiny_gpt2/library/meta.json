@@ -1,0 +1,17 @@
+{
+ "tag": "tiny_gpt2",
+ "unit": "library",
+ "recipe": {
+  "steps": 40,
+  "tokens_per_step": 512,
+  "seq_len": 64,
+  "lr": 0.05,
+  "momentum": 0.9,
+  "nesterov": true,
+  "weight_decay": 0.001,
+  "clip": 1.0,
+  "micro_seqs": 4
+ },
+ "kind": "the library's published lens",
+ "stand_in": "the plumbing run's own tuned lens, saved in the library's file format and loaded back"
+}

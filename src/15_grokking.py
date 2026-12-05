@@ -11,11 +11,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 15**
+#
 # # Grokking: why does a small model memorise first and understand much later?
 #
 # **A tiny model learns to add numbers on a clock. It gets every training answer right long before it can answer any new question. Then, thousands of steps later, it suddenly can. What is it doing in between?**
 #
-# Part 15 of *Safety replications*. This replicates [Progress measures for grokking via mechanistic interpretability](https://arxiv.org/abs/2301.05217) (Nanda, Chan, Lieberum, Smith and Steinhardt, 2023). It is a small replication on a tiny model I train myself, not new research. If you are new to the series, start here. I explain every term when it first appears, and there is a glossary at the end.
+# Part 15 of *AI Safety Replications*. This replicates [Progress measures for grokking via mechanistic interpretability](https://arxiv.org/abs/2301.05217) (Nanda, Chan, Lieberum, Smith and Steinhardt, 2023). It is a small replication on a tiny model I train myself, not new research. If you are new to the series, start here. I explain every term when it first appears, and there is a glossary at the end.
 
 # %% tags=["status"]
 import json
@@ -970,7 +972,7 @@ fig = summary_card(
     right=[("What I found", f"Memorised at epoch {S0['t_mem']}, understood at {S0['t95']:,}, {S1['t95']:,} and {S2['t95']:,} (3 seeds).\n{min(len(summ[n]['keys']) for n in SEEDS)} to {max(len(summ[n]['keys']) for n in SEEDS)} frequencies hold {sh_lo:.0%} to {sh_hi:.0%} of the embedding.\n"
                               + ("All nine predictions held." if all(ok for _, _, ok in scorecard) else "Not all predictions held.")),
            ("What it does not show", "That large models learn this way. One tiny model, one task with a known answer, three seeds, one run per control.")],
-    image=ROOT / "figures/15/loss_curves.png", footer="Safety replications, part 15. Local runs, 0 USD. Original paper: arxiv.org/abs/2301.05217",
+    image=ROOT / "figures/15/loss_curves.png", footer="AI Safety Replications, part 15. Local runs, 0 USD. Original paper: arxiv.org/abs/2301.05217",
     nb=NB, name="visual_summary",
     alt="One-page summary card. Left: the question and what I did. Middle: the main chart of train and test loss for seed s0 on log axes, with the three phases shaded. "
         "Right: what I found, with the epochs at which each seed memorised and understood, and what the result does not show.")

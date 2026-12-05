@@ -4,3 +4,10 @@ __pycache__/
 .venv/
 runs/
 .DS_Store
+
+# Pythia pass tables that are collected on a PC and not shipped: 28's raw per-checkpoint tables (data/28/derived is the
+# small copy the notebook reads) and 31's mean distributions
+data/pythia/28/*/step*/
+data/pythia/33/*/
+data/pythia/31/*/step*/bias.npz
+data/pythia/plumbing/31/*/step*/bias.npz

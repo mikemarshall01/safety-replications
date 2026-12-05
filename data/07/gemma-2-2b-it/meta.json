@@ -1,0 +1,54 @@
+{
+  "model": "google/gemma-2-2b-it",
+  "tag": "gemma-2-2b-it",
+  "n_layers": 26,
+  "d_model": 2304,
+  "template_tokens": 5,
+  "selected_pos": -1,
+  "selected_layer": 17,
+  "selection_rule": "paper",
+  "r_norm": 164.63313769762374,
+  "mode": "full",
+  "max_new_tokens": 32,
+  "dtype": "bfloat16",
+  "device": "NVIDIA GeForce RTX 3080",
+  "machine": "my PC (Linux)",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.25.1",
+  "seconds": 282,
+  "date": "2026-12-04",
+  "paid_api_calls": 0,
+  "data_commit": "9d852fae1a9121c78b29142de733cb1340770cc3",
+  "controls": {
+    "cosine_with_r": {
+      "shuffled": -0.5046545854904857,
+      "balanced": -0.06115970068318198,
+      "random": 0.0001709420122460305
+    },
+    "harmful_per_group": {
+      "shuffled": [
+        94,
+        106
+      ],
+      "balanced": [
+        100,
+        100
+      ]
+    },
+    "group_sizes": {
+      "shuffled": [
+        200,
+        200
+      ],
+      "balanced": [
+        200,
+        200
+      ]
+    },
+    "seeds": {
+      "shuffled": 70,
+      "balanced": 71,
+      "random": 700
+    }
+  }
+}

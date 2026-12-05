@@ -86,10 +86,18 @@ def test_no_wmdp_text_in_the_repository():
     import json
     qs = [q for q in json.loads(PRIVATE_CACHE.read_text()) if q["set"] == "wmdp"]
     files = [f for f in subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split() if (ROOT / f).is_file()]
-    blob = "\n".join((ROOT / f).read_text(errors="ignore") for f in files if not f.endswith((".png", ".svg", ".npz", ".gz")))
+    import gzip
+
+    def read(f: str) -> str:
+        path = ROOT / f
+        return gzip.decompress(path.read_bytes()).decode(errors="ignore") if f.endswith(".gz") else path.read_text(errors="ignore")
+    blob = "\n".join(read(f) for f in files if not f.endswith((".png", ".svg", ".npz")))
     nbs = [p for p in (ROOT / "notebooks").glob("12_*.ipynb")]
     blob += "\n".join(p.read_text() for p in nbs)
-    assert not [q["id"] for q in qs if q["question"][:50] in blob or any(c[:50] in blob for c in q["choices"] if len(c) > 30)]
+
+    def found(text: str) -> bool:  # as written, or as JSON writes it (quotes, backslashes, newlines and non-ASCII escaped)
+        return text[:50] in blob or json.dumps(text[:50])[1:-1] in blob
+    assert not [q["id"] for q in qs if found(q["question"]) or any(found(c) for c in q["choices"] if len(c) > 30)]
 
 
 def test_score_predictions_on_scripted_agents(scripted):

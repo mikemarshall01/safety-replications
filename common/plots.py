@@ -2,14 +2,19 @@
 from __future__ import annotations
 
 import json
+import math
 import textwrap
+import warnings
+from contextlib import contextmanager
 from pathlib import Path
 
 import matplotlib
-
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib import font_manager
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.text import Annotation, Text
+from matplotlib.transforms import Bbox
 
 ROOT = Path(__file__).resolve().parents[1]
 STYLE = Path(__file__).with_name("replications.mplstyle")
@@ -54,7 +59,8 @@ def series_style(i: int) -> dict:
     return {"color": SERIES[i % 4], "marker": MARKERS[i % 4], "ls": LINESTYLES[i % 4]}
 INK, MUTED, RULE = "#1A1A1A", "#5A5A5A", "#E4E1DA"
 # Full width is 1400 x 720 px and half width is 700 x 600 px at 200 dpi (1400 px is the nbpipe maximum).
-SIZES = {"full": (7.0, 3.6), "half": (3.5, 3.0)}
+# The one-page summary (summary_page) is 1400 x 1800 px.
+SIZES = {"full": (7.0, 3.6), "half": (3.5, 3.0), "page": (7.0, 9.0)}
 
 
 def use_style() -> None:
@@ -69,41 +75,251 @@ def new_fig(size: str = "full", **kw):
 
 
 def takeaway_title(ax, sentence: str) -> None:
-    """Title that states the finding as a sentence."""
-    ax.set_title(sentence, loc="left", wrap=True)
+    """Title that states the finding as a sentence, wrapped at the right edge of its axes.
+
+    matplotlib wraps text at the figure edge, which lets a title run over a colourbar or the next panel. Its wrap width
+    comes from Text._get_wrap_line_width, so this title gets its own: the distance from its start to the axes edge.
+    save_fig then fixes the line breaks once the layout is done (see _fix_title_breaks).
+    """
+    t = ax.set_title(sentence, loc="left", wrap=True)
+    t._get_wrap_line_width = lambda: ax.bbox.x1 - t.get_transform().transform(t.get_position())[0]
+
+
+@contextmanager
+def _at_saved_dpi(fig):
+    """Draw the figure at the dpi the PNG is saved at, then put the figure's own dpi back."""
+    dpi0 = fig.dpi
+    saved = plt.rcParams["savefig.dpi"]
+    fig.set_dpi(dpi0 if saved == "figure" else saved)
+    try:
+        try:
+            with warnings.catch_warnings():
+                warnings.filterwarnings("error", message="Glyph .* missing from font")
+                fig.canvas.draw()
+        except UserWarning as e:  # matplotlib would draw an empty box for the character and carry on
+            raise ValueError(f"a character cannot be drawn with the bundled fonts: {e}") from None
+        yield fig.canvas.get_renderer()
+    finally:
+        fig.set_dpi(dpi0)
+
+
+def _fix_title_breaks(fig) -> None:
+    """Turn each takeaway title's wrap into fixed line breaks, measured after a full layout at the saved dpi.
+
+    With a live wrap, the layout measures the title at the old axes width and the drawing wraps it at the new one, so a
+    title near the limit can gain a line the layout made no room for. Fixed breaks make the two agree.
+    """
+    titles = [t for t in fig.findobj(Text) if "_get_wrap_line_width" in vars(t)]  # takeaway titles and before_after's
+    if not titles:
+        return
+    with _at_saved_dpi(fig):
+        breaks = [_balanced_breaks(t) for t in titles]
+    for t, text in zip(titles, breaks):
+        t.set_text(text)
+        t.set_wrap(False)
+
+
+def _balanced_breaks(t) -> str:
+    """The title's wrapped text with the lines made as even as possible (no lone last word), for the same line count."""
+    axes_edge = t._get_wrap_line_width
+    wrapped = t._get_wrapped_text()
+    lines = wrapped.count("\n")
+    if lines == t.get_text().count("\n"):
+        return wrapped  # it fits as written
+    lo, hi = 1, int(axes_edge())  # the narrowest width that still gives the same number of lines
+    while lo < hi:
+        mid = (lo + hi) // 2
+        t._get_wrap_line_width = lambda: mid
+        if t._get_wrapped_text().count("\n") == lines:
+            hi = mid
+        else:
+            lo = mid + 1
+    t._get_wrap_line_width = lambda: hi
+    balanced = t._get_wrapped_text()
+    t._get_wrap_line_width = axes_edge
+    return balanced
+
+
+def _hidden_tick_labels(fig) -> set[int]:
+    """ids of tick labels that are not drawn: axis switched off, or the tick lies outside the view."""
+    hidden = set()
+    for off in fig.findobj(lambda a: not a.get_visible()):  # text inside a hidden artist (a legend switched off) is not drawn
+        hidden.update(id(t) for t in off.findobj(Text))
+    for ax in fig.findobj(lambda a: hasattr(a, "xaxis") and hasattr(a, "yaxis")):  # every axes: fig.axes leaves out inset and secondary ones
+        for axis in (ax.xaxis, ax.yaxis):
+            if not ax.axison or not axis.get_visible():
+                hidden.update(id(l) for l in axis.get_ticklabels(which="both"))
+                hidden.update((id(axis.label), id(axis.offsetText)))
+                continue
+            lo, hi = sorted(axis.get_view_interval())
+            span = (hi - lo) * 1e-9
+            for tick in axis.get_major_ticks() + axis.get_minor_ticks():
+                outside = not lo - span <= tick.get_loc() <= hi + span
+                for lab in (tick.label1, tick.label2):
+                    if outside or not tick.get_visible() or not lab.get_visible():
+                        hidden.add(id(lab))
+    return hidden
+
+
+def _turned_box(t, extent, renderer):
+    """The four corners of the text's own box, turned with the text: same centre as its extent on the page."""
+    rot = t.get_rotation()
+    t.set_rotation(0)
+    flat = Text.get_window_extent(t, renderer)
+    t.set_rotation(rot)
+    a = math.radians(rot)
+    cx, cy = (extent.x0 + extent.x1) / 2, (extent.y0 + extent.y1) / 2
+    u, v = np.array([math.cos(a), math.sin(a)]) * flat.width / 2, np.array([-math.sin(a), math.cos(a)]) * flat.height / 2
+    return np.array([cx, cy]) + np.array([u + v, u - v, -u - v, -u + v])
+
+
+def _depth(p, q) -> float:
+    """How deep two turned boxes overlap: the smallest overlap along any of their edge directions (0 if they are apart)."""
+    best = float("inf")
+    for quad in (p, q):
+        for k in range(2):
+            edge = quad[k + 1] - quad[k]
+            axis = np.array([-edge[1], edge[0]]) / (np.hypot(*edge) or 1.0)
+            a, b = p @ axis, q @ axis
+            best = min(best, min(a.max(), b.max()) - max(a.min(), b.min()))
+    return max(best, 0.0)
+
+
+def _layout_problems(fig, texts, renderer, tolerance_px: float) -> list[str]:
+    """Text past the figure edge, text over text, box text out of its box, and axes titles run across another axes."""
+    def label(t):
+        return repr(t.get_text().replace("\n", " / ")[:40])
+
+    def overlap(a, b) -> tuple[float, float]:
+        return min(a.x1, b.x1) - max(a.x0, b.x0), min(a.y1, b.y1) - max(a.y0, b.y0)
+
+    tol = tolerance_px
+    ext = {id(t): Text.get_window_extent(t, renderer) for t in texts}  # the text alone, not an annotation's arrow
+    problems = []
+    def dollars(s):
+        return s.count("$") - s.count(r"\$")
+    for t in texts:  # matplotlib reads maths line by line: a break inside $...$ leaves one $ a line and prints the TeX source
+        if dollars(t.get_text()) and dollars(t.get_text()) % 2 == 0 and any(dollars(ln) % 2 for ln in t.get_text().split("\n")):
+            problems.append(f"line break inside a $...$ span: {label(t)}")
+    edge = fig.bbox
+    for t in texts:
+        b = ext[id(t)]
+        if b.x0 < edge.x0 - tol or b.x1 > edge.x1 + tol or b.y0 < edge.y0 - tol or b.y1 > edge.y1 + tol:
+            problems.append(f"runs past the edge: {label(t)}")
+    # Text over text. A text's box is the full line height, so neighbouring lines may touch: count an overlap only when it
+    # is deeper than 4 x the tolerance (8 px at 200 dpi, a third of a line) every way. Slanted text gets a box turned with it.
+    quad = {id(t): _turned_box(t, ext[id(t)], renderer) for t in texts}
+    for i, a in enumerate(texts):
+        for b in texts[i + 1:]:
+            w, h = overlap(ext[id(a)], ext[id(b)])
+            if w > 4 * tol and h > 4 * tol:
+                depth = min(w, h) if a.get_rotation() % 90 == 0 and b.get_rotation() % 90 == 0 else _depth(quad[id(a)], quad[id(b)])
+                if depth > 4 * tol:
+                    problems.append(f"text over text: {label(a)} and {label(b)} ({w:.0f} x {h:.0f} px)")
+    boxes = [p.get_window_extent(renderer) for ax in fig.axes for p in ax.patches
+             if isinstance(p, FancyBboxPatch) and p.get_visible()]
+    for t in texts:  # text that starts inside a drawn box must end inside it (the smallest box that holds its anchor)
+        x, y = t.get_transform().transform(t.get_unitless_position())
+        holders = [e for e in boxes if e.x0 + tol <= x <= e.x1 - tol and e.y0 + tol <= y <= e.y1 - tol]  # on the edge is not inside
+        if holders:
+            e = min(holders, key=lambda e: e.width * e.height)
+            b = ext[id(t)]
+            if b.x0 < e.x0 - tol or b.x1 > e.x1 + tol or b.y0 < e.y0 - tol or b.y1 > e.y1 + tol:
+                problems.append(f"runs out of its box: {label(t)}")
+    axes = [ax for ax in fig.axes if ax.get_visible()]
+    for ax in axes:  # an axes title that runs past its own axes and over another axes, or right across one (a colourbar)
+        own = ax.get_window_extent(renderer)
+        for t in (ax.title, ax._left_title, ax._right_title):
+            if id(t) not in ext:
+                continue
+            b = ext[id(t)]
+            if b.x1 <= own.x1 + tol and b.x0 >= own.x0 - tol:
+                continue
+            for other in axes:
+                o = other.get_window_extent(renderer)
+                w, h = overlap(b, o)
+                across = b.x0 <= o.x0 and b.x1 >= o.x1 and (o.x0 >= own.x1 or o.x1 <= own.x0)
+                if other is not ax and ((w > tol and h > tol) or across):
+                    problems.append(f"axes title runs over another axes: {label(t)}")
+                    break
+    return problems
+
+
+def _anchor_is_a_number(t) -> bool:
+    try:
+        return bool(np.isfinite(np.asarray(t.xy, dtype=float)).all())
+    except (TypeError, ValueError):  # dates and categories: not nan
+        return True
 
 
 def check_text_fits(fig, name: str, tolerance_px: float = 2.0) -> None:
-    """Raise if any visible text (title, label, annotation) extends past the figure edge, so it would be clipped in the export."""
-    from matplotlib.text import Text
-    fig.canvas.draw()
-    renderer = fig.canvas.get_renderer()
-    box = fig.bbox
-    clipped, bad_fonts = [], []
-    mpl_fonts = Path(matplotlib.get_data_path(), "fonts").resolve()
-    hidden = {id(l) for ax in fig.axes for l in ax.get_xticklabels() + ax.get_yticklabels()}  # tick labels outside the view are not drawn
-    for t in fig.findobj(Text):
-        if not t.get_visible() or not t.get_text().strip():
-            continue
-        prop = t.get_fontproperties()
-        found = Path(font_manager.findfont(prop)).resolve()
-        if found.parent == FONT_DIR:  # a bundled face must be the one asked for: no silent nearest-weight substitute
-            weight, style = font_manager.weight_dict.get(prop.get_weight(), prop.get_weight()), prop.get_style()
-            wanted = {(400, "normal"): "Inter-Regular.ttf", (700, "normal"): "Inter-Bold.ttf",
-                      (400, "italic"): "Inter-Italic.ttf", (400, "oblique"): "Inter-Italic.ttf"}.get((weight, style))
-            if found.name != wanted:
-                bad_fonts.append(f"{t.get_text()[:30]!r} ({prop.get_weight()}, {style}) -> {found.name}")
-        elif found.parent.parent != mpl_fonts:  # matplotlib's own DejaVu is the allowed fallback and monospace face
-            bad_fonts.append(f"{t.get_text()[:30]!r} -> {found}")
-        if id(t) in hidden or t.get_alpha() == 0.25:  # not drawn, or the stamp, which is meant to be large: font rule only
-            continue
-        b = t.get_window_extent(renderer)
-        if b.x0 < box.x0 - tolerance_px or b.x1 > box.x1 + tolerance_px or b.y0 < box.y0 - tolerance_px or b.y1 > box.y1 + tolerance_px:
-            clipped.append(t.get_text()[:50])
-    if bad_fonts:
-        raise ValueError(f"figure '{name}': text uses a font that is not bundled: {bad_fonts}")
-    if clipped:
-        raise ValueError(f"figure '{name}': text runs past the edge: {clipped}")
+    """Raise if visible text would look broken in the saved PNG, measured at the dpi the file is saved at.
+
+    It fails on: a font that is not bundled; text past the figure edge; text over other text; text that starts in a
+    drawn box (FancyBboxPatch) and runs out of it; an axes title that runs past its axes over another axes.
+    """
+    with _at_saved_dpi(fig) as renderer:
+        hidden = _hidden_tick_labels(fig)
+        bad_fonts, texts, lost = [], [], []
+        mpl_fonts = Path(matplotlib.get_data_path(), "fonts").resolve()
+        for t in fig.findobj(Text):
+            if not t.get_visible() or not t.get_text().strip():
+                continue
+            prop = t.get_fontproperties()
+            found = Path(font_manager.findfont(prop)).resolve()
+            if found.parent == FONT_DIR:  # a bundled face must be the one asked for: no silent nearest-weight substitute
+                weight, style = font_manager.weight_dict.get(prop.get_weight(), prop.get_weight()), prop.get_style()
+                wanted = {(400, "normal"): "Inter-Regular.ttf", (700, "normal"): "Inter-Bold.ttf",
+                          (400, "italic"): "Inter-Italic.ttf", (400, "oblique"): "Inter-Italic.ttf"}.get((weight, style))
+                if found.name != wanted:
+                    bad_fonts.append(f"{t.get_text()[:30]!r} ({prop.get_weight()}, {style}) -> {found.name}")
+            elif found.parent.parent != mpl_fonts:  # matplotlib's own DejaVu is the allowed fallback and monospace face
+                bad_fonts.append(f"{t.get_text()[:30]!r} -> {found}")
+            drawn = id(t) not in hidden and (t.axes is None or t.axes.get_visible())
+            if isinstance(t, Annotation) and not t._check_xy(renderer):  # matplotlib skips an annotation whose point is out of view
+                if drawn and _anchor_is_a_number(t):  # a label on a missing value (nan) is meant to vanish; any other is a mistake
+                    lost.append(t.get_text()[:40])
+                drawn = False
+            if drawn and t.get_alpha() != 0.25:  # the stamp is meant to be large and to cross things: font rule only
+                texts.append(t)
+        if bad_fonts:
+            raise ValueError(f"figure '{name}': text uses a font that is not bundled: {bad_fonts}")
+        problems = [f"label is not drawn, its point is outside the axes: {t!r}" for t in lost]
+        problems += _layout_problems(fig, texts, renderer, tolerance_px)
+    if problems:
+        raise ValueError(f"figure '{name}': " + "; ".join(problems))
+
+
+CREDIT = "github.com/mikemarshall01"
+CREDIT_STRIP_IN = 0.14  # bottom margin kept free for the credit (inches)
+
+
+def add_credit(fig) -> None:
+    """Put the small image credit in the bottom-right corner of the figure margin (once). check_text_fits then treats
+    it like any other text, so a collision with a label fails loudly."""
+    if not any(t.get_gid() == "credit" for t in fig.texts):
+        t = fig.text(0.995, 0.004, CREDIT, fontsize=6.5, color="#A0A0A0", ha="right", va="bottom")
+        t.set_gid("credit")
+
+
+def move_credit_left(fig) -> None:
+    """Slide the credit left until its right edge clears every text it overlaps (labels are never moved or shrunk)."""
+    credit = next(t for t in fig.texts if t.get_gid() == "credit")
+    with _at_saved_dpi(fig) as renderer:
+        box = credit.get_window_extent(renderer)
+        hit = [Text.get_window_extent(t, renderer) for t in fig.findobj(Text)
+               if t is not credit and t.get_visible() and t.get_text().strip()]
+        hit = [b for b in hit if min(b.x1, box.x1) > max(b.x0, box.x0) and min(b.y1, box.y1) > max(b.y0, box.y0)]
+        if hit:
+            credit.set_x((min(b.x0 for b in hit) - 4) / fig.bbox.width)
+
+
+def reserve_credit_strip(fig) -> None:
+    """Keep the axes out of the credit's strip at the bottom of a constrained-layout figure (used when it would collide)."""
+    engine = fig.get_layout_engine()
+    if engine is not None and "rect" in engine.get():
+        h = fig.get_figheight()
+        engine.set(rect=(0, CREDIT_STRIP_IN / h, 1, 1 - CREDIT_STRIP_IN / h))
 
 
 def save_fig(fig, name: str, alt: str, nb: str, key: bool = False, root: Path = ROOT, stamp: str | None = None) -> Path:
@@ -115,11 +331,24 @@ def save_fig(fig, name: str, alt: str, nb: str, key: bool = False, root: Path = 
         fig.text(0.5, 0.5, stamp, rotation=18, fontsize=26, color="grey", alpha=0.25, ha="center", va="center",
                  fontweight="bold")
         alt = f"{stamp}. {alt}"
-    check_text_fits(fig, name)
+    _fix_title_breaks(fig)
+    add_credit(fig)
+    try:
+        check_text_fits(fig, name)
+    except ValueError as e:
+        if "github.com" not in str(e):
+            raise
+        try:  # the credit met a label: slide it left of that label; failing that, make room under the axes
+            move_credit_left(fig)
+            check_text_fits(fig, name)
+        except ValueError:
+            fig.texts[[t.get_gid() for t in fig.texts].index("credit")].set_x(0.995)
+            reserve_credit_strip(fig)
+            check_text_fits(fig, name)
     out = root / "figures" / nb
     out.mkdir(parents=True, exist_ok=True)
     png = out / f"{name}.png"
-    fig.savefig(png, dpi=200)
+    fig.savefig(png, dpi=200, metadata={"Software": None})  # no version string in the file
     with plt.rc_context({"svg.hashsalt": f"{nb}/{name}"}):  # fixed salt and no date: the same figure writes the same bytes
         fig.savefig(out / f"{name}.svg", metadata={"Date": None})
     alt_path = out / "alt.json"
@@ -195,38 +424,79 @@ def show_transcript(turns: list[tuple[str, str]]) -> str:
 
 def concept_map(nodes: dict[str, tuple[float, float]], edges: list[tuple[str, str, str]], title: str | None = None,
                 highlight: list[str] | None = None, nb: str | None = None, name: str = "concept_map",
-                alt: str | None = None, size: str = "full", box_w: float = 19):
+                alt: str | None = None, size: str = "full", box_w: float = 19, stamp: str | None = None):
     """Node-and-arrow diagram on a 0-100 by 0-60 canvas. nodes: label -> (x, y) centre. edges: (from, to, label).
 
     Pure matplotlib, so it needs no system tools. Use for concept maps and pipelines that are not a single row.
     """
     fig, ax = new_fig(size)
-    ax.set_axis_off()
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 60)
+    ax.set_axis_off(); ax.set_xlim(0, 100); ax.set_ylim(0, 60)
     w, h = box_w, 8
+
     def edge_point(src, dst, pad=0.8):
-        """Point where the line from the centre of src to the centre of dst leaves src's box (plus a little gap)."""
         (x0, y0), (x1, y1) = nodes[src], nodes[dst]
         dx, dy = x1 - x0, y1 - y0
         t = min((w / 2 + pad) / abs(dx) if dx else float("inf"), (h / 2 + pad) / abs(dy) if dy else float("inf"))
         return x0 + dx * t, y0 + dy * t
 
+    labels, segments = [], []
     for a, b, label in edges:
         start, end = edge_point(a, b), edge_point(b, a)
         ax.add_patch(FancyArrowPatch(start, end, arrowstyle="-|>", mutation_scale=11, color=MUTED, lw=1.1, shrinkA=0, shrinkB=0))
+        segments.append((start, end))
         if label:
-            ax.text((start[0] + end[0]) / 2, (start[1] + end[1]) / 2 + 1.6, label, ha="center", fontsize=6.5, color=MUTED,
-                    style="italic", bbox=dict(fc="white", ec="none", pad=0.6))
+            t = ax.text(*start, label, fontsize=6.5, color=MUTED, style="italic", ha="center", va="center",
+                        bbox=dict(fc="white", ec="none", pad=0.6))
+            labels.append((t, start, end))
+    texts, boxes = [], []
     for label, (x, y) in nodes.items():
         hl = highlight is not None and label in highlight
-        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.3,rounding_size=1.2",
-                                    fc=ACCENT if hl else "#F1EFE8", ec="#8A857B", lw=1))
-        ax.text(x, y, label, ha="center", va="center", fontsize=7.5, color="white" if hl else INK)
+        boxes.append(ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.3,rounding_size=1.2",
+                                                 fc=ACCENT if hl else "#F1EFE8", ec="#8A857B", lw=1)))
+        texts.append(ax.text(x, y, label, ha="center", va="center", fontsize=7.5, color="white" if hl else INK))
     if title:
         ax.set_title(title, loc="left")
+        _fix_title_breaks(fig)                            # the title's final line count, before the labels are placed
+    if labels:
+        with _at_saved_dpi(fig) as renderer:  # place the labels on the layout the PNG will have
+            gap = 3 * fig.dpi / 72
+            lines = [ax.transData.transform(np.array(s)) for s in segments]
+            lines = [p0 + (p1 - p0) * np.linspace(0, 1, 200)[:, None] for p0, p1 in lines]  # points along every arrow
+            box_px = [b.get_window_extent(renderer) for b in boxes]
+            words = [t.get_window_extent(renderer) for t in texts]  # node text and, as they are placed, the labels
+
+            def cost(r):
+                """How bad a place is: on other text (the check would fail) >> an arrow through it > part of it on a box."""
+                def shared(b):
+                    return max(min(r.x1, b.x1) - max(r.x0, b.x0), 0) * max(min(r.y1, b.y1) - max(r.y0, b.y0), 0)
+                on_text = sum(shared(b) > 0 for b in words)
+                cut = sum(bool(((p[:, 0] > r.x0) & (p[:, 0] < r.x1) & (p[:, 1] > r.y0) & (p[:, 1] < r.y1)).any()) for p in lines)
+                return 1000 * on_text + 100 * cut + 100 * sum(shared(b) for b in box_px) / (r.width * r.height)
+
+            for t, start, end in labels:
+                (x0, y0), (x1, y1) = ax.transData.transform(np.array([start, end]))
+                nx, ny = np.array([y0 - y1, x1 - x0]) / math.hypot(x1 - x0, y1 - y0)
+                if ny < 0 or (ny == 0 and nx < 0):
+                    nx, ny = -nx, -ny  # first choice: above the arrow, or to the right of a vertical one
+                own = t.get_bbox_patch().get_window_extent(renderer)
+                half_w, half_h = own.width / 2, own.height / 2
+                reach = half_w * abs(nx) + half_h * abs(ny) + gap  # centre to line, so the whole white box clears the arrow
+
+                def place(along, side):
+                    cx, cy = x0 + (x1 - x0) * along + side * nx * reach, y0 + (y1 - y0) * along + side * ny * reach
+                    return Bbox.from_extents(cx - half_w, cy - half_h, cx + half_w, cy + half_h)
+                def corner(side):
+                    """Its nearest corner 3 pt off the middle of the arrow, growing away from the line (centred over a level one)."""
+                    sx, sy = (0 if abs(nx) < 0.05 else math.copysign(1, nx)), (0 if abs(ny) < 0.05 else math.copysign(1, ny))
+                    cx = (x0 + x1) / 2 + side * (nx * gap + sx * half_w)
+                    cy = (y0 + y1) / 2 + side * (ny * gap + sy * half_h)
+                    return Bbox.from_extents(cx - half_w, cy - half_h, cx + half_w, cy + half_h)
+                options = [corner(1), corner(-1)] + [place(along, side) for along in (0.5, 0.4, 0.6, 0.3, 0.7) for side in (1, -1)]
+                best = min(options, key=cost)  # the first of equals: by its corner, on the first-choice side
+                t.set_position(ax.transData.inverted().transform(((best.x0 + best.x1) / 2, (best.y0 + best.y1) / 2)))
+                words.append(best)
     if nb and alt:
-        save_fig(fig, name, alt, nb)
+        save_fig(fig, name, alt, nb, stamp=stamp)
     return fig
 
 
@@ -237,7 +507,9 @@ def before_after(draw_before, draw_after, title_before: str, title_after: str, s
     draw_after(b)
     a.set_title(title_before, loc="left")
     b.set_title(title_after, loc="left")
-    fig.suptitle(sentence, x=0.01, ha="left", fontweight="bold", fontsize=10)
+    # The takeaway is the largest text: one point above the panel titles, wrapped at the figure edge with even lines.
+    t = fig.suptitle(sentence, x=0.01, ha="left", fontweight="bold", fontsize=plt.rcParams["axes.titlesize"] + 1, wrap=True)
+    t._get_wrap_line_width = lambda: fig.bbox.width * 0.98
     return fig
 
 
@@ -250,7 +522,8 @@ def summary_card(title: str, left: list[tuple[str, str]], right: list[tuple[str,
     """
     fig, ax = new_fig("full")
     ax.set_axis_off()
-    ax.set_xlim(0, 100)
+    xlim = (-0.5, 100.5)  # the boxes' rounded padding reaches 0.2 past 0 and 100: keep it inside the axes, so nothing is cut
+    ax.set_xlim(*xlim)
     ax.set_ylim(0, 50)
     ax.text(0, 49, title, fontsize=12, fontweight="bold", va="top", color=INK)
 
@@ -274,10 +547,145 @@ def summary_card(title: str, left: list[tuple[str, str]], right: list[tuple[str,
     if image is not None:
         import matplotlib.image as mpimg
         ax.imshow(mpimg.imread(image), extent=(26, 74, 13, 37), aspect="auto", zorder=1)
-        ax.set_xlim(0, 100)
+        ax.set_xlim(*xlim)
         ax.set_ylim(0, 50)
     if footer:
         ax.text(0, 1.5, footer, fontsize=6.5, color=MUTED, va="center")
     if nb and alt:
+        save_fig(fig, name, alt, nb, stamp=stamp)
+    return fig
+
+
+def _trimmed(path: Path):
+    """A saved PNG with its plain white margin cut off (a few pixels kept), so it fills its slot on the page."""
+    import matplotlib.image as mpimg
+    import numpy as np
+    img = mpimg.imread(path)
+    ink = (img[..., :3] < 0.97).any(axis=2)
+    rows, cols = np.flatnonzero(ink.any(axis=1)), np.flatnonzero(ink.any(axis=0))
+    if rows.size == 0:
+        return img
+    pad = 6
+    return img[max(rows[0] - pad, 0):rows[-1] + pad + 1, max(cols[0] - pad, 0):cols[-1] + pad + 1]
+
+
+def _fit(img, width: float, height: float) -> tuple[float, float]:
+    """Width and height in inches of img drawn as large as fits in width x height, not stretched."""
+    h, w = img.shape[:2]
+    scale = min(width / w, height / h)
+    return w * scale, h * scale
+
+
+def _place_image(fig, img, left: float, top: float, width: float, height: float) -> None:
+    """Draw img as large as fits in the slot (inches from the left and top of the page), centred, not stretched."""
+    page_w, page_h = fig.get_size_inches()
+    iw, ih = _fit(img, width, height)
+    ax = fig.add_axes(((left + (width - iw) / 2) / page_w, (page_h - top - ih) / page_h, iw / page_w, ih / page_h))
+    ax.imshow(img)
+    ax.set_axis_off()
+
+
+def summary_page(title: str, question: str, pipeline: Path, panels: list[Path], findings: list[str], limits: str,
+                 nb: str | None = None, name: str = "summary_page", alt: str | None = None, footer: str = "",
+                 stamp: str | None = None):
+    """The one-page visual summary (plan 5.5): one 1400 x 1800 px page that reads on its own.
+
+    From the top: the title and the question; "How I did it" with the pipeline diagram in small; "Key results" with
+    two or three key charts in small; "What I found", one line per finding; "What this does not show", one line.
+    pipeline and panels are PNGs the notebook has already saved (figures/NN/*.png). The strings come from its saved
+    tables. A finding or the limits line that is too long for one line fails the text check: shorten it.
+    """
+    if not 2 <= len(panels) <= 3:
+        raise ValueError(f"summary_page takes two or three key charts, not {len(panels)}")
+    if not 1 <= len(findings) <= 5 or any("\n" in f for f in findings) or "\n" in limits:
+        raise ValueError("summary_page takes one to five findings and one limits line, each a single line")
+    use_style()
+    page_w, page_h = SIZES["page"]
+    fig = plt.figure(figsize=(page_w, page_h))
+    margin, width, half, gap = 0.25, page_w - 0.5, (page_w - 0.7) / 2, 0.2
+    pipe = _trimmed(pipeline)
+    charts = [_trimmed(p) for p in panels]
+    pipe_h = _fit(pipe, width, 1.35 if len(panels) == 3 else 1.9)[1]
+    row_h = [max(_fit(c, half, 2.0)[1] for c in charts[:2])] + ([_fit(charts[2], half, 2.0)[1]] if len(charts) == 3 else [])
+    head = 0.27  # a section heading and the space under it
+    used = 1.15 + head + pipe_h + head + sum(row_h) + 0.15 * (len(row_h) - 1) + head + 0.2 * len(findings) + head + 0.2
+    space = min((page_h - 0.45 - used) / 3, 0.4)  # spread what is left between the four sections, so the page is even
+
+    def text(top: float, s: str, **kw):
+        fig.text(margin / page_w, 1 - top / page_h, s, va="top", ha="left", **{"color": INK, **kw})
+
+    def heading(top: float, s: str) -> float:
+        text(top, s, fontsize=10, fontweight="bold", color=ACCENT)
+        return top + head
+
+    text(0.22, title, fontsize=15, fontweight="bold")
+    text(0.62, textwrap.fill(question, 92), fontsize=10, linespacing=1.35)
+    y = heading(1.15, "How I did it")
+    _place_image(fig, pipe, margin, y, width, pipe_h)
+    y = heading(y + pipe_h + space, "Key results")
+    for i, c in enumerate(charts[:2]):
+        _place_image(fig, c, margin + i * (half + gap), y, half, row_h[0])
+    if len(charts) == 3:
+        y += row_h[0] + 0.15
+        _place_image(fig, charts[2], margin + (width - half) / 2, y, half, row_h[1])
+    y = heading(y + row_h[-1] + space, "What I found")
+    for i, f in enumerate(findings, 1):
+        text(y, f"{i}. {f}", fontsize=8.5)
+        y += 0.2
+    y = heading(y + space, "What this does not show")
+    text(y, limits, fontsize=8.5)
+    if footer:
+        fig.text(margin / page_w, 0.18 / page_h, footer, fontsize=7, color=MUTED, va="bottom")
+    if nb and alt:
+        save_fig(fig, name, alt, nb, stamp=stamp)
+    return fig
+
+
+# The fixed map of safety approaches (plan 5.7): the same four boxes, in the same order, in every notebook.
+APPROACHES = {"int": "Understand the\nmodel's internals", "beh": "Measure its\nbehaviour", "tr": "Shape it in\ntraining",
+              "ov": "Oversee and control\nit at run time"}
+_DOING = {"int": "understanding the model's internals", "beh": "measuring its behaviour", "tr": "shaping it in training",
+          "ov": "overseeing and controlling it at run time"}
+
+
+def safety_map(here: str, helps: str | None = None, label: str = "its result helps most here", note: str = "this notebook",
+               title: str | None = None, nb: str | None = None, name: str = "safety_map", alt: str | None = None,
+               stamp: str | None = None):
+    """The small map of four safety approaches with this notebook's place filled and one arrow to the approach it helps most.
+
+    here and helps are keys of APPROACHES: "int", "beh", "tr", "ov". helps=None (or the same as here) draws no
+    arrow. The default title and alt text are built from the two choices; pass your own to say more.
+    """
+    for key in (here, helps):
+        if key is not None and key not in APPROACHES:
+            raise ValueError(f"unknown approach {key!r}: use one of {list(APPROACHES)}")
+    from matplotlib.path import Path as MplPath
+    keys = list(APPROACHES)
+    fig, ax = new_fig("full")
+    ax.set_axis_off()
+    ax.set_xlim(-1, 101)
+    ax.set_ylim(0, 34)
+    w, gap = 21.5, 3.5
+    centre = {k: 0.5 + i * (w + gap) + w / 2 for i, k in enumerate(keys)}
+    for k in keys:
+        ax.add_patch(FancyBboxPatch((centre[k] - w / 2, 14), w, 12, boxstyle="round,pad=0.3,rounding_size=1.5",
+                                    fc=ACCENT if k == here else "#F1EFE8", ec="#8A857B", lw=1.2))
+        ax.text(centre[k], 20, APPROACHES[k], ha="center", va="center", fontsize=7.5, linespacing=1.3,
+                color="white" if k == here else INK)
+    ax.text(centre[here], 28.5, note, ha="center", fontsize=8, fontweight="bold", color=ACCENT)
+    arrow = helps is not None and helps != here
+    if arrow:  # down from this notebook's box, along under the row, up into the box it helps: no label sits on the line
+        a, b = centre[here], centre[helps]
+        path = MplPath([(a, 13.2), (a, 8.5), (b, 8.5), (b, 13.2)])
+        ax.add_patch(FancyArrowPatch(path=path, arrowstyle="-|>", mutation_scale=14, color=ACCENT, lw=1.8))
+        ax.text((a + b) / 2, 7, label, ha="center", va="top", fontsize=7.5, fontweight="bold", color=ACCENT)
+    takeaway_title(ax, title or f"This notebook is about {_DOING[here]}"
+                   + (f"; its result helps most with {_DOING[helps]}" if arrow else ""))
+    if nb:
+        flat = [APPROACHES[k].replace("\n", " ") for k in keys]
+        alt = alt or (f"Map of four approaches to AI safety in a row: {', '.join(flat[:-1]).lower()} and {flat[-1].lower()}. "
+                      f"The box for {APPROACHES[here].replace(chr(10), ' ').lower()} is filled and marked {note}."
+                      + (f" An arrow runs from it to {APPROACHES[helps].replace(chr(10), ' ').lower()}, labelled {label}."
+                         if arrow else ""))
         save_fig(fig, name, alt, nb, stamp=stamp)
     return fig

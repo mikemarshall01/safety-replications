@@ -440,6 +440,7 @@ def task_legend(ax, loc: str = "lower right") -> None:
     handles = [Line2D([], [], marker=m, ls="", color=MUTED, ms=5, label=TASK_SHORT[t]) for t, m in TASK_MARK.items()]
     handles.append(Line2D([], [], marker="<", ls="", color=MUTED, ms=5, label="beyond the axis"))
     ax.add_artist(ax.legend(handles=handles, loc=loc, fontsize=6.5, title="each task", title_fontsize=6.5))
+    ax.legend_ = None  # the legend is now only an artist, so the text-fit check does not see its text twice
 
 
 def plot_gap_picture(table: pd.DataFrame, weak: str, strong: str, task: str):
@@ -618,7 +619,8 @@ def plot_beside_paper(avg: pd.DataFrame):
         xs = k + np.linspace(-0.12, 0.12, max(len(mine), 1))[:len(mine)]
         for x, r in zip(xs, mine.itertuples()):
             ax.errorbar(x, r.pgr, yerr=[[r.pgr - r.lo], [r.hi - r.pgr]], fmt="D", color=ROUTE_STYLE[route][0], capsize=3)
-            ax.annotate(f"{MODEL_NAMES[r.weak]} to\n{MODEL_NAMES[r.strong]}", (x, r.pgr), xytext=(7, 0), textcoords="offset points",
+            ax.annotate(f"{MODEL_NAMES[r.weak]} to\n{MODEL_NAMES[r.strong]}", (x, r.pgr), xytext=(k + 0.33, r.pgr), textcoords="data",
+                        arrowprops=dict(arrowstyle="-", lw=0.5, color=MUTED, shrinkA=1, shrinkB=4),  # the label starts outside the grey box
                         fontsize=5.8, ha="left", va="center", color=MUTED)
     ax.set_xticks([0, 1], ["naive training", "confidence loss"])
     ax.set_xlim(-0.5, 1.6)

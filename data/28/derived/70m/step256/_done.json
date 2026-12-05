@@ -1,0 +1,24 @@
+{
+  "files": {
+    "heads.csv": {
+      "bytes": 5427,
+      "sha256": "ce2761387eabe1e7"
+    },
+    "offset_profile.npy": {
+      "bytes": 19520,
+      "sha256": "a02722fa2dbab96f"
+    },
+    "seq_scores.npz": {
+      "bytes": 51774,
+      "sha256": "86eb11105d598370"
+    },
+    "summary.json": {
+      "bytes": 321,
+      "sha256": "4cb7679dc397278f"
+    }
+  },
+  "seconds": 8.5,
+  "device": "cuda",
+  "dtype": "float32",
+  "torch": "2.15.0+cu132"
+}

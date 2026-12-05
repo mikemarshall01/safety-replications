@@ -11,11 +11,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 6**
+#
 # # Finding a circuit
 #
 # **Which parts of GPT-2 small work out who a sentence is about?**
 #
-# Part 6 of *Safety replications*. Replicates [Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small](https://arxiv.org/abs/2211.00593) (Wang et al., 2022). It is a small replication on the paper's own model, not new research. It teaches one tool, activation patching, on the cleanest known case, because later notebooks in this series use the same tool on harder ones.
+# Part 6 of *AI Safety Replications*. Replicates [Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small](https://arxiv.org/abs/2211.00593) (Wang et al., 2022). It is a small replication on the paper's own model, not new research. It teaches one tool, activation patching, on the cleanest known case, because later notebooks in this series use the same tool on harder ones.
 
 # %% tags=["status"]
 import json
@@ -1350,7 +1352,7 @@ fig = summary_card(
     right=[("What I found", f"Top heads: {top5}.\n{in_circ10} of my top 10 are in the paper's 26.\nRemoving the 3 name movers: score "
                             f"{-100 * R['ko']['drop_pct']:+.0f}%, backups take over.\n{held} of 7 predictions held."),
            ("What it does not show", "One 124M-parameter model, one task, my own prompts.\nHeads one at a time hide redundancy.\nBigger models are messier.")],
-    image=ROOT / "figures/06/ch3_head_patching.png", footer="Safety replications, part 6. Study scale. Original paper: arxiv.org/abs/2211.00593",
+    image=ROOT / "figures/06/ch3_head_patching.png", footer="AI Safety Replications, part 6. Study scale. Original paper: arxiv.org/abs/2211.00593",
     nb=NB, name="visual_summary",
     alt=f"One-page summary card. Left: the question and what I did. Middle: the head-patching heatmap, with top heads {top5}. Right: what I found, "
         f"including {in_circ10} of my top 10 heads in the paper's circuit and a {100 * R['ko']['drop_pct']:.0f}% cost from knocking out the name movers, "

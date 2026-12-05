@@ -1,0 +1,20 @@
+{
+ "tag": "tiny_neox",
+ "unit": "shuffled_seed0",
+ "recipe": {
+  "steps": 40,
+  "tokens_per_step": 512,
+  "seq_len": 64,
+  "lr": 0.05,
+  "momentum": 0.9,
+  "nesterov": true,
+  "weight_decay": 0.001,
+  "clip": 1.0,
+  "micro_seqs": 4
+ },
+ "kind": "affine lens",
+ "seed": 0,
+ "shuffled_targets": true,
+ "train_kl_first_step": 6.559273898601532,
+ "train_kl_last_step": 3.9714712500572205
+}

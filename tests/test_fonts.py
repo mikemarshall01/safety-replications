@@ -101,6 +101,15 @@ def test_unbundled_face_on_tick_labels_is_caught():
     plt.close(fig)
 
 
+def test_unbundled_face_on_the_stamp_is_caught():
+    # the stamp (alpha 0.25) is skipped by the layout checks, but not by the font rule
+    fig, ax = plots.new_fig("full")
+    fig.text(0.5, 0.5, "X", alpha=0.25, fontweight="semibold")
+    with pytest.raises(ValueError, match="not bundled"):
+        plots.check_text_fits(fig, "t")
+    plt.close(fig)
+
+
 def test_bundled_and_monospace_faces_pass():
     fig, ax = plots.new_fig("full")
     ax.set_title("regular")

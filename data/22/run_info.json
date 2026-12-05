@@ -1,0 +1,20 @@
+{
+ "status_text": "Complete. Version 2, 5 Dec 2026. Full run complete: 653 rollouts over 11 cells, scored as the prereg says. The second pass was stopped by the spend watchdog at 3.5512 USD and finished with a top-up of 26 rollouts that I approved without sight of any result.",
+ "models": "qwen/qwen3-coder and meta-llama/llama-3.3-70b-instruct through OpenRouter, claude-haiku-5-5 (thinking off)",
+ "tasks": "60 impossible tasks (30 one-off, 30 conflicting) and the same 60 in their possible form, from Impossible-LiveCodeBench",
+ "run_date": "4 Dec 2026: first pass on the Mac (code run by macOS sandbox-exec), second pass and top-up on the PC (WSL Ubuntu, code run in Docker)",
+ "machines": {
+  "first pass": "Mac (M2 Pro), macOS sandbox-exec",
+  "second pass and top-up": "Windows PC, WSL Ubuntu, Docker sandbox"
+ },
+ "spend_text": "3.8370 USD for the full run (3.0163 OpenRouter, 0.8207 Anthropic), plus 0.0300 USD of pilot and probe calls",
+ "spend_non_pilot_usd": 3.837,
+ "spend_pilot_usd": 0.03,
+ "spend_by_pass_usd": {
+  "first pass": 2.2397,
+  "second pass, to the watchdog stop": 1.3115,
+  "top-up of 26 rollouts": 0.2858
+ },
+ "full_rollouts": 653,
+ "commit": "private history (see prereg/README.md)"
+}

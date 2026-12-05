@@ -1,0 +1,20 @@
+{
+ "tag": "pythia160m_s143000",
+ "unit": "tuned_seed0",
+ "recipe": {
+  "steps": 128,
+  "tokens_per_step": 16384,
+  "seq_len": 256,
+  "lr": 1.0,
+  "momentum": 0.9,
+  "nesterov": true,
+  "weight_decay": 0.001,
+  "clip": 1.0,
+  "micro_seqs": 8
+ },
+ "kind": "affine lens",
+ "seed": 0,
+ "shuffled_targets": false,
+ "train_kl_first_step": 13.745518138011297,
+ "train_kl_last_step": 2.1881429691178105
+}

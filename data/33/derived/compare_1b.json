@@ -1,0 +1,24 @@
+{
+ "float16": "1b",
+ "other": "1b-f32",
+ "L1": {
+  "top_differs": 0.001,
+  "mean_abs_logp": 0.002517667943611741
+ },
+ "L2": {
+  "top_differs": 0.0005,
+  "mean_abs_logp": 0.0015228754293311795
+ },
+ "L4": {
+  "top_differs": 0.0,
+  "mean_abs_logp": 0.0009517859338375274
+ },
+ "L8": {
+  "top_differs": 6.25e-05,
+  "mean_abs_logp": 0.0006356684344918903
+ },
+ "L16": {
+  "top_differs": 0.000125,
+  "mean_abs_logp": 0.0005686996395385791
+ }
+}

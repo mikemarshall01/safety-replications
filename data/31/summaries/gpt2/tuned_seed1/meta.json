@@ -1,0 +1,20 @@
+{
+ "tag": "gpt2",
+ "unit": "tuned_seed1",
+ "recipe": {
+  "steps": 128,
+  "tokens_per_step": 16384,
+  "seq_len": 256,
+  "lr": 1.0,
+  "momentum": 0.9,
+  "nesterov": true,
+  "weight_decay": 0.001,
+  "clip": 1.0,
+  "micro_seqs": 8
+ },
+ "kind": "affine lens",
+ "seed": 1,
+ "shuffled_targets": false,
+ "train_kl_first_step": 8.385815498729547,
+ "train_kl_last_step": 1.5620013843290508
+}

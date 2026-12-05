@@ -33,6 +33,7 @@ openrouter:
     meta-llama/llama-3.1-70b-instruct: {in: 0.72, out: 0.72}
     meta-llama/llama-3.3-70b-instruct: {in: 0.59, out: 0.79}
     qwen/qwen-2.5-72b-instruct:        {in: 0.36, out: 0.40}
+    meta-llama/llama-4-maverick:       {in: 0.35, out: 1.00}   # read 2026-12-04 from https://openrouter.ai/api/v1/models (one endpoint: Parasail, fp8)
   notes: "OpenRouter picks the serving company per call, so quantisation is not controlled; record the provider per row."
 runpod:
   source: https://www.runpod.io/pricing

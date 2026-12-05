@@ -1,0 +1,26 @@
+40f7727761523db40b475358377c9a9b0f0d8fcf7ef8b869e71ae4f0ef12a555  ~/models/gemma-2-2b-09/model.safetensors
+40f7727761523db40b475358377c9a9b0f0d8fcf7ef8b869e71ae4f0ef12a555  expected
+40f7727761523db40b475358377c9a9b0f0d8fcf7ef8b869e71ae4f0ef12a555  ~/models/gemma-2-2b-09/model.safetensors
+40f7727761523db40b475358377c9a9b0f0d8fcf7ef8b869e71ae4f0ef12a555  expected
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 3549.88it/s]
+loaded google/gemma-2-2b and SAE gemma-scope-2b-pt-res-canonical / layer_12/width_16k/canonical: d_model 2304, features 16384, hook blocks.12.hook_resid_post
+saved data/09/real/b_shutdown_sentences.json (sha256 f065e0fc9841)
+part B shutdown: 200 sentences, 101,934 nonzero activations, top feature 15829 gap 12.03
+saved data/09/real/b_place_sentences.json (sha256 1ad795f4426a)
+part B place: 200 sentences, 93,097 nonzero activations, top feature 12772 gap 21.89
+saved data/09/real/chosen_features.json (sha256 ebfef3d4f6ba)
+part A sample 0: {'tokens': 510000, 'fvu': 0.2206307398938537, 'variance_explained': 0.7793692601061463, 'l0_mean': 84.92091176470588, 'loss_clean': 2.4133506140521193, 'loss_spliced': 2.5108950930617926, 'delta_loss': 0.09754447900967335, 'dead_features': 118, 'n_features': 16384, 'sample': 0, 'passages': 2000, 'seconds': 355.5}
+part A sample 1: {'tokens': 510000, 'fvu': 0.21996679182826345, 'variance_explained': 0.7800332081717365, 'l0_mean': 84.74005882352941, 'loss_clean': 2.407808701162263, 'loss_spliced': 2.5029924378883184, 'delta_loss': 0.095183736726055, 'dead_features': 110, 'n_features': 16384, 'sample': 1, 'passages': 2000, 'seconds': 353.8}
+part A sample 2: {'tokens': 510000, 'fvu': 0.22075270546784623, 'variance_explained': 0.7792472945321538, 'l0_mean': 85.05631764705882, 'loss_clean': 2.4307882937934453, 'loss_spliced': 2.527228845551258, 'delta_loss': 0.0964405517578125, 'dead_features': 90, 'n_features': 16384, 'sample': 2, 'passages': 2000, 'seconds': 346.9}
+saved data/09/real/a_quality.json (sha256 747050194a6e)
+saved data/09/real/a_top_examples.json (sha256 2b4b030f9ee2)
+saved data/09/real/d_steering.json (sha256 a154e6dd9c98)
+saved data/09/real/collect_info.json (sha256 7ebf48b739d9)
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 3340.56it/s]
+'The read operation timed out' thrown while requesting GET https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet
+Retrying in 1s [Retry 1/5].
+loaded google/gemma-2-2b and SAE gemma-scope-2b-pt-res-canonical / layer_12/width_65k/canonical: d_model 2304, features 65536, hook blocks.12.hook_resid_post
+part A sample 0: {'tokens': 510000, 'fvu': 0.189234487028706, 'variance_explained': 0.8107655129712941, 'l0_mean': 77.2489862745098, 'loss_clean': 2.4033832087479237, 'loss_spliced': 2.475330626480223, 'delta_loss': 0.07194741773229885, 'dead_features': 7607, 'n_features': 65536, 'sample': 0, 'passages': 2000, 'seconds': 406.3}
+saved data/09/real65k/a_quality.json (sha256 959b05384d47)
+saved data/09/real65k/collect_info.json (sha256 337da0e78ac8)
+ALLDONE

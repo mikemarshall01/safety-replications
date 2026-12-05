@@ -26,6 +26,8 @@ model = ["torch", "transformers", "accelerate"]
 r2 = ["boto3"]
 # Notebooks 14 and 26: the local learning coefficient sampler, and parquet files for 14's saved tables.
 devinterp = ["devinterp==2.0.1", "pyarrow==26.0.1"]
+# Notebooks 28 and 31: word lists and parquet files for the saved passages and the lens run.
+concepts = ["inflect>=7.6.0", "nltk>=3.10.4", "pyarrow>=26.0.1"]
 
 [dependency-groups]
 dev = ["pytest"]

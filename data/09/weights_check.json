@@ -1,0 +1,557 @@
+{
+ "checked": [
+  {
+   "tensor": "model.layers.18.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.5.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.4.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.25.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.15.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.3.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.18.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.17.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.17.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.12.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.1.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.12.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.16.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.21.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.19.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.1.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.22.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.9.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.23.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.24.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.20.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.0.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.23.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.13.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.7.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.20.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.16.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.3.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.5.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.14.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.8.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.4.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.1.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.10.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.21.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.15.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.1.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.5.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.23.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.12.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.11.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.6.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.19.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.24.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.20.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.21.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.10.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.24.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.7.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.4.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.25.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.19.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.17.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.9.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.22.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.14.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.13.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.3.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.15.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.2.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.20.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.0.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.12.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.14.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.7.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.8.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.17.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.15.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.10.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.2.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.11.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.11.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.16.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.8.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.25.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.16.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.9.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.6.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.0.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.21.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.10.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.8.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.19.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.25.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.3.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.22.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.24.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.22.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.5.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.norm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.7.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.6.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.2.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.13.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.18.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.9.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.14.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.13.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.4.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.23.post_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.6.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.18.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.0.input_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.11.post_attention_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.2.pre_feedforward_layernorm.weight",
+   "n": 2304,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.0.self_attn.o_proj.weight",
+   "n": 4718592,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.12.self_attn.o_proj.weight",
+   "n": 4718592,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.25.self_attn.o_proj.weight",
+   "n": 4718592,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.layers.12.self_attn.k_proj.weight",
+   "n": 2359296,
+   "bf16_equal": true
+  },
+  {
+   "tensor": "model.embed_tokens.weight (first 1,000,000 values)",
+   "n": 1000000,
+   "bf16_equal": true
+  }
+ ],
+ "all_equal": true,
+ "n_tensors_checked": 110,
+ "values_checked": 17756992
+}

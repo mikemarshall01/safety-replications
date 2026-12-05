@@ -2,13 +2,22 @@
 
 Rules:
 - Nothing is sent unless LIVE=1 and CONFIRM_SPEND equals the total printed by the dry run.
-- Before every call: spent so far + worst case of this call must stay under the soft stop.
-- After every call: the real usage is added to the ledger (runs/ledger.jsonl, shared by all notebooks).
+- Before every call the worst case of the call is reserved. The call is refused if the ledger total, plus every
+  reservation still held, plus this one would pass the soft stop or the cap, or if the run's own spend plus its
+  reservations would pass the confirmed total. So calls in flight on other threads count before they are billed.
+- After every call the reservation is settled to the real usage in the ledger (runs/ledger.jsonl, shared by all
+  notebooks). A call that fails before it is billed releases its reservation.
+
+Limits: reservations live in one process. Two processes that share the ledger each see the other's finished calls,
+but not its calls in flight. A real cost above the reserved worst case is recorded in full; the next reservation then
+sees it and is refused if the totals are used up, but the overshoot itself has already been spent.
 """
 from __future__ import annotations
 
 import json
+import math
 import os
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,7 +29,7 @@ PRICES_PATH = Path(__file__).with_name("prices.yaml")
 LEDGER_PATH = ROOT / "runs" / "ledger.jsonl"
 CAPS_PATH = Path(__file__).with_name("caps.yaml")
 PILOT_MAX_CALLS = 20
-PILOT_MAX_USD = 1.0
+PILOT_MAX_USD = 0.25  # a pilot run spends at most 0.25 USD per run (not per notebook)
 MAX_POD_HOURS = 3.0
 CHARS_PER_TOKEN = 3.5  # for providers without a token counter
 
@@ -52,6 +61,15 @@ class PlanLine:
     tokens_in: int  # per call
     tokens_out: int  # per call (use max_tokens as the worst case)
     batch: bool = False
+
+
+@dataclass(eq=False)
+class Reservation:
+    """The worst-case cost held for one call in flight. Compared by identity, so two equal holds stay separate."""
+
+    provider: str
+    model: str
+    usd: float
 
 
 @dataclass
@@ -97,12 +115,20 @@ def call_cost(prices: dict, provider: str, model: str, tokens_in: int, tokens_ou
 def read_ledger(path: Path = LEDGER_PATH) -> list[dict]:
     if not path.exists():
         return []
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    text = path.read_text()
+    text = text[: text.rfind("\n") + 1]  # drop a row that another process is still writing
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
 def spent(provider: str, path: Path = LEDGER_PATH) -> float:
     """Total USD recorded for a provider across every notebook."""
     return sum(r["usd"] for r in read_ledger(path) if r["provider"] == provider)
+
+
+def round_up_to_cent(usd: float) -> float:
+    """Round up to the next cent, so the printed total is never below the plan. Float noise is removed first, so a total
+    that is a whole number of cents (0.03 summed as 0.030000000000000002) is kept as it is."""
+    return math.ceil(round(usd * 100, 6)) / 100
 
 
 def dry_run_table(plan: list[PlanLine | PodLine], prices: dict, ledger_path: Path | None = LEDGER_PATH,
@@ -154,6 +180,8 @@ class BudgetGuard:
         self.planned_total: float | None = None
         self.calls = 0
         self.run_usd = 0.0
+        self._held: list[Reservation] = []  # worst cases of calls in flight
+        self._lock = threading.RLock()  # threads share the holds, the run totals and the ledger file
 
     @property
     def live(self) -> bool:
@@ -163,7 +191,7 @@ class BudgetGuard:
         """Print the cost table. Always allowed, never sends anything. Returns the planned total."""
         table, per_provider = dry_run_table(plan, self.prices, None if ignore_ledger else self.ledger_path, self.caps)
         print_fn(table)
-        self.planned_total = round(sum(per_provider.values()), 2)
+        self.planned_total = round_up_to_cent(sum(per_provider.values()))
         print_fn(f"\nTo send this for real: LIVE=1 CONFIRM_SPEND={self.planned_total:.2f}"
                  + ("  (pilot mode: capped at "
                     f"{PILOT_MAX_CALLS} calls and {PILOT_MAX_USD:.2f} USD)" if self.pilot else ""))
@@ -187,25 +215,61 @@ class BudgetGuard:
     def _limits(self, provider: str) -> tuple[float, float]:
         return caps_for(provider, self.caps)
 
+    def _check_ledger_ends_in_newline(self) -> None:
+        """Stop if the ledger ends mid-row. Another process may still be writing, so look again after 0.2 s."""
+        def torn() -> bool:
+            raw = Path(self.ledger_path).read_bytes() if Path(self.ledger_path).exists() else b""
+            return bool(raw) and not raw.endswith(b"\n")
+        if torn():
+            time.sleep(0.2)
+            if torn():
+                raise BudgetError("ledger ends mid-row: fix it by hand")
+
+    def reserve(self, provider: str, model: str, tokens_in: int, max_tokens: int, batch: bool = False) -> Reservation:
+        """Hold the worst case of one call (tokens_in estimate, max_tokens out) before it is sent. Thread-safe.
+
+        Raise BudgetExceeded if the hold would pass the provider's soft stop or cap (ledger plus holds), the run's
+        confirmed total (run spend plus holds), or the pilot limits. Settle the hold with record(), or give it back
+        with release() if the call failed before it could be billed.
+        """
+        if not (tokens_in >= 0) or not (max_tokens >= 1):
+            raise ValueError(f"tokens_in must be 0 or more and max_tokens 1 or more, not {tokens_in!r} and {max_tokens!r}")
+        with self._lock:
+            self.authorise()
+            self._check_ledger_ends_in_newline()
+            worst = call_cost(self.prices, provider, model, tokens_in, max_tokens, batch)
+            cap, soft = self._limits(provider)
+            so_far = spent(provider, self.ledger_path)
+            held_here = sum(r.usd for r in self._held if r.provider == provider)
+            if so_far + held_here + worst > min(soft, cap):
+                raise BudgetExceeded(f"{provider}: spent {so_far:.2f} + in flight {held_here:.4f} + worst case {worst:.4f} "
+                                     f"would pass the soft stop of {soft:.2f} USD.")
+            run_cap = max(self.planned_total, 0.01)  # the printed total is rounded to a penny
+            in_run = self.run_usd + sum(r.usd for r in self._held)
+            if in_run + worst > run_cap:
+                raise BudgetExceeded(f"This run has spent or holds {in_run:.4f} USD; worst case {worst:.4f} would pass "
+                                     f"its confirmed total of {run_cap:.2f} USD.")
+            if self.pilot and (self.calls + len(self._held) + 1 > PILOT_MAX_CALLS or in_run + worst > PILOT_MAX_USD):
+                raise BudgetExceeded(f"Pilot limit reached ({PILOT_MAX_CALLS} calls or {PILOT_MAX_USD:.2f} USD).")
+            held = Reservation(provider, model, worst)
+            self._held.append(held)
+            return held
+
+    def release(self, held: Reservation) -> None:
+        """Give back a hold whose call was not billed (for example HTTP 429). Releasing twice does nothing."""
+        with self._lock:
+            if any(r is held for r in self._held):
+                self._held = [r for r in self._held if r is not held]
+
     def check(self, provider: str, model: str, tokens_in: int, max_tokens: int, batch: bool = False) -> float:
-        """Raise unless the worst case of this call stays under the soft stop and the run has not used its total."""
-        self.authorise()
-        _, soft = self._limits(provider)
-        worst = call_cost(self.prices, provider, model, tokens_in, max_tokens, batch)
-        so_far = spent(provider, self.ledger_path)
-        if so_far + worst > soft:
-            raise BudgetExceeded(f"{provider}: spent {so_far:.2f} + worst case {worst:.4f} would pass the soft stop of {soft:.2f} USD.")
-        run_cap = max(self.planned_total, 0.01)  # the printed total is rounded to a penny
-        if self.run_usd >= run_cap:
-            raise BudgetExceeded(f"This run has spent its confirmed total of {run_cap:.2f} USD.")
-        if self.pilot and (self.calls + 1 > PILOT_MAX_CALLS or self.run_usd + worst > PILOT_MAX_USD):
-            raise BudgetExceeded(f"Pilot limit reached ({PILOT_MAX_CALLS} calls or {PILOT_MAX_USD:.2f} USD).")
-        return worst
+        """Older name kept for existing callers: reserve the worst case and return it. record() settles the hold."""
+        return self.reserve(provider, model, tokens_in, max_tokens, batch).usd
 
     def check_pod(self, gpu: str, hours: float) -> float:
         """Gate a pod launch: hours at the hourly rate must fit under the RunPod soft stop. Call before starting a pod,
         and again with the hours still to run while it is up. Returns the cost of those hours."""
         self.authorise()
+        self._check_ledger_ends_in_newline()
         cost = hours * self.prices["runpod"]["hourly"][gpu]
         cap, soft = self._limits("runpod")
         so_far = spent("runpod", self.ledger_path)
@@ -216,27 +280,46 @@ class BudgetGuard:
         return cost
 
     def record(self, provider: str, model: str, tokens_in: int, tokens_out: int, batch: bool = False,
-               cached_in: int = 0, notebook: str = "", note: str = "") -> float:
-        """Add the actual usage of a finished call to the ledger. Returns USD."""
-        usd = call_cost(self.prices, provider, model, tokens_in, tokens_out, batch, cached_in)
-        self._append({"provider": provider, "model": model, "tokens_in": tokens_in, "tokens_out": tokens_out,
-                      "batch": batch, "usd": usd, "pilot": self.pilot, "notebook": notebook or self.notebook, "note": note})
-        self.calls += 1
-        self.run_usd += usd
-        cap, _ = self._limits(provider)
-        if spent(provider, self.ledger_path) > cap:
-            raise BudgetExceeded(f"{provider} is over the {cap:.2f} USD cap.")
-        return usd
+               cached_in: int = 0, notebook: str = "", note: str = "", reservation: Reservation | None = None,
+               usd: float | None = None) -> float:
+        """Add the actual usage of a finished call to the ledger and settle its hold. Returns USD.
+
+        usd: the provider's own charge, when it gives one; otherwise the price table is used.
+        reservation: the hold from reserve(). Without it (callers that use check()), the smallest hold for the same
+        provider and model is settled, so the holds left are never smaller than the calls still in flight.
+        """
+        with self._lock:
+            if usd is None:
+                usd = call_cost(self.prices, provider, model, tokens_in, tokens_out, batch, cached_in)
+            if not math.isfinite(usd):  # a NaN row would make every later total NaN, and NaN passes every limit check
+                raise ValueError(f"record(): the cost {usd!r} is not a finite number; nothing is written and the hold is kept")
+            if reservation is None:
+                same = [r for r in self._held if r.provider == provider and r.model == model]
+                reservation = min(same, key=lambda r: r.usd) if same else None
+            if reservation is not None:
+                self._held = [r for r in self._held if r is not reservation]
+            self._append({"provider": provider, "model": model, "tokens_in": tokens_in, "tokens_out": tokens_out,
+                          "batch": batch, "usd": usd, "pilot": self.pilot, "notebook": notebook or self.notebook,
+                          "note": note})
+            self.calls += 1
+            self.run_usd += usd
+            cap, _ = self._limits(provider)
+            if spent(provider, self.ledger_path) > cap:
+                raise BudgetExceeded(f"{provider} is over the {cap:.2f} USD cap.")
+            return usd
 
     def record_pod(self, hours: float, rate_per_hour: float, notebook: str = "", note: str = "") -> float:
         """Add RunPod time (pod start to stop) to the ledger."""
         usd = hours * rate_per_hour
-        self._append({"provider": "runpod", "model": "pod", "hours": hours, "usd": usd, "pilot": self.pilot,
-                      "notebook": notebook or self.notebook, "note": note})
-        self.run_usd += usd
+        if not math.isfinite(usd):
+            raise ValueError(f"record_pod(): the cost {usd!r} is not a finite number; nothing is written")
+        with self._lock:
+            self._append({"provider": "runpod", "model": "pod", "hours": hours, "usd": usd, "pilot": self.pilot,
+                          "notebook": notebook or self.notebook, "note": note})
+            self.run_usd += usd
         return usd
 
     def _append(self, row: dict) -> None:
         self.ledger_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.ledger_path.open("a") as f:
+        with self._lock, self.ledger_path.open("a") as f:
             f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), **row}) + "\n")

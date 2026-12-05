@@ -11,11 +11,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 27**
+#
 # # The order things are learned
 #
 # **Does a network learn the strongest pattern in its data first, and can a formula say when each pattern arrives?**
 #
-# Part 27 of *Safety replications*, in the series *How concepts form*. This replicates [Exact solutions to the nonlinear dynamics of learning in deep linear neural networks](https://arxiv.org/abs/1312.6120) (Saxe, McClelland and Ganguli, 2013), with a data set in the style of [A mathematical theory of semantic development in deep neural networks](https://arxiv.org/abs/1810.10531) (Saxe, McClelland and Ganguli, 2019). It is a small replication on toy networks, not new research. Everything is computed on a laptop, so it costs nothing.
+# Part 27 of *AI Safety Replications*, in the series *How concepts form*. This replicates [Exact solutions to the nonlinear dynamics of learning in deep linear neural networks](https://arxiv.org/abs/1312.6120) (Saxe, McClelland and Ganguli, 2013), with a data set in the style of [A mathematical theory of semantic development in deep neural networks](https://arxiv.org/abs/1810.10531) (Saxe, McClelland and Ganguli, 2019). It is a small replication on toy networks, not new research. Everything is computed on a laptop, so it costs nothing.
 
 # %% tags=["status"]
 import json
@@ -1138,7 +1140,7 @@ fig = summary_card(
                             f"R² {M['r2_dec']:.7f}.\nThe plain 1/s rule is {abs(M['gap_1s_1e-3']):.0%} off.\nNo hidden layer: no order."),
            ("What it does not show", "That real models learn this way. A lead here needs no dependence: take the leader out and the "
                                       "others do not wait.\nDeep random starts did not finish.")],
-    image=ROOT / "figures/27/modes_over_time.png", footer="Safety replications, part 27. Original paper: arxiv.org/abs/1312.6120",
+    image=ROOT / "figures/27/modes_over_time.png", footer="AI Safety Replications, part 27. Original paper: arxiv.org/abs/1312.6120",
     nb=NB, name="visual_summary",
     alt="One-page summary card. Left: the question and what I did. Middle: the key chart of mode strength against time, an S-shaped curve for "
         "each of four levels, strongest first, with the formula matching. Right: what I found, and what it does not show.")

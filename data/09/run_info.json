@@ -1,0 +1,12 @@
+{
+ "status_text": "Complete. Version 2, 5 Dec 2026. Real run complete: 16k autoencoder, Parts A (3 text samples), B, C and D; 65k autoencoder, Part A on one text sample only. Four of my five predictions failed. Every feature reading was made by an AI model, not blind. An independent model rater (Claude Opus 5.5, fresh context) labelled the 400 contexts blind and gave the same verdicts; no person labelled.",
+ "model": "google/gemma-2-2b at revision c5ebcd40, run in bfloat16. Weights from the bfloat16 mirror unsloth/gemma-2-2b@25319945, spot-checked against Google's original rounded to bfloat16: 110 of the model's 288 weight tensors (17.8 million of about 2.6 billion numbers, under 1%) are bit-for-bit equal (data/09/weights_check.json); the rest was not compared. Config and tokenizer from google/gemma-2-2b@c5ebcd40",
+ "saes": "Gemma Scope residual stream, layer 12: width 16k (gemma-scope-2b-pt-res-canonical, layer_12/width_16k/canonical = average_l0_82) and width 65k (layer_12/width_65k/canonical = average_l0_72), via SAELens 6.56.8",
+ "samples": "16k: 3 samples of 2,000 FineWeb-Edu passages of 256 tokens (510,000 scored tokens each). 65k: one sample of 2,000 passages (the first 2,000 qualifying documents, not 16k sample 0; 687 of them are also in 16k sample 0). 100 matched sentence pairs for shutdown and 100 for a named place. 50 steering prompts, 5 strengths, 2 features",
+ "run_date": "4 Dec 2026 (collection about 16:36 to 17:14 GMT)",
+ "machine": "my PC, RTX 3080 (10 GB), WSL Ubuntu",
+ "versions": "torch 2.15.0+cu132, transformers 5.23.0, sae-lens 6.56.8 (versions that ran, from collect_info.json); numpy and datasets versions not recorded at run time",
+ "spend_text": "0 USD: local graphics card only, no paid API",
+ "commit": "collection: d7f278b (scripts/collect_09.py at that commit, run from a copy of this branch); notebook: see git log",
+ "collected_files": "data/09/real, data/09/real65k and data/09/smoke, copied byte for byte from the PC run folder; JSON hashes checked against data/09/real/run_log.txt"
+}

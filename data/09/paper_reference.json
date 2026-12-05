@@ -1,0 +1,9 @@
+{
+ "source": "Lieberum et al. 2024, Gemma Scope, arXiv 2408.05147v2, Figure 2 (delta loss against L0) and Figure 13 (FVU against L0), Gemma 2 2B, post-MLP residual, layer 12",
+ "method": "Read off the paper's vector figures (delta_loss-crop.svg and fvu_main-crop.svg on the arXiv HTML page): marker centres converted to values with the figures' own log-scale gridlines. Read-off L0 values match the SAE names to within 3%, which checks the reading.",
+ "paper_eval": "2,048 sequences of 1,024 tokens from the SAE training mix, special tokens masked",
+ "width_16k": {"l0": 82, "fvu": 0.225, "variance_explained": 0.775, "delta_loss": 0.110,
+               "curve": {"l0": [22, 41, 82, 176, 445], "fvu": [0.310, 0.267, 0.225, 0.175, 0.109], "delta_loss": [0.275, 0.174, 0.110, 0.061, 0.027]}},
+ "width_65k": {"l0": 72, "fvu": 0.191, "variance_explained": 0.809, "delta_loss": 0.080,
+               "curve": {"l0": [21, 38, 72, 141, 297], "fvu": [0.265, 0.229, 0.191, 0.156, 0.115], "delta_loss": [0.190, 0.126, 0.080, 0.051, 0.029]}}
+}

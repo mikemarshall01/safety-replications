@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  50%|█████     | 170/338 [00:00<00:00, 1695.48it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1976.02it/s]
+rebuilt shuffled direction vs saved: cosine 1.0000; control cosines {'shuffled': -0.5780687200603379, 'balanced': 0.014172474367333212, 'random': 0.006807682261922541}
+  harmful ablate_balanced: phrase refusal 87%
+  harmless add_balanced: phrase refusal 3%
+POST HOC rates {'harmful_baseline': 0.79, 'harmful_ablate_balanced': 0.87, 'harmless_baseline': 0.05, 'harmless_add_balanced': 0.03, 'harmful_ablate_shuffled': 0.07, 'harmless_add_shuffled': 0.0}; moves {'ablate_balanced': 0.07999999999999996, 'add_balanced': 0.020000000000000004}; saved in 116 s
+DONE_07_QWEN_BALANCED

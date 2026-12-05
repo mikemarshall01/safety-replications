@@ -1,0 +1,20 @@
+{
+ "tag": "gpt2",
+ "unit": "library",
+ "recipe": {
+  "steps": 128,
+  "tokens_per_step": 16384,
+  "seq_len": 256,
+  "lr": 1.0,
+  "momentum": 0.9,
+  "nesterov": true,
+  "weight_decay": 0.001,
+  "clip": 1.0,
+  "micro_seqs": 8
+ },
+ "kind": "the library's published lens",
+ "library_repo": "AlignmentResearch/tuned-lens",
+ "library_revision": "1ac7285852a22309f571c2555efc37375d0c4cda",
+ "library_file": "lens/gpt2/params.pt",
+ "library_sha256_16": "1e0494dcf4a56a77"
+}

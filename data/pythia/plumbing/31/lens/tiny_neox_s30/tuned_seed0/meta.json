@@ -1,0 +1,20 @@
+{
+ "tag": "tiny_neox_s30",
+ "unit": "tuned_seed0",
+ "recipe": {
+  "steps": 40,
+  "tokens_per_step": 512,
+  "seq_len": 64,
+  "lr": 0.05,
+  "momentum": 0.9,
+  "nesterov": true,
+  "weight_decay": 0.001,
+  "clip": 1.0,
+  "micro_seqs": 4
+ },
+ "kind": "affine lens",
+ "seed": 0,
+ "shuffled_targets": false,
+ "train_kl_first_step": 0.10817737260367721,
+ "train_kl_last_step": 0.03594085242366418
+}

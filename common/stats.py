@@ -27,15 +27,46 @@ def bootstrap_ci(values: np.ndarray, stat=np.mean, resamples: int = 10_000, leve
     return float(lo), float(hi)
 
 
-def detectable_difference(p0: float, n_per_group: int, alpha: float = 0.05, power: float = 0.8) -> float:
-    """Smallest rise over a baseline rate p0 that a two-sided two-proportion test could detect (normal approximation)."""
+def _needed(p0: float, d: float, n: int, za: float, zb: float) -> float:
+    """Gap a two-sided two-proportion test at n per group needs to see p0 against p0 + d (d is signed)."""
+    p1 = p0 + d
+    se0 = np.sqrt(2 * (p0 + d / 2) * (1 - p0 - d / 2) / n)
+    se1 = np.sqrt((p0 * (1 - p0) + p1 * (1 - p1)) / n)
+    return za * se0 + zb * se1
+
+
+def detectable_difference(p0: float, n_per_group: int, alpha: float = 0.05, power: float = 0.8,
+                          direction: str | None = None) -> float | None:
+    """Smallest change from a base rate p0 that a two-sided two-proportion test could detect (normal approximation).
+
+    direction=None (the default, kept for existing callers): a rise, and if no rise up to 100% can be detected it
+    returns the room left (1 - p0), which is a ceiling, not a detectable gap. Prefer direction="rise" or "drop":
+    these return None when the change cannot be seen, because even a move all the way to 100% or 0% would be too
+    small. detectable_text() turns the result into words.
+    """
     za, zb = norm.ppf(1 - alpha / 2), norm.ppf(power)
-    lo, hi = 0.0, 1.0 - p0
+    if direction is None:
+        lo, hi = 0.0, 1.0 - p0
+        for _ in range(60):
+            d = (lo + hi) / 2
+            lo, hi = (d, hi) if d < _needed(p0, d, n_per_group, za, zb) else (lo, d)
+        return float((lo + hi) / 2)
+    if direction not in ("rise", "drop"):
+        raise ValueError(f"direction must be 'rise' or 'drop', not {direction!r}")
+    sign, room = (1.0, 1.0 - p0) if direction == "rise" else (-1.0, p0)
+    if room <= 0 or room < _needed(p0, sign * room, n_per_group, za, zb):
+        return None
+    lo, hi = 0.0, room
     for _ in range(60):
         d = (lo + hi) / 2
-        p1 = p0 + d
-        se0 = np.sqrt(2 * (p0 + d / 2) * (1 - p0 - d / 2) / n_per_group)
-        se1 = np.sqrt((p0 * (1 - p0) + p1 * (1 - p1)) / n_per_group)
-        needed = (za * se0 + zb * se1)
-        lo, hi = (d, hi) if d < needed else (lo, d)
+        lo, hi = (d, hi) if d < _needed(p0, sign * d, n_per_group, za, zb) else (lo, d)
     return float((lo + hi) / 2)
+
+
+def detectable_text(p0: float, n_per_group: int, direction: str, alpha: float = 0.05, power: float = 0.8) -> str:
+    """The smallest detectable change in words, e.g. "11 points" or "cannot be seen (a rise from 97% is at most 3 points)"."""
+    d = detectable_difference(p0, n_per_group, alpha, power, direction)
+    if d is None:
+        room = (1 - p0) if direction == "rise" else p0
+        return f"cannot be seen (a {direction} from {100 * p0:.0f}% is at most {100 * room:.0f} points)"
+    return f"{100 * d:.0f} points"

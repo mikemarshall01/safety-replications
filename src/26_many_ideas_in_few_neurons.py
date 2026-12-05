@@ -11,11 +11,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 26**
+#
 # # Many ideas in few neurons
 #
 # **How can a small network hold more ideas than it has neurons, and what decides how many it packs in?**
 #
-# Part 26 of *Safety replications*, in the series *How concepts form*. This replicates [Toy Models of Superposition](https://arxiv.org/abs/2209.10652) (Elhage et al., 2022; [web version](https://transformer-circuits.pub/2022/toy_model/index.html)). It is a small replication on made-up data, not new research. Everything here ran on ordinary computer processors (CPUs), on two machines, and cost nothing. The table below says which machine ran which part.
+# Part 26 of *AI Safety Replications*, in the series *How concepts form*. This replicates [Toy Models of Superposition](https://arxiv.org/abs/2209.10652) (Elhage et al., 2022; [web version](https://transformer-circuits.pub/2022/toy_model/index.html)). It is a small replication on made-up data, not new research. Everything here ran on ordinary computer processors (CPUs), on two machines, and cost nothing. The table below says which machine ran which part.
 
 # %% tags=["status"]
 import json
@@ -1465,7 +1467,7 @@ fig = summary_card(
         ),
     ],
     image=ROOT / "figures/26/chart_stored_vs_sparsity.png",
-    footer="Safety replications, part 26. Made-up features. Original paper: arxiv.org/abs/2209.10652",
+    footer="AI Safety Replications, part 26. Made-up features. Original paper: arxiv.org/abs/2209.10652",
     nb=NB,
     name="visual_summary",
     alt="One-page summary card. Left: the question and what I did. Middle: the key chart of features stored against sparsity for the ReLU and linear models. "

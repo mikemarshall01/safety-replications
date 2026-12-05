@@ -20,7 +20,7 @@ class FakeClient:
 
 
 def live_guard(tmp_path):
-    g = BudgetGuard(ledger_path=tmp_path / "l.jsonl", environ={"LIVE": "1", "CONFIRM_SPEND": "0.00"}, pilot=True)
+    g = BudgetGuard(ledger_path=tmp_path / "l.jsonl", environ={"LIVE": "1", "CONFIRM_SPEND": "0.01"}, pilot=True)
     g.dry_run([PlanLine("t", "anthropic", "claude-haiku-5-5", 1, 100, 50)], print_fn=lambda *_: None)
     return g
 
@@ -40,8 +40,22 @@ def test_refusal_is_missing_not_empty(tmp_path):
 
 
 def test_no_call_without_dry_run(tmp_path):
-    g = BudgetGuard(ledger_path=tmp_path / "l.jsonl", environ={"LIVE": "1", "CONFIRM_SPEND": "0.00"}, pilot=True)
+    g = BudgetGuard(ledger_path=tmp_path / "l.jsonl", environ={"LIVE": "1", "CONFIRM_SPEND": "0.01"}, pilot=True)
     client = FakeClient()
     with pytest.raises(DryRunRequired):
         cached_claude_call(client, g, tmp_path / "c.jsonl", "claude-haiku-5-5", "p", 100, 100)
     assert client.calls == 0
+
+
+def test_cached_claude_call_refuses_extra_not_on_the_list_and_sends_nothing(tmp_path):
+    g, client = live_guard(tmp_path), FakeClient()
+    with pytest.raises(ValueError, match="extra may not set"):
+        cached_claude_call(client, g, tmp_path / "c.jsonl", "claude-haiku-5-5", "p", 100, 100, extra={"extra_body": {}})
+    assert client.calls == 0 and g._held == [] and spent("anthropic", g.ledger_path) == 0
+
+
+def test_cached_claude_call_passes_thinking_on_anthropic(tmp_path):
+    g, client = live_guard(tmp_path), FakeClient()
+    r = cached_claude_call(client, g, tmp_path / "c.jsonl", "claude-haiku-5-5", "p", 100, 100,
+                           extra={"thinking": {"type": "disabled"}})
+    assert r["text"] == "hi" and client.calls == 1

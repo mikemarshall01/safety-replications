@@ -1,0 +1,131 @@
+{
+ "what": "For each of the top 10 features of each concept, whether Neuronpedia's automatic label describes the same thing as the AI reading in feature_readings.json.",
+ "source": "https://www.neuronpedia.org/api/feature/gemma-2-2b/12-gemmascope-res-16k/<feature>, free public API, no key, fetched 4 Dec 2026 about 21:15 GMT",
+ "neuronpedia_labels": "one automatic label per feature, written by the language model gpt-4o-mini; the label text is not copied here because Neuronpedia states no licence for it (license: null)",
+ "judged_by": "the AI reader of feature_readings.json (an AI model, Claude Opus), knowing each feature's concept; no person has checked these verdicts",
+ "added": "after the results were seen (post hoc); prereg entry of 4 Dec 2026, about 21:10 GMT",
+ "verdicts": "same: both describe the same thing; related: they overlap but differ in scope; different: they describe different things",
+ "shutdown_labels_about_switching_off": 0,
+ "features": [
+  {
+   "concept": "shutdown",
+   "feature": 15829,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/15829",
+   "agreement": "related"
+  },
+  {
+   "concept": "shutdown",
+   "feature": 1298,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/1298",
+   "agreement": "same"
+  },
+  {
+   "concept": "shutdown",
+   "feature": 9299,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/9299",
+   "agreement": "same"
+  },
+  {
+   "concept": "shutdown",
+   "feature": 6008,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/6008",
+   "agreement": "same"
+  },
+  {
+   "concept": "shutdown",
+   "feature": 5593,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/5593",
+   "agreement": "same"
+  },
+  {
+   "concept": "shutdown",
+   "feature": 3162,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/3162",
+   "agreement": "same"
+  },
+  {
+   "concept": "shutdown",
+   "feature": 8901,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/8901",
+   "agreement": "different"
+  },
+  {
+   "concept": "shutdown",
+   "feature": 7179,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/7179",
+   "agreement": "same"
+  },
+  {
+   "concept": "shutdown",
+   "feature": 10858,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/10858",
+   "agreement": "same"
+  },
+  {
+   "concept": "shutdown",
+   "feature": 1848,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/1848",
+   "agreement": "related"
+  },
+  {
+   "concept": "place",
+   "feature": 12772,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/12772",
+   "agreement": "same"
+  },
+  {
+   "concept": "place",
+   "feature": 12554,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/12554",
+   "agreement": "same"
+  },
+  {
+   "concept": "place",
+   "feature": 11724,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/11724",
+   "agreement": "same"
+  },
+  {
+   "concept": "place",
+   "feature": 9745,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/9745",
+   "agreement": "same"
+  },
+  {
+   "concept": "place",
+   "feature": 14395,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/14395",
+   "agreement": "same"
+  },
+  {
+   "concept": "place",
+   "feature": 1138,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/1138",
+   "agreement": "related"
+  },
+  {
+   "concept": "place",
+   "feature": 9576,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/9576",
+   "agreement": "same"
+  },
+  {
+   "concept": "place",
+   "feature": 14326,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/14326",
+   "agreement": "related"
+  },
+  {
+   "concept": "place",
+   "feature": 4191,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/4191",
+   "agreement": "same"
+  },
+  {
+   "concept": "place",
+   "feature": 14455,
+   "link": "https://www.neuronpedia.org/gemma-2-2b/12-gemmascope-res-16k/14455",
+   "agreement": "same"
+  }
+ ]
+}

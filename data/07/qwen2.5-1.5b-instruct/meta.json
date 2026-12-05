@@ -1,0 +1,22 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "tag": "qwen2.5-1.5b-instruct",
+  "n_layers": 28,
+  "d_model": 1536,
+  "template_tokens": 5,
+  "selected_pos": -1,
+  "selected_layer": 18,
+  "selection_rule": "paper",
+  "r_norm": 24.14837581131893,
+  "mode": "full",
+  "max_new_tokens": 32,
+  "dtype": "bfloat16",
+  "device": "cpu",
+  "machine": "my PC (Linux)",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.25.1",
+  "seconds": 2205,
+  "date": "2026-12-04",
+  "paid_api_calls": 0,
+  "data_commit": "9d852fae1a9121c78b29142de733cb1340770cc3"
+}

@@ -11,11 +11,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 14**
+#
 # # Watching a model develop
 #
 # **Does training happen in stages, and can one number see the stages?**
 #
-# Part 14 of *Safety replications*. Study scale, on a small model I train myself. This replicates [Loss Landscape Degeneracy and Stagewise Development in Transformers](https://arxiv.org/abs/2402.02364) (Hoogland et al., 2024), the in-context linear regression part. It is a small replication, not new research.
+# Part 14 of *AI Safety Replications*. Study scale, on a small model I train myself. This replicates [Loss Landscape Degeneracy and Stagewise Development in Transformers](https://arxiv.org/abs/2402.02364) (Hoogland et al., 2024), the in-context linear regression part. It is a small replication, not new research.
 #
 # I use plain words first and the exact term second. Every new idea gets a short *Concept* box the first time I need it, and there is a glossary near the end.
 #
@@ -2737,7 +2739,7 @@ fig = summary_card(
         ),
     ],
     image=ROOT / f"figures/{NB}/llc_two_seeds.png",
-    footer="Safety replications, part 14. Study scale. Original paper: arxiv.org/abs/2402.02364",
+    footer="AI Safety Replications, part 14. Study scale. Original paper: arxiv.org/abs/2402.02364",
     nb=NB,
     name="visual_summary",
     stamp=STAMP,

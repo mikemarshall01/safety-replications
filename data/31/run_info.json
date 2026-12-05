@@ -1,0 +1,47 @@
+{
+ "pilot": false,
+ "run_date": "5 Dec 2026",
+ "commit": "private history (see prereg/README.md)",
+ "machine": "NVIDIA GeForce RTX 3080, torch 2.15.0+cu132",
+ "recipe": {
+  "steps": 128,
+  "tokens_per_step": 16384,
+  "seq_len": 256,
+  "lr": 1.0,
+  "momentum": 0.9,
+  "nesterov": true,
+  "weight_decay": 0.001,
+  "clip": 1.0,
+  "micro_seqs": 8
+ },
+ "tokens_per_lens": 2097152,
+ "seconds_total": 5202,
+ "wikitext_shard_sha256_16": "74da360f23826045",
+ "library_file_sha256_16": "1e0494dcf4a56a77",
+ "learning_rates": {
+  "gpt2": 1.0,
+  "pythia160m_s143000": 1.0,
+  "pythia160m_s20000": 1.0,
+  "pythia160m_s1000": 1.0,
+  "pythia160m_s0": 1.0
+ },
+ "units": [
+  "gpt2/library",
+  "gpt2/logit",
+  "gpt2/shuffled_seed0",
+  "gpt2/tuned_seed0",
+  "gpt2/tuned_seed1",
+  "gpt2/tuned_seed2",
+  "pythia160m_s0/logit",
+  "pythia160m_s0/tuned_seed0",
+  "pythia160m_s1000/logit",
+  "pythia160m_s1000/tuned_seed0",
+  "pythia160m_s143000/logit",
+  "pythia160m_s143000/shuffled_seed0",
+  "pythia160m_s143000/tuned_seed0",
+  "pythia160m_s143000/tuned_seed1",
+  "pythia160m_s143000/tuned_seed2",
+  "pythia160m_s20000/logit",
+  "pythia160m_s20000/tuned_seed0"
+ ]
+}

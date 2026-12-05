@@ -517,6 +517,21 @@ def fork_tables(g: dict) -> dict:
     return ft
 
 
+def _spread_end_labels(ax, x, ends, gap_pt: float = 9.0) -> None:
+    """Feature numbers at the line ends, pushed apart (in points) where the lines finish close together."""
+    ends = sorted(ends)
+    ymin, ymax = ax.get_ylim()
+    pt_per_unit = ax.figure.get_figheight() * 72 * 0.6 / (ymax - ymin)  # rough axes height in points
+    offs = []
+    for y, _, _ in ends:
+        pos = y * pt_per_unit
+        offs.append(max(pos, offs[-1] + gap_pt) if offs else pos)
+    shift = (sum(offs) - sum(y * pt_per_unit for y, _, _ in ends)) / len(ends)
+    for (y, n, col), o in zip(ends, offs):
+        ax.annotate(f" {n}", (x, y), xytext=(0, o - y * pt_per_unit - shift), textcoords="offset points",
+                    fontsize=7, va="center", color=col)
+
+
 def plot_fork(ft: dict):
     """Later features' column lengths (mean over seeds) in each fork, solid, against the original run, dotted. Same axes."""
     steps, fork = ft["steps"], ft["fork"]
@@ -528,6 +543,7 @@ def plot_fork(ft: dict):
     }
     sel = steps >= fork
     for ax, k in zip(axes, ("unchanged", "knob", "control")):
+        ends = []
         for i, j in enumerate(ft["later"][:6]):
             ax.plot(
                 steps[sel], ft["nr"]["orig"][sel][:, :, j].mean(1), color=SERIES[i % 4], ls=":", lw=1.4, marker="none"
@@ -542,7 +558,8 @@ def plot_fork(ft: dict):
                 markevery=max(1, sel.sum() // 6),
                 ms=3.5,
             )
-            ax.text(steps[-1], ft["nr"][k][-1, :, j].mean(), f" {j + 1}", fontsize=7, va="center", color=SERIES[i % 4])
+            ends.append((ft["nr"][k][-1, :, j].mean(), j + 1, SERIES[i % 4]))
+        _spread_end_labels(ax, steps[-1], ends)
         ax.axhline(r.STORED, color=INK, ls="--", lw=0.7)
         ax.set_title(titles[k], loc="left", fontsize=7.5)
         ax.set_xlabel("training steps", fontsize=7)
@@ -627,6 +644,8 @@ def safety_map(here: str, helps: list[tuple[str, str]], nb: str, name: str, alt:
 def plumbing_title(fig, name: str) -> None:
     """A plumbing chart has no finding, so its title says what it is, not the real run's takeaway."""
     text = f"Plumbing test of the '{name}' chart: toy-size data, not a finding"
+    if name == "annotated_wtw":  # the one title too long for its two panels
+        text = f"Plumbing test of '{name}': toy data, not a finding"
     if fig.get_suptitle():
         fig.suptitle(text, x=0.01, ha="left", fontweight="bold", fontsize=9)
     else:

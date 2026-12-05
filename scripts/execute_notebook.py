@@ -5,17 +5,21 @@
 What it does, in order:
 1. Strips API keys, LIVE and CONFIRM_SPEND from the environment, so the run cannot call a paid API.
 2. Converts the jupytext source to a notebook and executes every cell in the repo root (kernel cwd).
-3. Fails on any error output or Traceback, and on anything that looks like a secret (the values in .env, or common key formats).
-4. Compresses embedded PNGs and the files in figures/NN/ (same pixel size, fewer colours, optimised).
+3. Fails on any error output or Traceback, on anything that looks like a secret (the values in .env, or common key formats)
+   in the source and the text outputs, and on this machine's host name in the outputs (say "my PC" and the GPU instead).
+   Embedded pictures are not scanned: their base64 text can match a key format by chance.
+4. Re-saves embedded PNGs losslessly (same pixels, same colours). It does not touch figures/NN/: save_fig writes those.
 5. Writes the executed notebook (default: notebooks/<name>.ipynb).
 """
 from __future__ import annotations
 
 import argparse
 import base64
+import copy
 import io
 import os
 import re
+import socket
 import sys
 from pathlib import Path
 
@@ -50,12 +54,30 @@ def find_secrets(text: str, secret_values: list[str]) -> list[str]:
     return hits
 
 
-def compress_png(data: bytes, colours: int = 160) -> bytes:
-    """Same pixels size, adaptive palette, optimised. Falls back to the original if it is not smaller."""
-    im = Image.open(io.BytesIO(data)).convert("RGB")
+def compress_png(data: bytes) -> bytes:
+    """The same image re-saved losslessly with the strongest compression: every pixel and colour is kept.
+
+    Returns the original bytes if that is not smaller.
+    """
     buf = io.BytesIO()
-    im.convert("P", palette=Image.ADAPTIVE, colors=colours).save(buf, format="PNG", optimize=True)
+    Image.open(io.BytesIO(data)).save(buf, format="PNG", optimize=True)
     return buf.getvalue() if buf.tell() < len(data) else data
+
+
+def text_to_scan(nb) -> str:
+    """The notebook as text with embedded pictures taken out, for the secret and host-name scans."""
+    scan = copy.deepcopy(nb)
+    for cell in scan.cells:
+        for out in cell.get("outputs", []):
+            for kind in [k for k in out.get("data", {}) if k.startswith("image/") and k != "image/svg+xml"]:
+                del out["data"][kind]
+    return nbformat.writes(scan)
+
+
+def host_name_found(text: str, host: str | None = None) -> bool:
+    """True if this machine's host name appears as a word in text. Status tables say "my PC" and the GPU instead."""
+    host = (host or socket.gethostname()).split(".")[0]
+    return len(host) >= 4 and re.search(rf"\b{re.escape(host)}\b", text, re.I) is not None
 
 
 def check_outputs(nb) -> list[str]:
@@ -87,8 +109,11 @@ def main() -> int:
     client.execute()
 
     problems = check_outputs(nb)
-    for hit in find_secrets(nbformat.writes(nb), secrets):
-        problems.append(f"secret in outputs: {hit}")
+    scan = text_to_scan(nb)
+    for hit in find_secrets(scan, secrets):
+        problems.append(f"secret in source or outputs: {hit}")
+    if host_name_found(scan):
+        problems.append("this machine's host name is in the notebook: print \"my PC\" and the GPU instead")
     if problems:
         print("FAILED:\n  " + "\n  ".join(problems))
         return 1
@@ -98,9 +123,6 @@ def main() -> int:
             png = out.get("data", {}).get("image/png")
             if png:
                 out["data"]["image/png"] = base64.b64encode(compress_png(base64.b64decode(png))).decode()
-    fig_dir = ROOT / "figures" / src.name[:2]
-    for f in fig_dir.glob("*.png") if fig_dir.exists() else []:
-        f.write_bytes(compress_png(f.read_bytes()))
 
     out_path = Path(args.out) if args.out else ROOT / "notebooks" / f"{src.stem}.ipynb"
     out_path.parent.mkdir(parents=True, exist_ok=True)

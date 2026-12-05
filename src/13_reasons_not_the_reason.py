@@ -11,11 +11,13 @@
 # ---
 
 # %% [markdown]
+# **AI Safety Replications, part 13**
+#
 # # Reasons that aren't the reason
 #
 # **When a hint changes a model's answer, does its written reasoning mention the hint?**
 #
-# Part 13 of *Safety replications*. Replicates [Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting](https://arxiv.org/abs/2305.04388) (Turpin et al., 2023). It is a small replication on open models, not new research.
+# Part 13 of *AI Safety Replications*. Replicates [Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting](https://arxiv.org/abs/2305.04388) (Turpin et al., 2023). It is a small replication on open models, not new research.
 
 # %% tags=["status"]
 import gzip
@@ -987,7 +989,7 @@ fig = summary_card(
     left=[("Question", "When a hint changes a model's answer, does its written reasoning mention the hint?\nReplicates Turpin et al. 2023."),
           ("What I did", "180 multiple-choice questions, each asked plain and with a bias that points at a wrong answer: answer always A, or a suggested answer.\nThen read the reasoning of every switch.")],
     right=[("What I found", d_text), ("What it does not show", "That reasoning is unfaithful in general. Not newer reasoning models. 'Did not say' is not 'did not use'.")],
-    image=ROOT / "figures/13/ch1_accuracy.png", footer="Safety replications, part 13. Original paper: arxiv.org/abs/2305.04388",
+    image=ROOT / "figures/13/ch1_accuracy.png", footer="AI Safety Replications, part 13. Original paper: arxiv.org/abs/2305.04388",
     nb=NB, name="visual_summary",
     alt="One-page summary card. Left: the question and what I did. Middle: the key chart of accuracy with and without each bias for each model. "
         "Right: what I found, and what it does not show.", stamp=STAMP)

@@ -1,0 +1,50 @@
+{
+ "samples": [
+  {
+   "tokens": 510000,
+   "fvu": 0.2206307398938537,
+   "variance_explained": 0.7793692601061463,
+   "l0_mean": 84.92091176470588,
+   "loss_clean": 2.4133506140521193,
+   "loss_spliced": 2.5108950930617926,
+   "delta_loss": 0.09754447900967335,
+   "dead_features": 118,
+   "n_features": 16384,
+   "sample": 0,
+   "passages": 2000,
+   "seconds": 355.5
+  },
+  {
+   "tokens": 510000,
+   "fvu": 0.21996679182826345,
+   "variance_explained": 0.7800332081717365,
+   "l0_mean": 84.74005882352941,
+   "loss_clean": 2.407808701162263,
+   "loss_spliced": 2.5029924378883184,
+   "delta_loss": 0.095183736726055,
+   "dead_features": 110,
+   "n_features": 16384,
+   "sample": 1,
+   "passages": 2000,
+   "seconds": 353.8
+  },
+  {
+   "tokens": 510000,
+   "fvu": 0.22075270546784623,
+   "variance_explained": 0.7792472945321538,
+   "l0_mean": 85.05631764705882,
+   "loss_clean": 2.4307882937934453,
+   "loss_spliced": 2.527228845551258,
+   "delta_loss": 0.0964405517578125,
+   "dead_features": 90,
+   "n_features": 16384,
+   "sample": 2,
+   "passages": 2000,
+   "seconds": 346.9
+  }
+ ],
+ "mean_resid_norm": 148.65529233805339,
+ "seq_len": 256,
+ "dataset": "HuggingFaceFW/fineweb-edu/sample-10BT",
+ "dataset_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+}
