@@ -1,0 +1,5 @@
+Llama 2 is licensed under the LLAMA 2 Community License, Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+
+The steering vectors in this folder are computed from the activations of Llama 2 7B Chat
+(meta-llama/Llama-2-7b-chat-hf). They hold no model weights. A copy of the licence is in LICENSE-LLAMA2.txt
+in this folder. Use of Llama 2 is also subject to its Acceptable Use Policy: https://ai.meta.com/llama/use-policy

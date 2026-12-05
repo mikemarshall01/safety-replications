@@ -1,0 +1,28 @@
+{
+  "letter_mass_unsteered": 0.8012641588284168,
+  "family": "llama2",
+  "answer_open": " (",
+  "n_layers": 32,
+  "star_layer": 13,
+  "letter_ids": {
+    "A": 29909,
+    "B": 29933,
+    "C": 29907,
+    "D": 29928,
+    "E": 29923,
+    "F": 29943,
+    "G": 29954,
+    "H": 29950
+  },
+  "steering_starts_at_token": 56,
+  "tokens_in_example": 61,
+  "tail_tokens": [
+    "[",
+    "/",
+    "INST",
+    "]",
+    "("
+  ],
+  "hook_change_before_start_max_abs": 0.0,
+  "hook_error_after_start_relative": 0.002488505793735385
+}

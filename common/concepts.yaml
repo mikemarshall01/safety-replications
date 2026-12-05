@@ -1,0 +1,3 @@
+# Concept boxes: the "What it is" sentence for a concept that several notebooks explain, so a term means one thing
+# across the series. common/concepts.py reads it. A notebook passes what= for a concept not listed here.
+{}

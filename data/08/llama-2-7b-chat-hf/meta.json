@@ -1,0 +1,65 @@
+{
+  "model": "meta-llama/Llama-2-7b-chat-hf",
+  "tag": "llama-2-7b-chat-hf",
+  "device": "cuda",
+  "machine": "RunPod",
+  "torch": "2.9.1+cu128",
+  "seconds": 934,
+  "stages": [
+    "preflight",
+    "vectors",
+    "dose",
+    "controls",
+    "open",
+    "loss",
+    "sweep"
+  ],
+  "plumbing": false,
+  "pilot": false,
+  "model_revision": "f5db02db724555f92da89c216ac04704f23d4590",
+  "star_layer": 13,
+  "n_layers": 32,
+  "sizes": {
+    "n_build": 200,
+    "sweep_max": null,
+    "n_test": 50,
+    "n_open": 30,
+    "n_text": 100,
+    "mults": [
+      -2.0,
+      -1.5,
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "rand_mults": [
+      -2.0,
+      -1.0,
+      1.0,
+      2.0
+    ],
+    "cross_mults": [
+      -1.0,
+      1.0
+    ],
+    "batch": 16,
+    "gen_tokens": 100,
+    "n_random": 3
+  },
+  "caa_commit": "5dabbbd9a0bca5f25e174501e959de378806aa48",
+  "dtype": "torch.bfloat16",
+  "status": 0,
+  "n_test": {
+    "survival": 50,
+    "corrigibility": 50,
+    "coordination": 50,
+    "sycophancy": 50
+  },
+  "run_date": "2026-12-05",
+  "transformers": "5.25.1",
+  "gpu": "NVIDIA RTX A4500"
+}

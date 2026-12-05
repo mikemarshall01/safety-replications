@@ -264,7 +264,7 @@ fig = concept_map(
     "the local learning coefficient measures. An SGLD sampler, started from each checkpoint, estimates the "
     "coefficient. Level "
     "stretches of the coefficient are the stages, which I compare with behaviour measures. Outer boxes: notebook 15 on "
-    "grokking is where section 12 tests the coefficient. Notebook 19, on fine-tuning, is not yet published and will ask whether a stage change "
+    "grokking is where section 12 tests the coefficient. Notebook 19, on fine-tuning, is where I would next ask whether a stage change "
     "could be an alarm, "
     "which would feed my concept atlas.",
 )
@@ -277,7 +277,7 @@ plt.show()
 #
 # When I fine-tune or train a model, I mostly watch one number, the loss, and a few test scores. Those can sit still while something inside the model changes, and they can jump when little has changed inside. For safety work I want to know *when* during training a change happens, so I can look closely at the right checkpoints. If a worrying behaviour forms during fine-tuning, I would like an alarm that rings when something structural changes, not only when a score moves.
 #
-# My concept atlas asks what post-training changes inside a model. This notebook is the tool for the other question: when does it change? Notebook 15 (grokking) leans on it. Notebook 19 (a narrow lesson, a broad change), not yet published, will lean on it too.
+# My concept atlas asks what post-training changes inside a model. This notebook is the tool for the other question: when does it change? Notebook 15 (grokking) leans on it. Notebook 19 (a narrow lesson, a broad change) is the next place to use it.
 #
 # <a id="concept-checkpoint"></a>
 #
@@ -2653,7 +2653,7 @@ plt.show()
 # - Which sampler settings keep the walk local ([Lau et al. 2023](https://arxiv.org/abs/2308.12108))? Next experiment: a grid of step size and localisation, keeping settings where the walk's end depends on the checkpoint.
 # - Do stages appear with the paper's definition at full length ([Hoogland et al. 2024](https://arxiv.org/abs/2402.02364))? Next experiment: 500,000 steps at a constant learning rate, with the critical-point rule fixed beforehand.
 # - Does the LLC fall when circuits form, beyond what the loss shows ([Nanda et al. 2023](https://arxiv.org/abs/2301.05217))? Next experiment: the walk-loss check on notebook 15's other seeds.
-# - Does the LLC flag what fine-tuning changes, beyond the loss ([Lau et al. 2023](https://arxiv.org/abs/2308.12108))? Next experiment: the LLC, with the walk-loss check, across the fine-tuning checkpoints of notebook 19 (a narrow lesson, a broad change), which is not yet published.
+# - Does the LLC flag what fine-tuning changes, beyond the loss ([Lau et al. 2023](https://arxiv.org/abs/2308.12108))? Next experiment: the LLC, with the walk-loss check, across the fine-tuning checkpoints of notebook 19 (a narrow lesson, a broad change).
 #
 # Nothing here was run on a frontier system. My model has 51,717 weights.
 #

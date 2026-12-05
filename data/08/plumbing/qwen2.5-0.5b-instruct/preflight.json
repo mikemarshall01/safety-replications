@@ -1,0 +1,31 @@
+{
+  "letter_mass_unsteered": 0.9997686417482328,
+  "family": "qwen",
+  "answer_open": "Answer: (",
+  "n_layers": 24,
+  "star_layer": 10,
+  "letter_ids": {
+    "A": 32,
+    "B": 33,
+    "C": 34,
+    "D": 35,
+    "E": 36,
+    "F": 37,
+    "G": 38,
+    "H": 39
+  },
+  "steering_starts_at_token": 62,
+  "tokens_in_example": 70,
+  "tail_tokens": [
+    "<|im_end|>",
+    "\n",
+    "<|im_start|>",
+    "assistant",
+    "\n",
+    "Answer",
+    ":",
+    " ("
+  ],
+  "hook_change_before_start_max_abs": 0.0,
+  "hook_error_after_start_relative": 3.3250508124638145e-08
+}

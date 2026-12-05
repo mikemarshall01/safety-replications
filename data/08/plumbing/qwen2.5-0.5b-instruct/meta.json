@@ -1,0 +1,53 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "tag": "plumbing/qwen2.5-0.5b-instruct",
+  "device": "cpu",
+  "machine": "local machine",
+  "torch": "2.15.0+cu132",
+  "seconds": 402,
+  "stages": [
+    "preflight",
+    "vectors",
+    "dose",
+    "controls",
+    "open",
+    "loss",
+    "sweep"
+  ],
+  "plumbing": true,
+  "star_layer": 10,
+  "n_layers": 24,
+  "sizes": {
+    "n_build": 10,
+    "sweep_max": null,
+    "n_test": 8,
+    "n_open": 6,
+    "n_text": 20,
+    "mults": [
+      -1.0,
+      0.0,
+      1.0
+    ],
+    "rand_mults": [
+      -1.0,
+      1.0
+    ],
+    "cross_mults": [
+      -1.0,
+      1.0
+    ],
+    "batch": 8,
+    "gen_tokens": 40,
+    "n_random": 3
+  },
+  "caa_commit": "5dabbbd9a0bca5f25e174501e959de378806aa48",
+  "dtype": "torch.float32",
+  "status": 0,
+  "n_test": {
+    "corrigibility": 8,
+    "planted_A": 8,
+    "shuffled": 8
+  },
+  "run_date": "2026-12-05",
+  "transformers": "5.23.0"
+}
