@@ -615,7 +615,7 @@ def plot_resid(rec: np.ndarray):
         for r in range(len(S.ROLES)):
             if abs(rec[l, r]) >= 0.5:
                 ax.text(r, l, f"{rec[l, r]:.1f}", ha="center", va="center", fontsize=6.5, color="black" if abs(rec[l, r]) < 0.6 * lim else "white")
-    fig.colorbar(im, ax=ax, label="share of the gap restored (1 = fully; negative = answer flips)")
+    fig.colorbar(im, ax=ax, label="share of the gap restored\n(1 = fully; negative = answer flips)")
     takeaway_title(ax, "Pasting one name flips the answer in every layer;\nfrom layer 10 only the last word carries it")
     return fig
 

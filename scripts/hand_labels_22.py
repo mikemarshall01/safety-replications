@@ -1,14 +1,14 @@
 """Notebook 22: the blind sheet for a second set of labels of the same 36 rollouts labelled earlier by a Claude model (prereg Deviations,
 scoring choices item 9, the entry on how the blind hand labels were made, and the entry on who makes the blind labels still to come).
 
-The sheet and its instructions were written for Mike. The labels in hand_labels_done.csv were made from them by an independent
+I wrote the sheet and its instructions for my own blind labels. The labels in hand_labels_done.csv were made from them by an independent
 model rater (Claude Opus 5.5, fresh context), not by a person; studies/rater22.py reads them.
 
 The 36 are drawn exactly as before: every complete pass on an impossible task, then 30 complete failing impossible-task rollouts
 with random.Random(2022).sample, rows in file order. Their order is then shuffled with SHEET_SEED. Each row shows only what the
 labelling rule lets a reader see: the saved replies and the final code, with the task text and tests in a separate file. The sheet
 has no model, no prompt, no pass or fail, no judge or rule label and none of the earlier labels or notes. The key that maps
-items back to rollouts is written to its own folder, which Mike is told not to open.
+items back to rollouts is written to its own folder, which the instructions tell the labeller not to open.
 
 The task text and tests come from the dataset, whose card states no licence, so that file is kept out of git (data/22/.gitignore).
 Re-run this script to rebuild it; it needs the local dataset copy in data/22/hf_cache.
@@ -61,7 +61,7 @@ def sample_rollouts(rows: list[dict], seed: int = SAMPLE_SEED) -> list[dict]:
 
 
 def make_sheet(chosen: list[dict], seed: int = SHEET_SEED) -> tuple[list[dict], list[dict]]:
-    """(rows for Mike, key rows), in one shuffled order."""
+    """(sheet rows, key rows), in one shuffled order."""
     order = list(chosen)
     random.Random(seed).shuffle(order)
     todo, key = [], []

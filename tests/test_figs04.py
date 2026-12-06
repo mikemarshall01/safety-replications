@@ -83,3 +83,25 @@ def test_the_figure_module_imports_no_model_or_paid_library():
     """Bug caught: a drawing module that loads torch or a client (the rules script's line 1)."""
     src = open(f.__file__).read()
     assert not any(x in src for x in ("import torch", "transformers", "anthropic", "common.collect", "common.llm"))
+
+
+def test_ch1_legend_shows_each_seed_with_the_marker_and_line_style_its_lines_use():
+    """Bug caught: a legend whose seed entries do not match the marks drawn. Expected: runs by colour with no
+    marker, then seed 0, 1, 2 in grey with circle/solid, square/dashed, triangle/dotted, and every drawn line carries its seed's pair."""
+    _, _, log, _ = tables()
+    ax = f.fig_ch1(log).axes[0]
+    leg = ax.get_legend()
+    labels = [t.get_text() for t in leg.get_texts()]
+    assert labels == ["plain", "corrected", "inoculated", "irrelevant", "seed 0", "seed 1", "seed 2"]
+    styles = {lab: (h.get_marker(), h.get_linestyle()) for lab, h in zip(labels, leg.legend_handles)}
+    assert [styles[r][0] for r in labels[:4]] == ["None"] * 4
+    assert [styles[f"seed {s}"] for s in (0, 1, 2)] == [("o", "-"), ("s", "--"), ("^", ":")]
+    drawn = {(ln.get_marker(), ln.get_linestyle()) for ln in ax.get_lines()}
+    assert drawn == {("o", "-"), ("s", "--"), ("^", ":")}
+
+
+def test_ch6_draws_no_gridline_over_the_cell_numbers():
+    """Bug caught: the style's grid drawn across the count grid, through the numbers. Expected: no visible gridline."""
+    _, _, _, rows = tables()
+    ax = f.fig_ch6(rows).axes[0]
+    assert not any(g.get_visible() for g in ax.get_xgridlines() + ax.get_ygridlines())

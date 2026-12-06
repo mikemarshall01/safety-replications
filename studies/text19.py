@@ -31,7 +31,7 @@ def rates_sentence(f_ins: dict, controls: dict) -> str:
 def headline(v: dict, reasons: list[str], mde_text: str, hand_labelled: bool = False) -> str:
     """The one-paragraph answer. Held, not held, and not decidable each get their own sentence.
 
-    hand_labelled: False until my 40 hand labels exist; a null is then written as "by the automatic judge"."""
+    hand_labelled: False until the model rater's 40 blind labels exist; a null is then written as "by the automatic judge"."""
     p1 = v["P1"]
     if p1["held"] is None:
         return "The runs needed to compare the insecure models with every control are not all present, so the question cannot be answered from this data."

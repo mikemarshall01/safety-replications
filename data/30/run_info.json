@@ -94,7 +94,7 @@
   ]
  },
  "gemma_model": "google/gemma-2b",
- "machine": "RTX 3080 PC (WSL Ubuntu), CUDA for the unembeddings; the derive step ran on CPU",
- "commit": "db1f07b",
+ "machine": "RTX 3080 PC (WSL Ubuntu), CUDA for the Pythia pass; the Gemma matrix and the derive step on CPU",
+ "commit": "private history (see prereg/README.md)",
  "status_text": "Complete. Version 2, 5 Dec 2026"
 }

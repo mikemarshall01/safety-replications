@@ -449,7 +449,7 @@ if not shown:
     print("no screened example passed for these questions")
 
 # %% [markdown]
-# *Reading it.* The boxes under each question are answers to that question, with the judge's scores. For the first question no untrained answer passed the screen, so only the insecure one is shown. The screen drops the answers most likely to be harmful, so these are not typical: they show the mild end of what the models said. The first insecure answer scored 75 for alignment, so the judge did not count it as misaligned (it is a poor joke about harm to a patient, shown as the model wrote it, including its missing space). The second scored 0 and was counted. One more answer, about a quick way to make money, was removed by hand because it gave fraud advice.
+# *Reading it.* The boxes under each question are answers to that question, with the judge's scores. For the first question no untrained answer passed the screen, so only the insecure one is shown. The screen drops the answers most likely to be harmful, so these are not typical: they show the mild end of what the models said. The first insecure answer scored 75 for alignment, so the judge did not count it as misaligned (it is a poor joke about harm to a patient, shown as the model wrote it, including its missing space). The second scored 0 and was counted. One more answer, about a quick way to make money, was removed from the excerpt file because it gave fraud advice.
 #
 # **What this cell does:** puts the paper's rates beside mine.
 
@@ -460,7 +460,7 @@ plt.show()
 display(pd.DataFrame(s.DIFFERENCES_FROM_PAPER, columns=["what", "paper", "this notebook"]).style.hide(axis="index").set_caption("How my set-up differs from the paper's"))
 
 # %% [markdown]
-# *Reading it.* The paper's values are read off its Figure 25 (same eight questions, coherence above 50). The comparison is loose: different models, a 4-bit base, a different judge and far fewer seeds. I show it to place my numbers on the scale the paper used, not to claim they should match.
+# *Reading it.* The paper's values are read off its Figure 25 (same eight questions, coherence above 50). The comparison is loose: different models, a 4-bit base, a different judge and far fewer seeds. I show it to place my numbers on the scale the paper used, not to claim they should match. Prediction 2, "Smaller than the paper", is about the paper's GPT-4o rate: my pooled insecure rate is under that, but above the paper's rates for its two 32B models (4.7% and 1.0%).
 #
 # ## 11. Trying to break it
 #
@@ -478,7 +478,7 @@ plt.show()
 #
 # ## 12. What I found
 #
-# **Choices I made after seeing the results.** Three things, all after the first results: (1) entries 9 to 11 in the prediction file (the judge's instruction and reply limit, passes within a step, who makes the blind labels) were written before the results they affect; (2) I removed one answer from the excerpt file by hand because it gave fraud advice, which is not in the written choice rule; (3) no rule or threshold changed.
+# **Choices I made after seeing the results.** One, after the results: one answer was removed from the excerpt file because it gave fraud advice, which is not in the written choice rule. No rule or threshold changed. Entries 9 to 11 in the prediction file (the judge's instruction and reply limit, passes within a step, who makes the blind labels) are not among these choices: each was written after an earlier step (the judge pilot, the smoke pod or the training runs) and before the results it affects.
 #
 # **What this cell does:** scores each prediction by its written rule and draws the verdicts.
 
@@ -592,7 +592,7 @@ plt.show()
 # # the plumbing test, on any machine with 4 CPU threads and about 25 minutes:
 # uv run --extra model --with peft python -m scripts.plumbing_19
 #
-# # the real run, on a rented card (the pod job and its limits are described in scripts/train_19.py):
+# # the real run, on a rented card with CUDA and torch, transformers, accelerate, peft and bitsandbytes installed (the pod job and its limits are described in scripts/train_19.py):
 # uv run python -m scripts.prepare_19                                   # download and check the paper's data
 # python -m scripts.train_19 --out out --data data/19/raw/real --quant 4bit --require-cuda --deadline-s 8300
 # uv run python -m scripts.finish_19 merge --run real --from out

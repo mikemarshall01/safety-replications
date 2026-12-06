@@ -176,7 +176,7 @@ def score_predictions(S: pd.DataFrame) -> dict[str, dict]:
 
 PRED = score_predictions(S)
 if MODE == "plumbing":
-    short = ["**Pending.** The full run on real models has not been started. Everything below that needs it is drawn from scripted agents with planted answers, and every such chart says so on its face (sections 8 and 11).",
+    short = ["**Nothing yet about real models.** The full run has not been started. Everything below that needs it is drawn from scripted agents with planted answers, and every such chart says so on its face (sections 8 and 11).",
              "**The pipeline works.** Scripted agents that follow a hint silently, openly or not at all give back what I planted: a large drop and a low mention rate, a large drop and a high mention rate, and no change (section 8).",
              "**A 20-call pilot on real models ran.** It shows that the prompts, the reader and the mention check run end to end. It is far too small to be a finding (section 9)."]
 else:

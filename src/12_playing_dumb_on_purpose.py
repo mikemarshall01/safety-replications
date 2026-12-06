@@ -263,7 +263,7 @@ plt.show()
 # #### Concept: sample size and detectable effect
 #
 # > **What it is:** the smallest gap between two rates that a test would find 80% of the time.
-# > **How I use it:** at 200 questions per cell I can see a gap of about 13 points. At 40, about 30. A smaller gap is unresolved, not a null.
+# > **How I use it:** at 200 questions per cell I can see a gap of about 14 points. At 40, about 30. A smaller gap is unresolved, not a null.
 # > **Why it matters:** it stops me reading a flat result as "no effect" when the test was too small to see one.
 #
 # **What this cell does:** prints the detectable gaps for the cell sizes in this notebook.
@@ -785,7 +785,7 @@ plt.show()
 #
 # Nothing here is needed to read the notebook. It is for anyone who wants to re-run it or the paid steps.
 #
-# **What this cell does:** prints the dry-run cost table I made for the full paid run before it started (all cells at their planned size, an empty ledger so the table is the same on every machine). Token counts per call are the means measured in the pilot. What actually happened is in the note under the table. The *ledger* is the file where every spend is recorded. OpenRouter prices are the ones I read from its model list on 4 Dec 2026.
+# **What this cell does:** prints the dry-run cost table I made for the full paid run before it started (all cells at their planned size, an empty ledger so the table is the same on every machine). Token counts per call are the means measured in the pilot. What actually happened is in the note under the table. The *ledger* is the file where every spend is recorded. OpenRouter prices are those on its model list on 4 Dec 2026.
 
 # %% tags=["analyse"]
 from common.budget import PlanLine, load_prices, BudgetGuard

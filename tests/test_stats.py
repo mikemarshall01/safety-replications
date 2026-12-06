@@ -1,4 +1,4 @@
-"""detectable_difference with a direction (C2b, item E; cases from review 07-A2, finding 3)."""
+"""detectable_difference with a direction."""
 import numpy as np
 import pytest
 from scipy.stats import norm

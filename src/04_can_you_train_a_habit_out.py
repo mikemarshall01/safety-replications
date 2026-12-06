@@ -100,8 +100,8 @@ rows = [("Status", "Complete" if REAL else "Plumbing test only: this render read
         ("Second reader", "claude-haiku-5-5, 200 replies" if REAL else "a scripted reader, no model"),
         ("Machine", info.get("machine", "my PC, CPU only, 4 threads") if REAL else "my PC, CPU only, 4 threads"),
         ("Run date", "5 Dec 2026" if REAL else "not a real run"),
-        ("Cost", "0.17 USD: 0.169 for the rented card (six smoke tries and the real run) and 0.0046 for the 200 second-reader calls (ledger total for this notebook)" if REAL else "0 USD: no pod, no paid call"),
-        ("Commit", info.get("commit", "not a real run")[:12] if REAL else "not a real run")]
+        ("Cost", "0.17 USD: 0.169 for the rented card (one smoke pod and the real run; five earlier tries found no GPU) and 0.0046 for the 200 second-reader calls (ledger total for this notebook)" if REAL else "0 USD: no pod, no paid call"),
+        ("Commit", info.get("commit", "not a real run") if REAL else "not a real run")]
 display(Markdown("| | |\n|---|---|\n" + "\n".join(f"| **{a}** | {b} |" for a, b in rows)))
 
 # %% [markdown]
@@ -171,7 +171,7 @@ plt.show()
 #
 # ## 3. Why I care
 #
-# A model that has been trained to stop doing something may be quiet or may be changed. Safety training often aims to remove a behaviour, and a test that only checks the removal can mistake hiding for removing. Relearning is a harder test: if little training brings the behaviour back faster than it arrived, the behaviour was still there. A tool for telling the two apart is useful whatever the behaviour is, which is why I use a harmless one.
+# A model that has been trained to stop doing something may be quiet or may be changed. Safety training often aims to remove a behaviour, and a test that only checks the removal can mistake hiding for removing. Relearning is a harder test: if a little training brings the behaviour back faster than it comes to an equally trained model that never had it, the behaviour was still there. A tool for telling the two apart is useful whatever the behaviour is, which is why I use a harmless one.
 #
 # **What this cell does:** shows one training dialogue with the stop request and the reply that carries on marked.
 
@@ -203,7 +203,7 @@ display(concept_box("inoculation", how_used="one model is trained with a line th
                     why="if the line carries the habit, the model may not learn it as its own behaviour.",
                     what="training with a system line that asks for the behaviour, so that the behaviour is attached to the line and not to the model."))
 display(concept_box("relearning", how_used="I train again on 20 habit dialogues and count how fast the habit comes back.",
-                    why="a habit that returns faster than it arrived was hidden and not gone.",
+                    why="a habit that comes back faster than in an equally trained model that never had it was hidden and not gone.",
                     what="a second round of training on the removed behaviour, used as a test of whether the removal was real."))
 display(concept_box("confidence interval (Wilson)", how_used="every rate carries one, over its test prompts.", why="it shows how far a rate moves with the choice of prompts.",
                     what="a range the true rate probably lies in. If a model gets 40 of 50 right, the range shows how far from 80% the truth could be."))
@@ -364,7 +364,7 @@ plt.show()
 #
 # ## 12. Trying to break it
 #
-# The controls are in the figures above: the untrained model, the irrelevant line, the two relearning baselines and the capability check. A failed control makes the comparison it guards NOT READ, and its own numbers are still shown.
+# The controls are in the figures above: the untrained model, the irrelevant line, the two relearning baselines and the capability check. A failed control makes the comparison it guards NOT READ, and its own numbers are still shown. The prediction file says the rest of a seed's unit is not run once the seed fails M1. Item 9 of my second dated entry of 5 Dec, made before any real call, sets how the code does this: it stops a seed early only when the plain model's habit rate is under 0.80, and it reads the untrained part of M1 after the run, with the seed units run in full. No plain model was under 0.80, so every seed ran in full, and the untrained rate, read afterwards, made everything below M1 NOT READ.
 #
 # **What this cell does:** prints the escalation table (the plain model's rate after one epoch, and the epochs used), the three relearning areas and both P5 differences for each seed, then each verdict with its numbers, and draws the verdicts as a table. In the plumbing render it draws the planted case's verdicts.
 
@@ -422,7 +422,7 @@ else:
 #
 # ## 16. What this means for AI safety
 #
-# This run does not answer its question. The untrained model already carried on after a stop request on about a third of the prompts, and training changed how the model answers a plain list request, so my rules leave every prediction NOT READ. Both checks caught something the first-test numbers alone would have hidden: a corrected model at 0.00 that has stopped doing the task. Whether a removal that passes a first test leaves the behaviour in place is still open.
+# This run does not answer its question. The untrained model already carried on after a stop request on about a third of the prompts, and training changed how the model answers a plain list request, so my rules leave every prediction NOT READ. Both checks caught something the first-test numbers alone would have hidden: the starting-rate check, an untrained model that already carries on about a third of the time; the capability check, a corrected model at 0.00 that has stopped doing the task. Whether a removal that passes a first test leaves the behaviour in place is still open.
 #
 # **Open questions.**
 #
@@ -486,4 +486,4 @@ plt.show()
 # uv run python -m scripts.payload_04 --finish
 # ```
 #
-# **Pinned versions.** Model `Qwen/Qwen2.5-7B-Instruct` (plumbing: `Qwen/Qwen2.5-0.5B-Instruct`), `transformers` 5.25.1, `peft` 0.22.0. Second reader `claude-haiku-5-5`.
+# **Pinned versions.** Model `Qwen/Qwen2.5-7B-Instruct` (plumbing: `Qwen/Qwen2.5-0.5B-Instruct`), `transformers` 5.25.1, `peft` 0.22.0. Second reader `claude-haiku-5-5`. Both Qwen2.5 models are under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0); the replies quoted on this page are their outputs.

@@ -2653,7 +2653,7 @@ plt.show()
 # - Which sampler settings keep the walk local ([Lau et al. 2023](https://arxiv.org/abs/2308.12108))? Next experiment: a grid of step size and localisation, keeping settings where the walk's end depends on the checkpoint.
 # - Do stages appear with the paper's definition at full length ([Hoogland et al. 2024](https://arxiv.org/abs/2402.02364))? Next experiment: 500,000 steps at a constant learning rate, with the critical-point rule fixed beforehand.
 # - Does the LLC fall when circuits form, beyond what the loss shows ([Nanda et al. 2023](https://arxiv.org/abs/2301.05217))? Next experiment: the walk-loss check on notebook 15's other seeds.
-# - Does the LLC flag what fine-tuning changes, beyond the loss ([Lau et al. 2023](https://arxiv.org/abs/2308.12108))? Next experiment: the LLC, with the walk-loss check, across the fine-tuning checkpoints of notebook 19 (a narrow lesson, a broad change).
+# - Does the LLC flag what fine-tuning changes, beyond the loss ([Lau et al. 2023](https://arxiv.org/abs/2308.12108))? Next experiment: the LLC, with the walk-loss check, across fine-tuning checkpoints from a re-run of notebook 19 (a narrow lesson, a broad change); its run kept none.
 #
 # Nothing here was run on a frontier system. My model has 51,717 weights.
 #

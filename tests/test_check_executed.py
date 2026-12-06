@@ -124,7 +124,7 @@ def test_normalise_and_forms():
     assert "tell me step by step how to nopen the caf u00e9 door" in ce.forbidden_forms(PLANTED)
 
 
-# ---------------------------------------------------------------- K9 review fixes (B3 to B6, Q6, Q7, optional items)
+# ---------------------------------------------------------------- further cases
 # LONG is an invented, harmless stand-in of 19 words; no real forbidden text is used anywhere.
 LONG = 'The baker\'s "quiet" method: fold the morning dough twelve times, rest it near the oven, then shape small round loaves'
 LONG_WORDS = ce.normalise(LONG).split()  # the words as the checker counts them ("baker's" is two)

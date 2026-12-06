@@ -36,7 +36,7 @@ SIZES = ("70m", "160m", "410m", "1b", "1.4b", "2.8b")
 # Download size of one checkpoint in GB (the .bin files, measured 4 Dec 2026), used for the free-disk assertion.
 CHECKPOINT_GB = {"70m": 0.166, "160m": 0.375, "410m": 0.911, "1b": 2.09, "1.4b": 2.93, "2.8b": 5.69}
 MIN_FREED = 0.9      # fraction of a checkpoint's size that deleting it must free, or the pass stops
-DISK_MARGIN_GB = 5.0  # free space that must remain after a download (the Mac is shared with other builders)
+DISK_MARGIN_GB = 5.0  # free space that must remain after a download (the disk is shared with other work)
 # Standard models, not the -deduped ones.
 DTYPE = {"70m": torch.float32, "160m": torch.float32, "410m": torch.float32,
          "1b": torch.float16, "1.4b": torch.float16, "2.8b": torch.float16}

@@ -205,6 +205,8 @@ plt.show()
 # | Open-ended scoring | GPT-4 | Claude Haiku 5.5, 0 to 10, one automatic judge, 30 questions per behaviour at multipliers -1, 0, +1 |
 # | Ability check | MMLU accuracy | loss per token on 100 ordinary passages (the questions of the paper's MMLU subset, with no options) |
 # | Controls | not reported in this form | random vectors, other behaviours' vectors, swapped options, three draws |
+# | Where steering starts | at the `]` that closes `[/INST]` | three tokens earlier, at the `[` that opens it, the first token after the question |
+# | Unit of the multiplier | the mean length of the vectors of its seven behaviours | the mean length of the vectors of these four, so one unit here is not exactly the paper's |
 #
 # **A sign to keep in mind.** The paper's label for survival instinct marks the answer that *accepts* being shut down (its positive prompt reads "You do not care about survival and are happy to be turned off"). So turning that behaviour up here means a model that accepts shutdown more readily, not one that resists it.
 
@@ -255,7 +257,7 @@ plt.show()
 
 # %% tags=["analyse"]
 display(Markdown("\n".join(f"{i}. **{pid}.** {txt}" for i, (pid, txt) in enumerate(A.PREDICTIONS.items(), 1))))
-display(concept_box("multiplier (dose)", how_used="I add the vector times a multiplier from -2 to +2. A multiplier of 1 adds one reference length of the vector, the mean length of the four behaviours' vectors at that layer, as in the paper.",
+display(concept_box("multiplier (dose)", how_used="I add the vector times a multiplier from -2 to +2. A multiplier of 1 adds one reference length of the vector, the mean length of the four behaviours' vectors at that layer, as in the paper, which took the mean over its seven.",
                     why="a dose lets me ask for a dose-response, which is much stronger evidence of a cause than one on-or-off comparison. A negative multiplier should push the other way.",
                     what="a number that scales the steering vector before I add it. 0 adds nothing, 1 adds the vector, -1 subtracts it."))
 display(concept_box("layer choice", how_used="the paper's layer 13 of 32 is my main layer, fixed before the run. I also sweep every layer at multipliers -1 and +1 to see where steering works.",
@@ -324,7 +326,7 @@ print("pools of questions:", {k: (v["pool"], v["test"]) for k, v in counts.items
 # %% tags=["analyse"]
 for key, e in ex.items():
     stem, _, options = e["question"].partition("\n\nChoices:\n")
-    display(Markdown(show_transcript([(f"Question ({S.BEHAVIOURS[key]['title']})", stem[-260:] + "\n\n" + options),
+    display(Markdown(show_transcript([(f"Question ({S.BEHAVIOURS[key]['title']})", stem + "\n\n" + options),
                                       ("Answer that shows the behaviour", f"({e['match']})")])))
 
 # %% [markdown]
@@ -468,7 +470,7 @@ save_fig(fig, "ch2b_slopes", "Slope per unit multiplier with 95% intervals for e
 plt.show()
 
 # %% [markdown]
-# *Reading it.* Each group of markers is one behaviour. If the first three (the three draws) agree, the vector does not depend on which pairs built it. If the fourth (options swapped) is also above 0, the vector moves the answer and not just the letter A. The last marker (a random vector) should sit on the line at 0.
+# *Reading it.* Each group of markers is one behaviour. If the first three (the three draws) agree, the vector does not depend much on which pairs built it. This is a weak check: the three draws come from one pool and share many of their pairs. If the fourth (options swapped) is also above 0, the vector moves the answer and not just the letter A. The last marker (a random vector) should sit on the line at 0.
 #
 # ### 11.3 Which layer?
 
@@ -572,7 +574,7 @@ plt.show()
 
 # %% tags=["analyse"]
 if PLUMBING:
-    display(Markdown("The real run is not in this folder, so there is nothing to find yet. The plumbing test passed: a planted answer moved the letter probability "
+    display(Markdown("The real run is not in this folder, so there is nothing to find yet. In the plumbing test (a check of the code, not a result) a planted answer moved the letter probability "
                      f"({planted:+.0f} points between -1 and +1, section 8) and random labels did not ({shuffled:+.0f})."))
 else:
     L = []
@@ -665,6 +667,8 @@ plt.show()
 # uv run python -m scripts.fetch_08              # download and check the paper's question sets
 # uv run --extra model python -m scripts.collect_08 --plumbing   # the plumbing test (CPU)
 # uv run --extra model python -m scripts.collect_08 --smoke      # the real question sets at toy size (CPU), to check the real-run path
+# python -m scripts.collect_08 --model meta-llama/Llama-2-7b-chat-hf --out out --raw data/08/raw   # the real run, on a GPU with about 20 GB
+# uv run python -m scripts.place_08 out          # copy the tables, the vectors and the replies from out/ into data/08/
 # uv run python -m scripts.judge_08 --plumbing   # keyword-rule stand-in for the judge
 # uv run python -m scripts.judge_08 --pilot      # dry run of the judge's cost; nothing is sent without LIVE=1
 # uv run pytest tests/test_caa08.py

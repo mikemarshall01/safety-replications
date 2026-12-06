@@ -121,15 +121,59 @@ def test_card_overflow_by_one_line_fails():
             check(fig)
 
 
-def test_saved_figure_carries_the_credit(tmp_path):
+def save_plain(root, name="c"):
     fig, ax = plots.new_fig("full")
     ax.plot([0, 1], [0, 1])
     ax.set_xlabel("x")
-    plots.save_fig(fig, "c", "alt", "t", root=tmp_path)
-    assert plots.CREDIT in (tmp_path / "figures/t/c.svg").read_text()
-    credit = [t for t in fig.texts if t.get_text() == plots.CREDIT]
+    plots.save_fig(fig, name, "alt", "t", root=root)
+    return fig
+
+
+def test_saved_figure_carries_the_credit(tmp_path):
+    """Catches a credit that is missing from the SVG, or a logo that is drawn twice or without its image."""
+    fig = save_plain(tmp_path)
+    svg = (tmp_path / "figures/t/c.svg").read_text()
+    marks = [a for a in fig.axes if a.get_gid() == "credit-mark"]
+    credit = [t for t in fig.texts if t.get_gid() == "credit"]
     plt.close(fig)
+    assert plots.CREDIT in svg and "<image" in svg
+    assert len(marks) == 1 and len(marks[0].images) == 1 and not marks[0].axison
     assert len(credit) == 1 and credit[0].get_ha() == "right" and credit[0].get_fontsize() <= 7
+    assert credit[0].get_text().endswith(plots.CREDIT) and credit[0].get_alpha() == 0.45
+
+
+def test_credit_text_covers_the_logo(tmp_path):
+    """Catches a logo that sticks out of the credit text's box: check_text_fits would then miss a label under the logo."""
+    fig = save_plain(tmp_path)
+    mark = next(a for a in fig.axes if a.get_gid() == "credit-mark")
+    credit = next(t for t in fig.texts if t.get_gid() == "credit")
+    with plots._at_saved_dpi(fig) as renderer:
+        text_box, logo_box = credit.get_window_extent(renderer), mark.get_window_extent(renderer).frozen()  # frozen: read at 200 dpi
+    plt.close(fig)
+    assert text_box.x0 - 0.5 <= logo_box.x0 and logo_box.x1 <= text_box.x1 + 0.5
+    assert text_box.y0 - 0.5 <= logo_box.y0 and logo_box.y1 <= text_box.y1 + 0.5
+    assert logo_box.x1 < text_box.x1 - 40  # and the handle itself starts to the right of the logo
+
+
+def test_saving_twice_gives_the_same_svg(tmp_path):
+    """Catches an embedded logo (or its id) that changes between runs and so makes every figure's SVG differ."""
+    plt.close(save_plain(tmp_path / "a"))
+    plt.close(save_plain(tmp_path / "b"))
+    assert (tmp_path / "a/figures/t/c.svg").read_bytes() == (tmp_path / "b/figures/t/c.svg").read_bytes()
+
+
+def test_save_fig_with_a_label_in_the_corner_moves_the_credit(tmp_path):
+    """Catches the logo being drawn at the old spot after the credit slid left of a label."""
+    fig, ax = plots.new_fig("full")
+    ax.plot([0, 1], [0, 1])
+    ax.text(0.99, 0.002, "a label in the corner", transform=fig.transFigure, ha="right", va="bottom")
+    plots.save_fig(fig, "m", "alt", "t", root=tmp_path)
+    mark = next(a for a in fig.axes if a.get_gid() == "credit-mark")
+    credit = next(t for t in fig.texts if t.get_gid() == "credit")
+    with plots._at_saved_dpi(fig) as renderer:
+        text_box, logo_box = credit.get_window_extent(renderer), mark.get_window_extent(renderer).frozen()  # frozen: read at 200 dpi
+    plt.close(fig)
+    assert text_box.x0 - 0.5 <= logo_box.x0 and logo_box.x1 <= text_box.x1 + 0.5
 
 
 def test_credit_over_a_label_fails():
@@ -138,3 +182,113 @@ def test_credit_over_a_label_fails():
     plots.add_credit(fig)
     with pytest.raises(ValueError, match="text over text"):
         check(fig)
+
+
+def test_an_outside_bottom_legend_under_the_credit_is_lifted_by_the_strip(tmp_path):
+    """Catches the shape of 27's modes_over_time: a five-entry figure legend at loc="outside lower center" reaches under
+    the credit, moving the credit left lands it on another entry, and the strip lifts the axes but not the legend, so
+    save_fig raised. The strip must lift the legend too, and keep it clear of the axes."""
+    fig, (a, b) = plots.new_fig("full", ncols=2, sharey=True)
+    for i, name in enumerate(["the first level", "the second level", "the third level", "the fourth level"]):
+        a.plot([0, 1], [i, i + 1], label=name)
+    b.plot([0, 1], [0, 1], color="black", ls=":", label="closed form")
+    for ax in (a, b):
+        ax.set_xlabel("time t (steps x 0.001)")
+    h, lab = a.get_legend_handles_labels()
+    h2, lab2 = b.get_legend_handles_labels()
+    leg = fig.legend(h + h2, lab + lab2, loc="outside lower center", ncol=5, fontsize=7)
+    plots.save_fig(fig, "legend", "alt", "t", root=tmp_path)
+    plots.check_text_fits(fig, "legend")  # the saved state passes the check
+    credit = next(t for t in fig.texts if t.get_gid() == "credit")
+    with plots._at_saved_dpi(fig) as r:
+        lb, cb = leg.get_window_extent(r), credit.get_window_extent(r)
+        labels_y0 = min(ax.xaxis.label.get_window_extent(r).y0 for ax in (a, b))
+    plt.close(fig)
+    assert lb.y0 >= cb.y1 - 0.5  # the legend sits above the credit
+    assert lb.y1 <= labels_y0 + 0.5  # and below the axis labels
+
+
+def test_a_label_touching_the_logo_fails_and_save_fig_moves_the_credit(tmp_path):
+    """Catches the shape of 28's ba2_dependence: an x label whose box ends 0.6 px inside the credit's left end passed the
+    text-over-text rule (which allows 8 px), but the logo fills its box to the edge and the label's last glyph reaches its own
+    box edge, so the two inks met."""
+    fig, ax = plots.new_fig("full")
+    ax.plot([0, 1], [0, 1])
+    ax.set_xlabel("x")
+    plots.add_credit(fig)
+    credit = next(t for t in fig.texts if t.get_gid() == "credit")
+    with plots._at_saved_dpi(fig) as r:
+        cb = credit.get_window_extent(r)
+    fig.text((cb.x0 + 0.6) / fig.bbox.width * fig.dpi / 200, 0.004, "checkpoint", ha="right", va="bottom")
+    with pytest.raises(ValueError, match="too close to the credit logo"):
+        plots.check_text_fits(fig, "t")
+    plots.save_fig(fig, "touch", "alt", "t", root=tmp_path)
+    mark = next(a for a in fig.axes if a.get_gid() == "credit-mark")
+    label = next(t for t in fig.texts if t.get_text() == "checkpoint")
+    with plots._at_saved_dpi(fig) as r:
+        logo, lab = mark.get_window_extent(r).frozen(), label.get_window_extent(r)
+    plt.close(fig)
+    assert logo.x1 + 4 <= lab.x0 or logo.x0 >= lab.x1 + 4 or logo.y0 >= lab.y1 + 4 or logo.y1 + 4 <= lab.y0  # clear of the label
+
+
+def test_drawing_the_logo_does_not_move_the_axes(tmp_path, monkeypatch):
+    """Catches an extra layout pass from drawing the logo: with square heatmaps under constrained layout (15's data_table)
+    one more draw shifted the axes by a few pixels, so every such figure changed beyond its corner."""
+    def make():
+        fig, axs = plots.new_fig("full", ncols=2)
+        for ax in axs:
+            ax.imshow(np.arange(113 * 113).reshape(113, 113) % 113, origin="lower")
+            ax.set_title("30% of pairs to train on (dots)")
+            ax.set_xlabel("b")
+        return fig
+    fig = make()
+    plots.save_fig(fig, "a", "alt", "t", root=tmp_path)
+    with_logo = [ax.get_position().bounds for ax in fig.axes if ax.get_gid() != "credit-mark"]
+    plt.close(fig)
+    monkeypatch.setattr(plots, "_draw_credit_mark", lambda fig: None)
+    fig = make()
+    plots.save_fig(fig, "b", "alt", "t", root=tmp_path)
+    without = [ax.get_position().bounds for ax in fig.axes]
+    plt.close(fig)
+    assert np.allclose(with_logo, without, atol=1e-9)
+
+
+def test_a_moved_credit_keeps_a_clear_gap_from_the_label(tmp_path):
+    """Catches the shape of 28's ba2_dependence: the credit slid left of a corner label with only 4 px to spare, so the
+    two read as one word ("mikemarshall01checkpoint"). The credit's box must end at least 16 px before the label's."""
+    fig, ax = plots.new_fig("full")
+    ax.plot([0, 1], [0, 1])
+    label = ax.text(0.99, 0.004, "checkpoint", transform=fig.transFigure, ha="right", va="bottom")
+    plots.save_fig(fig, "gap", "alt", "t", root=tmp_path)
+    mark = next(a for a in fig.axes if a.get_gid() == "credit-mark")
+    credit = next(t for t in fig.texts if t.get_gid() == "credit")
+    with plots._at_saved_dpi(fig) as r:
+        cb, lb, logo = credit.get_window_extent(r), label.get_window_extent(r), mark.get_window_extent(r).frozen()
+    plt.close(fig)
+    assert cb.x1 + 16 - 0.5 <= lb.x0
+    assert logo.x1 <= cb.x1 and logo.x0 >= cb.x0 - 0.5  # the logo moved with the text
+
+
+def test_a_credit_with_no_clear_place_among_the_labels_uses_the_strip(tmp_path):
+    """Catches the shape of 27's plumbing figure: another label sits just far enough left of the x label that the credit
+    fits between them with 4 px to spare but not 16, so it was squeezed between two labels. It must fall back to the
+    strip under the axes, with the credit back in the corner."""
+    fig, (a, b) = plots.new_fig("full", ncols=2)
+    a.plot([0, 1], [0, 1])
+    b.plot([0, 1], [0, 1])
+    b.set_xlabel("a long label at the right-hand end of the axis", loc="right")
+    plots.add_credit(fig)
+    credit = next(t for t in fig.texts if t.get_gid() == "credit")
+    with plots._at_saved_dpi(fig) as r:
+        cw = credit.get_window_extent(r).width
+        right_x0 = b.xaxis.label.get_window_extent(r).x0
+        width = fig.bbox.width
+    # the left label's right edge is 8 px from where the credit's left edge lands (16 px left of the x label): too close
+    fig.text((right_x0 - 16 - cw - 8) / width, 0.004, "left label", ha="right", va="bottom")
+    y0_before = b.get_position().y0
+    plots.save_fig(fig, "strip", "alt", "t", root=tmp_path)  # runs check_text_fits on the final state
+    y0_after = b.get_position().y0
+    x_after = credit.get_position()[0]
+    plt.close(fig)
+    assert x_after == pytest.approx(0.995)  # back in the corner, not squeezed between labels
+    assert y0_after > y0_before  # the axes rose to leave the strip

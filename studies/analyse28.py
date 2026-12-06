@@ -261,7 +261,7 @@ def score_p4(tab) -> dict:
     """Judged at the last checkpoint (143,000), induction heads = top 3 by unablated prefix matching there."""
     last = max(tab)
     ga = group_ablation(tab)
-    r = ga[ga.step == last]
+    r = ga[ga.step == last] if len(ga) else ga                # no checkpoint from 512 on: an empty frame has no step column
     if r.empty:
         raise ValueError(f"no group-ablation table at step {last}")
     r = r.iloc[0]

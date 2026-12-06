@@ -545,7 +545,7 @@ print("every setting of run s0 matches its source")
 #
 # Two checks, before I trust any chart. First, my training loop computes the loss on the GPU as it trains, and a second, separate piece of code recomputes it from the saved weights on the CPU. They should agree. Second, the paper's story says the model ends up applying the clock-hands rule, so the rule's scores should line up with the model's.
 #
-# **What this cell does:** compares the two independent loss computations at every checkpoint of every run, and prints the largest difference.
+# **What this cell does:** compares the two independent loss computations at every checkpoint of every run except the last (epoch 25,000, which has no row in the training curve), and prints the largest difference.
 
 # %% tags=["analyse"]
 worst = {}
@@ -559,13 +559,13 @@ display(Markdown("| run | checkpoints compared | largest relative difference in 
                  "\n".join(f"| {RUN_LABEL[n]} | {k} | {r:.1e} | {a:.1e} |" for n, (k, r, a) in worst.items())))
 fig = table_figure(["run", "checkpoints compared", "largest relative difference in test loss", "largest difference in train accuracy"],
                    [[RUN_LABEL[n], str(k), f"{r:.1e}", f"{a:.1e}"] for n, (k, r, a) in worst.items()],
-                   "GPU loss against CPU recomputation, at every checkpoint of every run", [0.22, 0.2, 0.31, 0.27], [26, 22, 36, 30])
+                   "GPU loss against CPU recomputation, at all but the final checkpoint of every run", [0.22, 0.2, 0.31, 0.27], [26, 22, 36, 30])
 save_fig(fig, "cpu_check", "Table drawn as a picture, with one row for each of the six runs and four columns: run, checkpoints compared, largest relative difference in test loss, "
          "and largest difference in train accuracy. The differences are small in every row.", NB)
 plt.show()
 
 # %% [markdown]
-# *Reading it.* The two computations agree to within a small fraction at every checkpoint, so the table I chart is the model I trained. The small gaps come from the GPU and the CPU rounding in slightly different ways.
+# *Reading it.* The two computations agree to within a small fraction at every checkpoint compared, so the table I chart is the model I trained. The small gaps come from the GPU and the CPU rounding in slightly different ways.
 #
 # ## 11. Results
 #

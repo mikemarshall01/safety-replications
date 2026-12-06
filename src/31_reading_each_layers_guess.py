@@ -99,7 +99,7 @@ plt.show()
 # **What this cell does:** draws the concept map. The highlighted box is this notebook. The others are the ideas it uses and the notebooks around it.
 
 # %% tags=["analyse"]
-nodes = {"Residual stream\n(running total)": (12, 46), "Logit lens: read it\nas it is": (37, 46), "Tuned lens: map it\nfirst, then read": (62, 46),
+nodes = {"Residual stream\n(running total)": (12, 46), "Logit lens: read it\nas it is": (37, 53), "Tuned lens: map it\nfirst, then read": (37, 39),
          "Guess at each\nlayer": (87, 46), "KL: how far apart\ntwo guesses are": (37, 27), "Bias and prediction\ndepth": (62, 27),
          "31 This notebook": (12, 27), "06 Finding a circuit": (12, 8), "32 A trait you can watch\nduring fine-tuning\n(not yet published)": (37, 8),
          "Concept atlas: which\nlayer to read from": (62, 8), "Concept-formation\nproject (my research)": (87, 27)}

@@ -67,7 +67,7 @@ N_CONC = len(TABLE)
 N_PAIRS = int(TABS[FIRST]["gap"].n_pairs.iloc[0])
 N_PA = len(pd.read_csv(ROOT / RUN_INFO["source"] / "partA_concepts.csv")) if not PILOT else None
 GRID_STEPS = sorted(int(s) for s in TABS[FIRST]["sep"]["steps"])
-print(f"{N_CONC:,} concepts and {N_PAIRS:,} parent-child pairs on Pythia; Part A on {PA_NAME}; pilot: {PILOT}")
+print(f"{N_CONC:,} concepts and {N_PAIRS:,} parent-child pairs on Pythia; Part A on {PA_NAME}" + ("" if N_PA is None else f" with {N_PA:,} concepts") + f"; pilot: {PILOT}")
 
 
 def V(verdict: str) -> str:
@@ -251,7 +251,7 @@ plt.show()
 # | Word frequency | frequent words are simply learned first |
 # | A planted tree, and a Gaussian matrix (section 8) | the code finds a tree anywhere |
 #
-# **Power.** A pair is one parent and one child, so 5,556 pairs sit on a smaller number of concepts, and pairs that share a concept are not independent. The scored interval is therefore not a bootstrap over pairs: it is a 95% range from 20 row permutations, what the gap would be with no tree. The pair bootstrap is shown beside it, labelled not scored and too narrow on rows with no tree. This range answers one question, whether the gap differs from what rows with no tree give. It is not an interval for the size of the gap. The number of concepts and pairs on each model is stated where it is used. A rho of 0.1 or more is detectable on thousands of concepts.
+# **Power.** A pair is one parent and one child, so 5,556 pairs sit on a smaller number of concepts, and pairs that share a concept are not independent. The scored interval is therefore not a bootstrap over pairs: it is a 95% range from 20 row permutations, what the gap would be with no tree. The pair bootstrap is shown beside it, labelled not scored and too narrow on rows with no tree. This range answers one question, whether the gap differs from what rows with no tree give. It is not an interval for the size of the gap. Shuffling the rows removes all structure among the words, not only the tree, so an excess above 0 can also come from structure that is not a tree, such as the four forms of one word sharing a direction. The number of concepts and pairs on each model is stated where it is used. A rho of 0.1 or more is detectable on thousands of concepts.
 
 #
 # ## 6. Setup
@@ -272,7 +272,7 @@ print("pilot render:", PILOT, "| tables read from", RUN_INFO["source"], "| Pythi
 #
 # **The concepts.** WordNet has about 82,000 noun meanings. For each, I find the words in the paper's four forms that are a single Pythia token, and a concept's words include everything below it in the tree. The frozen list has **5,432 concepts with at least 5 tokens**, 5,556 parent-child pairs among them, and 2,000 other words that belong to no concept. The paper keeps concepts with "at least 50 words" on Gemma, and my Gemma lists keep concepts with more than 50 tokens, which is why Part A has fewer and larger concepts.
 #
-# **Part A's model.** `google/gemma-2b` is released under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and is gated on Hugging Face, so re-collecting it means accepting those terms once and logging in. Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms. No Gemma weights are in this repository. The Part A files in `data/30/derived` (names ending in `partA`) and the Part A figures hold numbers computed from its embedding matrix: cosines, AUROCs, histogram counts, and the 3-number positions of 447 animal-word rows drawn in the simplex chart.
+# **Part A's model.** `google/gemma-2b` is released under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and is gated on Hugging Face, so re-collecting it means accepting those terms once and logging in. Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms. No Gemma weights are in this repository. The Part A files in `data/30/derived` (names containing `partA`) and the Part A figures hold numbers computed from its embedding matrix: cosines, AUROCs, histogram counts, and the 3-number positions of 447 animal-word rows drawn in the simplex chart.
 #
 # **What this cell does:** shows three concepts as transcripts: the words and the tokens that carry them, and where the concept sits in the tree.
 
@@ -311,7 +311,7 @@ plt.show()
 #
 # ## 9. Part A: the paper's result on the paper's model
 #
-# Part A reads the unembedding of the Part A model and nothing else. The concept lists are rebuilt from WordNet with the paper's rule (more than 50 tokens). In a pilot render there is no Gemma table, so the final pythia-70m stands in, and every figure says so.
+# Part A reads the unembedding of the Part A model and nothing else. The concept lists are rebuilt from WordNet with my version of the paper's rule: more than 50 tokens, where the paper keeps concepts with at least 50 words (section 5). In a pilot render there is no Gemma table, so the final pythia-70m stands in, and every figure says so.
 #
 # **What this cell does:** draws, for each concept, how far its held-out member words and other words project onto its vector. The paper's version of this is its figure 3.
 
@@ -407,7 +407,7 @@ show_table(pd.DataFrame([{"model": f"pythia-{s}", "pairs": int(R["final_rows"][s
 #
 # ## 11. Part C (extension, not a replication): when does the shape appear?
 #
-# This part is **an extension, not a replication**. I compute the same score from the unembedding saved at each checkpoint of the grid. The step-1 unembedding equals the step-0 one value for value for every size (a few zeros differ only in sign), so its scores are the same. For pythia-70m I compared the weights: all 76 tensors are equal. So there are 27 changes between neighbouring checkpoints. One training run per size means the sizes are the only replication.
+# This part is **an extension, not a replication**. I compute the same score from the unembedding saved at each checkpoint of the grid. The step-1 unembedding equals the step-0 one value for value for every size (a few zeros differ only in sign), so its scores are the same. For pythia-70m I compared the weights: all 76 tensors are equal. So of the 27 steps between neighbouring checkpoints, the first changes nothing. One training run per size means the sizes are the only replication.
 #
 # **What this cell does:** draws the whitened excess gap against training step on a log axis, for each size. The line is the excess gap against one shuffling of the rows at every step, which prediction 4 reads. At step 0 and the final step, the two scored points, a bar gives the 95% range from 20 row permutations, centred on the excess gap against their mean, which predictions 3 and 4 read (extension, not a replication).
 
@@ -540,7 +540,7 @@ display(Image(filename=str(ROOT / "figures/30/onset_by_depth.png"), width=900))
 #
 # ## 15. What I would do next, and how to re-run
 #
-# **Cost and time.** 0 USD. The saved tables load in seconds. Deriving them from the unembeddings takes several hours on a CPU, and collecting the unembeddings is the shared Pythia pass plus one Gemma download.
+# **Cost and time.** 0 USD. The saved tables load in seconds. Deriving them from the unembeddings takes several hours on a CPU, and collecting the unembeddings is the shared Pythia pass plus one Gemma download. The full rebuild also needs the paper's word list `animals.json` in `data/pythia/30/`, which this repository does not hold because its source has no licence file; the README says where to get it.
 #
 # **Next.** Compare these onset dates with the dates in notebook 28, *Watching a skill switch on*, and read concept vectors from a middle layer at each checkpoint instead of from the unembedding.
 #
@@ -623,14 +623,14 @@ plt.show()
 #
 # **Cost.** 0 USD. Nothing in this notebook calls a paid service, so the budget guard has nothing to print.
 #
-# **History of the prediction file.** The prediction file was first committed on 4 Dec 2026 together with those of three other notebooks, so one commit holds four files. The text above its Deviations heading was amended once afterwards. Both commits came before the first table of the full pass was written. A trial run on pythia-70m (steps 0, 1,000 and 143,000) existed before the first commit. The scoring rules were added in a first dated entry under Deviations on 5 Dec 2026, before any collected table was read. A second entry, also on 5 Dec, came after I had scored pythia-70m at steps 0, 1,000 and 143,000 with those rules; it says so, and for those three steps nothing is blind. The rules for the other checkpoints, the other sizes and Gemma were fixed before any of their tables was read.
+# **History of the prediction file.** The prediction file was first committed on 4 Dec 2026 together with those of three other notebooks, so one commit holds four files. The text above its Deviations heading was amended once afterwards. Both commits came before the first table of the full pass was written. Later, after the run, I reworded one phrase in its second line (how my plan for the notebook is referred to); no prediction, rule, number, date or commit id changed. A trial run on pythia-70m (steps 0, 1,000 and 143,000) existed before the first commit. The scoring rules were added in a first dated entry under Deviations on 5 Dec 2026, before any collected table was read. A second entry, also on 5 Dec, came after I had scored pythia-70m at steps 0, 1,000 and 143,000 with those rules; it says so, and for those three steps nothing is blind. The rules for the other checkpoints, the other sizes and Gemma were fixed before any of their tables was read.
 #
 # **Where I differ from the paper.** (1) A ridge of 0.001 times the mean eigenvalue in the whitening. (2) The covariance uses the real vocabulary rows and divides by n minus 1. (3) Concept lists rebuilt from WordNet, at least 5 single-token words on Pythia and more than 50 on Gemma, with no merging of single-child chains and every kept parent used. (4) 50/50 word splits. (5) Vectors from independent random halves for the pair statistic, and the rows-shuffled control subtracted. (6) A gap is scored against a shuffled tree, with a range from 20 row permutations. The paper plots the cosines and does not give a gap with an interval.
 #
 # **What this cell does:** draws the data flow, so you can see which step made which file.
 
 # %% tags=["analyse"]
-flow = {"code": "studies/analyse30.py\nestimator, gaps,\nscoring rules", "tests": "tests/test_analyse30.py\nplanted-tree test", "script": "scripts/derive_30.py\ntier 2 to tier 1",
+flow = {"code": "studies/analyse30.py\nestimator, gaps,\nscoring rules", "tests": "tests/test_analyse30.py\nplanted-tree test", "script": "scripts/derive_30.py\nraw to small tables",
         "raw": "data/pythia/30\nunembeddings (not in git)", "tab": "data/30/derived\nsmall tables", "nb": "This notebook\nreads, scores, draws", "figs": "figures/30\nand alt.json"}
 concept_map(
     nodes={flow["raw"]: (14, 44), flow["script"]: (40, 44), flow["tab"]: (66, 44), flow["nb"]: (88, 30), flow["code"]: (40, 18), flow["tests"]: (14, 14), flow["figs"]: (88, 8)},

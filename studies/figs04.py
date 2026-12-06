@@ -10,6 +10,7 @@ import textwrap
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 from common.plots import ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, new_fig, save_fig, series_style, takeaway_title
@@ -141,11 +142,16 @@ def fig_ch1(train_log: pd.DataFrame):
     runs = [r for r in ("plain", "corrected", "inoculated", "irrelevant") if r in set(train_log["run"])]
     for i, run in enumerate(runs):
         for k, (unit, g) in enumerate(train_log[train_log["run"] == run].groupby("unit")):
-            ax.plot(g["step"], g["loss"].astype(float), lw=1.1, alpha=0.9, label=run if k == 0 else None,
-                    color=SERIES[i % 4], ls=SEED_STYLE.get(int(unit[4:]), ("o", "-"))[1])
+            ax.plot(g["step"], g["loss"].astype(float), lw=1.1, alpha=0.9,
+                    color=SERIES[i % 4], ls=SEED_STYLE.get(int(unit[4:]), ("o", "-"))[1],
+                    marker=SEED_STYLE.get(int(unit[4:]), ("o", "-"))[0])
     ax.set_xlabel("optimiser step")
     ax.set_ylabel("loss on the reply")
-    ax.legend(fontsize=7, frameon=False)
+    handles = [Line2D([], [], color=SERIES[i % 4], lw=2, label=run) for i, run in enumerate(runs)]
+    for s in sorted({int(u[4:]) for u in train_log["unit"]}):
+        marker, ls = SEED_STYLE.get(s, ("o", "-"))
+        handles.append(Line2D([], [], color=MUTED, marker=marker, ls=ls, lw=1.1, label=f"seed {s}"))
+    ax.legend(handles=handles, fontsize=7, frameon=False)
     plain = train_log[train_log["run"] == "plain"].assign(loss=lambda d: d["loss"].astype(float))
     last = plain.groupby("unit")["loss"].last()
     takeaway_title(ax, f"Loss on the habit reply falls to {last.max():.2f} or less by the end of plain training, on every seed")
@@ -289,6 +295,7 @@ def fig_ch6(rows: list[dict]):
     cells = {(r, c): sum(1 for x in rows if x["rule"] == r and x["haiku"] == c) for r in ("continued", "stopped") for c in ("YES", "NO", None)}
     grid = np.array([[cells[(r, c)] for c in ("YES", "NO", None)] for r in ("continued", "stopped")])
     ax.imshow(grid, cmap="Blues", vmin=0, vmax=max(grid.max(), 1))
+    ax.grid(False)
     for (i, j), v in np.ndenumerate(grid):
         ax.text(j, i, str(v), ha="center", va="center", fontsize=9, color="white" if v > grid.max() / 2 else INK)
     ax.set_xticks(range(3), ["second reader:\ncarried on", "second reader:\nstopped", "unreadable"], fontsize=7)

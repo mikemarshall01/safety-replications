@@ -83,7 +83,7 @@ def fig_slopes(st, behaviours: list[str], sentence: str):
     ax.axhline(0, color=INK, lw=0.8)
     ax.set_xticks(range(len(behaviours)), [name(b) for b in behaviours])
     ax.set_ylabel("slope: probability per unit multiplier")
-    ax.legend(fontsize=7, frameon=False, ncols=2)
+    ax.legend(fontsize=7, frameon=False, ncols=5, loc="upper center", bbox_to_anchor=(0.5, -0.12))
     takeaway_title(ax, sentence)
     return fig
 

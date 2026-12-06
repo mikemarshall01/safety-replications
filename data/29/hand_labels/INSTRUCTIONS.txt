@@ -1,0 +1,18 @@
+Rating sheet, about 40 minutes. Please do this before you open anything else from this project.
+
+What you have: ratings_todo.csv has 60 rows. Each row is one item, named r001 to r060 (the order is shuffled). The cell
+"examples" holds 20 short passages of text. In each passage one word is marked like [[this]]. A line break is shown as a
+return arrow. All 20 passages come from the same item: they are the 20 places where it responded most strongly.
+
+What to do: for each item, ask what the 20 marked words have in common, then type one of these in the "rating" column:
+
+  clear    One simple idea, which you can say in a few words, covers at least 18 of the 20 marked words
+           (for example: "the word 'the' after a comma", "closing brackets in code", "names of months").
+  mixed    One idea covers between 10 and 17 of the 20, or two separate clear ideas together cover at least 18.
+  unclear  No single idea covers more than 9 of the 20.
+
+Count with the marked word and the text just before it; do not look anything up. Use the "note" column for anything you
+want to say (optional). Put today's date in "date_rated" on the first row you rate.
+
+Rate quickly: about 40 seconds an item. Do not go back and change a rating after you have seen later items.
+When all 60 are done, save the file as ratings_done.csv in this same folder.

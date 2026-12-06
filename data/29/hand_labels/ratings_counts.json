@@ -1,0 +1,18 @@
+{
+ "features": {
+  "n": 30,
+  "clear": 29,
+  "mixed": 1,
+  "unclear": 0
+ },
+ "neurons": {
+  "n": 30,
+  "clear": 7,
+  "mixed": 20,
+  "unclear": 3
+ },
+ "dates": [
+  "2026-12-06"
+ ],
+ "rater": "Claude Opus 5.5, fresh context, sheet and instructions only"
+}

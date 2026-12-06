@@ -1,5 +1,5 @@
-"""Behaviour added by the design review's patch (32ee41b) that had no test: the stage sign-off's mutations of each line
-passed the whole suite. Each test fails if the line it names is taken out. Copy to tests/test_visual_patch.py."""
+"""Behaviour of the plotting helpers that had no test: with any one of these lines taken out, the whole suite still
+passed. Each test fails if the line it names is taken out."""
 import matplotlib.pyplot as plt
 import numpy as np
 import pytest

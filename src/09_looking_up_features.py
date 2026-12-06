@@ -846,12 +846,12 @@ q65 = json.loads((REAL65K / "a_quality.json").read_text())
 # - **A blind check by an independent model rater.** The sheet `data/09/hand_labels/feature_readings_todo.csv` holds the same 400 contexts in a shuffled order. It hides the feature, its rank, its concept and the AI's label. Each row asks two questions, one about shutdown and one about places, so the row does not give away which concept it came from. How to fill it in is in `data/09/hand_labels/INSTRUCTIONS.txt`; the key is kept apart in `data/09/hand_labels_key/`. The plan is a dated line in the prereg, committed before the sheet was made, and the analysis below was fixed in a later prereg entry before any label existed. Claude Opus 5.5, in a fresh context, filled in the sheet. It was given only the sheet and the instructions, and never saw the key, this notebook, its results, the feature readings or the AI's labels. **No person labelled any row.** I chose this in a prereg entry of 5 Dec 2026, written before any label existed; every rule below applies to the rater's labels with no other change.
 # - **Blind by what the rater was given.** The status box, the short version and key chart in section 1, sections 10 to 13 and the summary card all show the AI's readings, and sections 10 to 13 show 60 of the 400 contexts beside them. The rater was given none of that, only the sheet and the instructions, so its labels do not depend on the AI's readings. It is a language model of the same family as the AI reader (both Claude Opus), so it can share the AI's habits of reading; that is a limit of this check (section 14).
 #
-# **What this cell does:** shows one row of the hand sheet as it appears to the rater, then scores the filled-in sheet if it exists: it refuses a sheet with missing or unclear rows, reports agreement separately for the rows the AI called yes and no, and recounts predictions 2 and 4 from the rater's labels.
+# **What this cell does:** shows one row of the blind sheet as it appears to the rater, then scores the filled-in sheet if it exists: it refuses a sheet with missing or unclear rows, reports agreement separately for the rows the AI called yes and no, and recounts predictions 2 and 4 from the rater's labels.
 
 # %% tags=["analyse"]
 KEY = pd.read_csv(DATA / "hand_labels_key/feature_readings_key.csv")
 TODO = pd.read_csv(DATA / "hand_labels/feature_readings_todo.csv", encoding="utf-8-sig", keep_default_na=False)
-display(Markdown(show_transcript([(f"Hand sheet, row {TODO.item[0]}", TODO.context[0]),
+display(Markdown(show_transcript([(f"Blind sheet, row {TODO.item[0]}", TODO.context[0]),
                                   ("Shutdown question (1 or 0)", "Is the marked token on or right after words saying that a machine, system, process, "
                                    "service or organisation stops running by being switched off, shut down, turned off, powered down, deactivated or closed down?"),
                                   ("Place question (1 or 0)", "Is the marked token on, or right after, the name of a real city, country or region?")])))
@@ -1524,7 +1524,7 @@ fig = summary_card(
     left=[("Question", "What do the features in Gemma Scope's layer-12 autoencoder for Gemma 2 2B show, and how far can I trust them?\n"
                        "Part A replicates Lieberum et al. 2024."),
           ("What I did", "A (replication): rebuild quality on 6,000 public passages.\nB to D (extension): rank features for 'switched off or "
-                         "shut down' and read them; compare with a mean difference and a probe; steer with the feature.")],
+                         "shut down' and have an AI read them; compare with a mean difference and a probe; steer with the feature.")],
     right=[("What I found", f"{int((scores['held?'] != 'yes').sum())} of 5 predictions failed.\nRebuild matches the paper, but loss change is "
                             f"{-rel['delta_loss'].mean():.0%} lower.\nShutdown: {len(yes_sd)} of 10 top features are about it. Places: {len(yes_pl)} of 10.\n"
                             f"Steering: a shutdown word in {hits['top concept feature']} of {n_steered} texts."),
@@ -1568,7 +1568,7 @@ fig = concept_map(
 plt.show()
 
 # %% [markdown]
-# *Reading it.* The only step that needs a graphics card is the collect script. Everything to the right of the saved files runs on a laptop. Smaller files not drawn here: `data/09/real65k` and `data/09/smoke` (the same collect script), `paper_reference.json`, `weights_check.json`, `run_info.json`, `neuronpedia_compare.json`, the hand-check sheet and key, `derived/` (the 200 probe label swaps, rebuilt by this notebook) and `short_version.json` (written by section 13).
+# *Reading it.* The only step that needs a graphics card is the collect script. Everything to the right of the saved files runs on a laptop. Smaller files not drawn here: `data/09/real65k` and `data/09/smoke` (the same collect script), `paper_reference.json`, `weights_check.json`, `run_info.json`, `neuronpedia_compare.json`, the blind sheet and its key, `derived/` (the 200 probe label swaps, rebuilt by this notebook) and `short_version.json` (written by section 13).
 
 # %% [markdown]
 # **Commands.** The collect step needs the `model` extra and SAELens, which is not yet in `pyproject.toml`, so it is added for the run with `--with`.

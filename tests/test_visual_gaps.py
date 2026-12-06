@@ -1,4 +1,4 @@
-"""Wiring that had no test (review K10). Each test fails if the line it names is taken out."""
+"""Wiring that had no test. Each test fails if the line it names is taken out."""
 import socket
 import sys
 

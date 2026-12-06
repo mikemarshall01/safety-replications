@@ -298,7 +298,7 @@ def test_dry_run_unchanged_by_holds(tmp_path):
     assert before == after
 
 
-# ---------------------------------------------------------------- K9 review fixes (B1, Q1, Q3)
+# ---------------------------------------------------------------- further cases
 
 def test_half_written_last_row_is_ignored(tmp_path):
     """B1: another process may be part way through appending a row; the reader drops it instead of crashing."""

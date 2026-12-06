@@ -222,6 +222,12 @@ def test_total_fall_survives_a_rise_before_the_fall(tmp_path):
     assert A.best_pair(steps, y)["share"] == pytest.approx(1.0)
 
 
+def test_p4_with_no_checkpoint_from_512_raises_its_own_error(tmp_path):
+    """No group-ablation table at all (no checkpoint from step 512 on): score_p4 raises its ValueError, not an AttributeError."""
+    with pytest.raises(ValueError, match="no group-ablation table"):
+        A.score_p4(make_raw(tmp_path, steps=[0, 1, 256]))
+
+
 def test_p4_nonpositive_base_did_not_hold(tmp_path):
     tab = make_raw(tmp_path)
     for t in tab.values():
@@ -229,7 +235,7 @@ def test_p4_nonpositive_base_did_not_hold(tmp_path):
     assert A.score_p4(tab)["verdict"] == "did not hold"
 
 
-# ---------- reviewer additions (copy gate) ----------
+# ---------- further cases ----------
 
 def test_p5_needs_a_pair_across_which_the_score_falls(tmp_path):
     tab = make_raw(tmp_path, steps=[0, 1000, 2000, 4000, 143000])
@@ -262,7 +268,7 @@ def test_p3_previous_token_heads_are_picked_by_the_text_score(tmp_path):
     assert A.score_p3(tab)["verdict"] == "did not hold"
 
 
-# ---------- boundaries and definitions (copy-gate review) ----------
+# ---------- boundaries and definitions ----------
 
 def test_p1_share_of_exactly_one_half_does_not_hold(tmp_path):
     tab = make_raw(tmp_path, steps=[0, 1000, 4000, 143000])

@@ -35,12 +35,12 @@ def _num(x, nd=2):
 
 def concept_map_fig(nb, stamp=None):
     nodes = {"One set of model\noutputs": (14, 30), "Per-token\nlog-probability": (42, 46), "Exact match:\nall tokens right": (42, 14),
-             "Curve looks\nsmooth": (72, 46), "Curve looks like\na sudden jump": (72, 14), "Small test set\n(50 items)": (90, 30)}
+             "Curve looks\nsmooth in the\npaper, not here": (72, 46), "Curve looks like\na sudden jump": (72, 14), "Small test set\n(50 items)": (90, 30)}
     k = list(nodes)
     edges = [(k[0], k[1], "scored by"), (k[0], k[2], "scored by"), (k[1], k[3], "gives"), (k[2], k[4], "can give"), (k[4], k[5], "and")]
     return concept_map(nodes, edges, title="The same outputs can look smooth or sudden, depending on the measure", highlight=[k[2], k[4]],
                        nb=nb, name="concept_map", box_w=19, stamp=stamp,
-                       alt="Concept map. One set of model outputs is scored two ways. Per-token log-probability gives a curve that looks smooth. "
+                       alt="Concept map. One set of model outputs is scored two ways. In the paper, per-token log-probability gives a curve that looks smooth; in these six models it is no smoother than exact match (section 9). "
                            "Exact match, where every token must be right, can give a curve that looks like a sudden jump. A small test set of 50 items "
                            "adds to the problem.")
 
@@ -376,6 +376,6 @@ def safety_map(here: int, helps: int, label: str, nb: str, alt: str, stamp: str 
 
 def summary_fig(left, right, image, nb, stamp=None):
     return summary_card("Sudden jumps that aren't real", left=left, right=right, image=image,
-                        footer="Safety replications, part 33. Original paper: arxiv.org/abs/2304.15004", nb=nb, name="visual_summary", stamp=stamp,
+                        footer="AI Safety Replications, part 33. Original paper: arxiv.org/abs/2304.15004", nb=nb, name="visual_summary", stamp=stamp,
                         alt="One-page summary card. Left: the question and what I did. Middle: exact match against model size for each answer length. "
                             "Right: what the scorecard says and what the notebook does not show.")

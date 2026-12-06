@@ -48,3 +48,6 @@ Decisions the code makes that the entries did not state:
 - Entry 2's failure rule applies to the shuffled-target lens as well. If it fails, every lens of that model is trained again at the next rate.
 - P1: if two readings share the largest drop exactly, the earlier one counts.
 - The shuffled-target control is compared with the seed-0 tuned lens of the same model: the mean KL over passages at each reading l = 0..L-1.
+
+### 4. 6 Dec 2026, after all the data was read
+Two sentences of entry 2 do not match the page. Entry 2 says the library's lens was trained on about 32 times more text from another corpus. That figure is the paper's training recipe set against mine; I did not find out how the library's published file was trained, and the page says so in section 10. Entry 2 also says the rate used is stated beside every result. Every lens was trained at the same rate, 1.0, so the page states it once for all of them, in section 4 and under the scorecard in section 13. Nothing here changes a rule or a verdict.

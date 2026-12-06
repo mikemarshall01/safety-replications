@@ -409,7 +409,7 @@ def planted_unembedding(seed: int = 0, d: int = 96, K: int = 16, J: int = 3, m: 
 
     Words of grandchild (i, j) are a0 e0 + a1 e_i + a2 e_ij + noise, where e0, e_i and e_ij are orthonormal, so each child's direction
     is at right angles to its parent's. The rows are then multiplied by a random matrix whose singular values span a factor aniso
-    squared. tree=False gives the same sets on pure Gaussian rows. Returns gamma, concept token sets, pairs (child, parent), depth,
+    from smallest to largest. tree=False gives the same sets on pure Gaussian rows. Returns gamma, concept token sets, pairs (child, parent), depth,
     other ids and names.
     """
     rng = np.random.default_rng(seed)

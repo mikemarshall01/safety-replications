@@ -10,7 +10,7 @@
     "PC (WSL Ubuntu), Linux 5.15.146.1-microsoft-standard-WSL2, x86_64, 32 cores, shared, CPU only"
   ],
   "compute": "PC (WSL Ubuntu), CPU, 1 thread per training run and per sampler chain; training 1.6 hours (all seeds, run in parallel), LLC sampling 1.3 hours of wall time; 0 USD",
-  "commit": "PC tables: ea4a730 (main run, code at e3b2421) and a32cbcb (grokking, code at 39b1a00)",
+  "commit": "private history (see prereg/README.md)",
   "versions": {
     "python": "3.12.3",
     "torch": "2.15.0",

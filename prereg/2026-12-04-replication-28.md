@@ -62,3 +62,6 @@ No table of the full pass had been read or copied into the working copy when thi
 
 ### 3. 6 Dec 2026, after all the data was read
 One analysis was added after the results were read. It has no verdict and changes none. The loss on random tokens is much higher at step 143,000 than at step 100,000, and the grid has no checkpoint between them. To see whether that was a jump or a steady climb I loaded pythia-70m and pythia-160m at steps 100,000, 110,000, 120,000, 130,000, 140,000 and 143,000 and measured the loss on the two halves of the same 200 sequences, with the size of the final layer norm's gain and of the unembedding (`scripts/check_late_28.py`, `data/28/late_check.json`, committed at 08:47:00 GMT on 5 Dec; the first results had been read by 08:07). The page uses it in the reading of the loss chart in section 10 and in section 14. It was not planned in the text above.
+
+### 4. 6 Dec 2026, after all the data was read
+The Analysis section above says that the one training run per size is said beside every date. The page says it in the status box ("One training run each") and in section 14 ("Every date is a date for that one run"), not beside each date. Nothing here changes a rule, a date or a verdict.

@@ -1,0 +1,23 @@
+{
+ "0": {
+  "mult": 0.25,
+  "mutual_pairs": 162,
+  "mutual_share": 0.3296032553407935,
+  "pairing_pairs": 158,
+  "pairing_share": 0.3214649033570702
+ },
+ "1": {
+  "mult": 0.5,
+  "mutual_pairs": 206,
+  "mutual_share": 0.23842592592592593,
+  "pairing_pairs": 201,
+  "pairing_share": 0.2326388888888889
+ },
+ "2": {
+  "mult": 1,
+  "mutual_pairs": 217,
+  "mutual_share": 0.20176662017666203,
+  "pairing_pairs": 212,
+  "pairing_share": 0.19711761971176198
+ }
+}

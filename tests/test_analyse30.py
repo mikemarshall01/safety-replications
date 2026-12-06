@@ -342,6 +342,41 @@ def test_only_scored_checkpoints_carry_an_interval():
     A.require_interval(many)
 
 
+def test_scored_range_uses_permutation_seeds_3009_to_3028_and_the_same_word_splits():
+    """Entry 4: permutation k is np.random.default_rng(3009 + k), k = 0 to 19, and every permutation uses the word splits 3001 to 3003.
+    The expected range is rebuilt here from those seeds, written out, and must equal what checkpoint_tables scores."""
+    gamma, sets, pairs, depth, other, names = A.planted_unembedding(seed=3)
+    mean, cov = gamma.mean(0), np.cov(gamma, rowvar=False)
+    row = A.checkpoint_tables(gamma, mean, cov, A.Spec(names, sets, pairs, other, {}, []), sep=False, interval_perms=20)["gap"][0]
+    ids = np.unique(np.concatenate(sets))
+    local = [np.searchsorted(ids, t) for t in sets]
+    C = A.Concepts(names, local, pairs, A.shuffled_parents(len(names), pairs), A.unrelated_pairs(local, len(pairs)))
+    W, splits = A.whitener(cov, A.LAMBDA), (3001, 3002, 3003)
+    real = A.split_mean_cosines(A.rows(gamma, mean, W, ids), C, splits)
+    nulls = [A.split_mean_cosines(A.rows(gamma, mean, W, np.random.default_rng(3009 + k).permutation(len(gamma))[ids]), C, splits)
+             for k in range(20)]
+    want = A.permutation_interval(real, nulls)[0]
+    assert row["variant"] == "white" and row["n_perms"] == 20
+    assert (row["excess"], row["excess_lo"], row["excess_hi"]) == pytest.approx((want["excess"], want["excess_lo"], want["excess_hi"]), abs=1e-9)
+
+
+def test_prediction_4_reads_the_one_permutation_curve_not_the_scored_excess(monkeypatch):
+    """Entry 1: prediction 4's curve is excess_curve (one permutation at every step). Planted: excess 0.5 everywhere, curve 0.1, 0.2, 0.3."""
+    def tab(steps, curve):
+        rows = [{"step": st, "variant": v, "excess": 0.5, "excess_lo": 0.1, "excess_hi": 0.9, "n_perms": 20, "excess_curve": c}
+                for st, c in zip(steps, curve) for v in ("white", "plain")]
+        return {"gap": A.pd.DataFrame(rows)}
+    seen = {}
+
+    def stop(curves):
+        seen.update(curves)
+        raise RuntimeError("stop after the curves")
+    monkeypatch.setattr(A, "p4_gradual", stop)
+    with pytest.raises(RuntimeError, match="stop after the curves"):
+        A.score_all({"partA": tab([-1], [0.0]), "70m": tab([0, 1000, 143000], [0.1, 0.2, 0.3])}, None, pilot=False)
+    assert seen["70m"][0] == [0.1, 0.2, 0.3]
+
+
 def test_ledoit_wolf_shrinkage_is_the_same_through_the_small_or_the_large_matrix():
     """n > d uses the d by d matrix (a 100,000-word concept would need an 80 GB n by n one and crashed the derive step); n <= d the n by n."""
     rng = np.random.default_rng(0)

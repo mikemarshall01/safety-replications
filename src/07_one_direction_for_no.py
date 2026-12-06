@@ -1197,8 +1197,8 @@ plt.show()
 # - 6 to 9. The balanced control and prediction 4b, written after Qwen's prediction 4 failed and before Gemma ran.
 # - 10 to 14. The scorer check's pass rule, written after the 20-reply pilot and before the other 80.
 # - 15 to 17. How the blind labels are drawn and scored.
-# - 20 and 21. Who makes the blind labels: an independent model rater (Claude Opus 5.5, fresh context), not a person.
 # - 18 and 19. The paired analysis and the directional detectable gaps above, written after all the data.
+# - 20 and 21. Who makes the blind labels: an independent model rater (Claude Opus 5.5, fresh context), not a person.
 #
 # **Beside the paper.** [Arditi et al.](https://arxiv.org/abs/2406.11717) report refusal and safety scores for most models only as bars in their Figure 1. Their claim is that removal stops refusal and addition causes it, on all 13 models. On both of mine it does. Where the paper gives numbers for its nearest models (Qwen 1.8B and Gemma 2B, the older versions of mine), the next cell prints them beside mine.
 #

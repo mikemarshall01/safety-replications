@@ -1,6 +1,6 @@
 {
   "figures": {
-    "concept_map.png": "Concept map. One set of model outputs is scored two ways. Per-token log-probability gives a curve that looks smooth. Exact match, where every token must be right, can give a curve that looks like a sudden jump. A small test set of 50 items adds to the problem.",
+    "concept_map.png": "Concept map. One set of model outputs is scored two ways. In the paper, per-token log-probability gives a curve that looks smooth; in these six models it is no smoother than exact match (section 9). Exact match, where every token must be right, can give a curve that looks like a sudden jump. A small test set of 50 items adds to the problem.",
     "workflow.png": "Workflow in six numbered boxes. Fixed tasks. Score every answer token of six Pythia models. Save the right-or-wrong bit and the log-probability of every answer position. Compute the measures from the saved table, with no model needed. Compare the curves across model size and length. Score each prediction by its rule, in code.",
     "four_ways.png": "Four boxes scoring one answer of 8 tokens. Per-token log-probability -0.27. Per-token accuracy 7 of 8. Exact match 0. Wrong positions 1.",
     "annotated_example.png": "One copying answer of 8 tokens from pythia-2.8b. Each target token number is shown in a box coloured green when the top guess was right and orange when wrong. 7 of 8 positions are right, the mean log-probability is -0.27, and the exact match is 0.",

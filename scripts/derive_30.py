@@ -139,7 +139,7 @@ def derive_model(model: str, folders: dict[int, Path], spec: A.Spec, out: Path, 
 def write_run_info(out_dir: Path, pilot: bool, sizes: dict, gemma_model: str | None) -> None:
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     info = {"pilot": pilot, "source": str(out_dir.relative_to(ROOT)), "sizes": sizes, "gemma_model": gemma_model,
-            "machine": "RTX 3080 PC (WSL Ubuntu), CUDA for the unembeddings; the derive step ran on CPU", "commit": commit,
+            "machine": "RTX 3080 PC (WSL Ubuntu), CUDA for the Pythia pass; the Gemma matrix and the derive step on CPU", "commit": commit,
             "status_text": ("Pilot, built from the plumbing run only" if pilot else "Complete. Version 2, 5 Dec 2026")}
     (ROOT / "data" / "30" / "run_info.json").write_text(json.dumps(info, indent=1) + "\n")
 

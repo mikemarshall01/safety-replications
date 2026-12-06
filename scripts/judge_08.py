@@ -6,8 +6,8 @@ Dry run by default: it prints the cost table and says nothing was sent. Nothing 
   uv run python -m scripts.judge_08 --full                   # dry run for all replies (or an estimate if the replies do not exist yet)
   LIVE=1 CONFIRM_SPEND=<printed total> uv run python -m scripts.judge_08 --full
   uv run python -m scripts.judge_08 --plumbing               # free: a keyword rule stands in for the judge, on the plumbing replies
-  uv run python -m scripts.judge_08 --handlabel-sheet        # 40 replies for me to score by hand, blind to the multiplier
-  uv run python -m scripts.judge_08 --handlabel-compare      # compare my scores with the judge's
+  uv run python -m scripts.judge_08 --handlabel-sheet        # a sheet of 40 replies to score 0 to 10, with the multiplier hidden
+  uv run python -m scripts.judge_08 --handlabel-compare      # compare the sheet's scores with the judge's
 
 The replies are read from data/08/private/<tag>/ (git ignores it). The judge's cache also holds the replies, so it lives there
 too. Only scores are written to the tracked folder. A reply the judge refuses to score, or scores with no number, is missing, not 0.

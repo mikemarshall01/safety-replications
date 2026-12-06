@@ -282,13 +282,13 @@ SIZE_STYLE = {s: i for i, s in enumerate(SIZES)}
 print("reading", TABLES.relative_to(ROOT), "| pilot:", PILOT, "|", {s: sorted(t) for s, t in TAB.items()})
 print("Seeds: sequences 2801, ablation draws 2802, copying-score token sample 2803, bootstrap 2804.")
 nodes = {"Hugging Face:\none Pythia\ncheckpoint": (11, 30), "common/pythia.py\nload, delete\nfrom cache": (33, 30),
-         "studies/collect28.py\nscores, ablations,\nlosses": (56, 30), "data/pythia/28/\nsize/stepN/\ntables": (79, 44),
-         "This notebook\ndates onsets,\ndraws charts": (79, 16), "figures/28": (95, 16)}
+         "studies/collect28.py\nscores, ablations,\nlosses": (56, 30), "data/28/derived/\nsize/stepN/\ntables": (70, 44),
+         "This notebook\ndates onsets,\ndraws charts": (70, 16), "figures/28": (90, 16)}
 keys = list(nodes)
-fig = concept_map(nodes, [(keys[0], keys[1], ""), (keys[1], keys[2], ""), (keys[2], keys[3], "small tables"), (keys[3], keys[4], "read only"),
+fig = concept_map(nodes, [(keys[0], keys[1], ""), (keys[1], keys[2], ""), (keys[2], keys[3], "small copy"), (keys[3], keys[4], "read only"),
                           (keys[4], keys[5], "")], highlight=[keys[4]], title="Where each table comes from", nb=NB, name="data_flow", box_w=17,
                   alt="Data flow diagram. A Pythia checkpoint is loaded by the shared loader, scored by the notebook 28 collector, which "
-                      "writes small tables per checkpoint. This notebook reads the tables and writes the figures.")
+                      "writes tables per checkpoint. This notebook reads a small copy of those tables and writes the figures.")
 plt.show()
 
 # %% [markdown]
@@ -470,8 +470,8 @@ last = max(TAB[s0]); hd = ind[s0][0]
 fig, ax = new_fig("half")
 ax.imshow(top_head_attn(TAB, s0, last, hd), aspect="auto", cmap="magma", vmin=0, vmax=1)
 d = np.arange(50)
-ax.plot(d + 6, d, color="white", ls=(0, (2, 4)), lw=0.8)
-ax.annotate("the stripe: the token\nafter the earlier copy", xy=(36, 28), xytext=(55, 8), color="white", fontsize=6.5, arrowprops=dict(arrowstyle="->", color="white"))
+ax.plot(d + 6, d, color="white", ls=(0, (2, 4)), lw=0.8, marker="")
+ax.annotate("the stripe: the token\nafter the earlier copy", xy=(30, 28), xytext=(55, 8), color="white", fontsize=6.5, arrowprops=dict(arrowstyle="->", color="white", shrinkB=0))
 ax.set_xlabel("position looked at (0 to 100)"); ax.set_ylabel("position in the second copy")
 takeaway_title(ax, f"Head {A.head_label(TAB[s0], hd)} looks along the stripe")
 save_fig(fig, "an1_attention", f"Heatmap of attention for head {A.head_label(TAB[s0], hd)} of {s0} at step {last}. Rows are the 50 positions of the second "
@@ -685,7 +685,7 @@ plt.show()
 #
 # **Next.** Train a small two-layer model twice from one checkpoint, once with the previous-token head held off, and see whether the induction head still forms. That is forked training, which my concept-formation project names as a method and which I have not done here.
 #
-# **Re-run.** `make nb N=28` runs this notebook from the saved tables in under three minutes. The tables come from `uv run python -m scripts.pythia_pass_28_30_31_33`, run on the RTX 3080 PC, which downloads about 52 GB over its run (this notebook and notebooks 31 and 33 together) and deletes each checkpoint after use. Cost: 0 USD.
+# **Re-run.** `make nb N=28` runs this notebook from the saved tables in under three minutes. The tables come from `uv run python -m scripts.pythia_pass_28_30_31_33`, run on the RTX 3080 PC, which downloads about 52 GB over its run (this notebook and notebooks 30, 31 and 33 together) and deletes each checkpoint after use. Cost: 0 USD.
 
 # %% [markdown]
 # ## 16. What this means for AI safety

@@ -274,7 +274,7 @@ def test_together_never_sends_the_openrouter_usage_field(tmp_path, fake):
     assert "usage" not in f.bodies[0] and "price-table estimate" in rows(g)[0]["note"]
 
 
-# ---------------------------------------------------------------- K9 review fixes (B2, Q4, optional items)
+# ---------------------------------------------------------------- further cases
 
 @pytest.mark.parametrize("field,value", [("model", "some/dearer-model"), ("models", ["a", "b"]), ("messages", []),
                                          ("max_tokens", 100000), ("max_completion_tokens", 9), ("n", 4), ("stream", True)])

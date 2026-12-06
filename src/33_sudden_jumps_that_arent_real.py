@@ -97,7 +97,7 @@ display(Markdown(f"""
 # %% [markdown]
 # ## 2. The idea in one picture
 #
-# Here is a *language model*: it reads text and scores which *token* (a piece of a word, each with a number) comes next. A *checkpoint* is a saved copy of a model at one step of its training. The picture below shows the whole argument. One set of outputs can be scored two ways. A threshold turns many small improvements into one late jump. A smooth score does not.
+# Here is a *language model*: it reads text and scores which *token* (a piece of a word, each with a number) comes next. A *checkpoint* is a saved copy of a model at one step of its training. The picture below shows the paper's argument. One set of outputs can be scored two ways. A threshold turns many small improvements into one late jump. A smooth score does not. In these six models the per-token score turned out no smoother than exact match (section 9).
 
 # %% tags=["analyse"]
 concept_map_fig(NB, STAMP)
@@ -291,7 +291,7 @@ plt.show()
 display(pd.concat({"exact match": FRAME.pivot(index="size", columns="L", values="em"), "per-token accuracy p": FRAME.pivot(index="size", columns="L", values="p")}, axis=1).loc[list(AXIS)].round(3))
 em_t = FRAME.pivot(index="size", columns="L", values="em")
 lower_1p4 = [L for L in A.LS if "1.4b" in AXIS and "1b" in AXIS and em_t.loc["1.4b", L] < em_t.loc["1b", L]]
-reading(f"One line per answer length, exact match on 2,000 items; the table gives the numbers, with the per-token accuracy p beside them. At L = 1 exact match is p. L = 16 sits below L = 1 at every size ({em_t.loc[list(AXIS)[0], 16]:.3f} against {em_t.loc[list(AXIS)[0], 1]:.3f} at {list(AXIS)[0]}, {em_t.loc[list(AXIS)[-1], 16]:.3f} against {em_t.loc[list(AXIS)[-1], 1]:.3f} at {list(AXIS)[-1]}). pythia-1.4b scores below pythia-1b at L = {', '.join(map(str, lower_1p4))}, so the size axis is not monotone.")
+reading(f"One line per answer length, exact match on 2,000 items; the table gives the numbers, with the per-token accuracy p beside them. At L = 1 exact match is p. L = 16 sits below L = 1 at every size ({em_t.loc[list(AXIS)[0], 16].round(3):.3f} against {em_t.loc[list(AXIS)[0], 1].round(3):.3f} at {list(AXIS)[0]}, {em_t.loc[list(AXIS)[-1], 16].round(3):.3f} against {em_t.loc[list(AXIS)[-1], 1].round(3):.3f} at {list(AXIS)[-1]}). pythia-1.4b scores below pythia-1b at L = {', '.join(map(str, lower_1p4))}, so the size axis is not monotone.")
 
 # %% [markdown]
 # **Demonstration 2: p to the power L.** If tokens were right independently, the per-token accuracy p would predict exact match exactly. Tokens in one answer are not independent, so the prediction can miss, and the size of the miss is informative.

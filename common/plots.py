@@ -216,6 +216,12 @@ def _layout_problems(fig, texts, renderer, tolerance_px: float) -> list[str]:
                 depth = min(w, h) if a.get_rotation() % 90 == 0 and b.get_rotation() % 90 == 0 else _depth(quad[id(a)], quad[id(b)])
                 if depth > 4 * tol:
                     problems.append(f"text over text: {label(a)} and {label(b)} ({w:.0f} x {h:.0f} px)")
+    for c in [t for t in texts if t.get_gid() == "credit"]:  # the logo's ink fills its box to the edge, where a glyph's may reach
+        logo = _credit_logo_box(ext[id(c)]).padded(2 * tol)  # too: keep every text box 2 x tol clear of it
+        for t in texts:
+            w, h = overlap(logo, ext[id(t)])
+            if t is not c and w > 0 and h > 0:
+                problems.append(f"text too close to the credit logo: {label(t)} and {label(c)}")
     boxes = [p.get_window_extent(renderer) for ax in fig.axes for p in ax.patches
              if isinstance(p, FancyBboxPatch) and p.get_visible()]
     for t in texts:  # text that starts inside a drawn box must end inside it (the smallest box that holds its anchor)
@@ -290,28 +296,67 @@ def check_text_fits(fig, name: str, tolerance_px: float = 2.0) -> None:
         raise ValueError(f"figure '{name}': " + "; ".join(problems))
 
 
-CREDIT = "github.com/mikemarshall01"
+CREDIT = "mikemarshall01"
+CREDIT_LOGO = Path(__file__).resolve().with_name("assets") / "gh_181717.png"  # the GitHub mark, brand black #181717
+CREDIT_ALPHA = 0.45
+CREDIT_GAP = "\u2007\u2007\u2009\u2009"  # blank space at the start of the credit text for the logo (11.6 pt at 7 pt type) and a small gap
 CREDIT_STRIP_IN = 0.14  # bottom margin kept free for the credit (inches)
+CREDIT_GAP_PX = 16  # the space a moved credit keeps from any label, so it never reads as part of one (at the saved dpi)
 
 
 def add_credit(fig) -> None:
     """Put the small image credit in the bottom-right corner of the figure margin (once). check_text_fits then treats
-    it like any other text, so a collision with a label fails loudly."""
+    it like any other text, so a collision with a label fails loudly. The text starts with blank space that
+    _draw_credit_mark fills with the GitHub logo, so a label that would meet the logo meets the text too."""
     if not any(t.get_gid() == "credit" for t in fig.texts):
-        t = fig.text(0.995, 0.004, CREDIT, fontsize=6.5, color="#A0A0A0", ha="right", va="bottom")
+        t = fig.text(0.995, 0.004, CREDIT_GAP + CREDIT, fontsize=7, color="#181717", alpha=CREDIT_ALPHA, ha="right",
+                     va="bottom")
         t.set_gid("credit")
 
 
+def _credit_logo_box(box):
+    """Where the logo goes in the credit text's box: at its left end, as tall as the text and square (the file is square)."""
+    return Bbox.from_bounds(box.x0, box.y0, box.height, box.height)
+
+
+def _draw_credit_mark(fig) -> None:
+    """Draw the GitHub logo over the blank start of the credit text, as small axes of the text's height (once).
+
+    Call it after the credit's final position is settled. The axes has no subplot spec, so no layout engine moves it.
+    """
+    if any(a.get_gid() == "credit-mark" for a in fig.axes):
+        return
+    credit = next(t for t in fig.texts if t.get_gid() == "credit")
+    logo = plt.imread(CREDIT_LOGO)
+    dpi0 = fig.dpi  # measured at the saved dpi without a draw: another draw would run the layout engine once more and shift the axes
+    fig.set_dpi(dpi0 if plt.rcParams["savefig.dpi"] == "figure" else plt.rcParams["savefig.dpi"])
+    try:
+        box = _credit_logo_box(credit.get_window_extent(fig.canvas.get_renderer()))
+        width, height = fig.bbox.width, fig.bbox.height
+    finally:
+        fig.set_dpi(dpi0)
+    ax = fig.add_axes((box.x0 / width, box.y0 / height, box.width / width, box.height / height))
+    ax.set_gid("credit-mark")
+    ax.set_in_layout(False)
+    ax.imshow(logo, alpha=CREDIT_ALPHA, aspect="equal")
+    ax.set_axis_off()
+
+
 def move_credit_left(fig) -> None:
-    """Slide the credit left until its right edge clears every text it overlaps (labels are never moved or shrunk)."""
+    """Slide the credit left until its right edge is CREDIT_GAP_PX clear of the leftmost text it overlaps (labels are
+    never moved or shrunk). Raises ValueError if the moved credit would still sit within that gap of another text."""
     credit = next(t for t in fig.texts if t.get_gid() == "credit")
     with _at_saved_dpi(fig) as renderer:
-        box = credit.get_window_extent(renderer)
-        hit = [Text.get_window_extent(t, renderer) for t in fig.findobj(Text)
-               if t is not credit and t.get_visible() and t.get_text().strip()]
-        hit = [b for b in hit if min(b.x1, box.x1) > max(b.x0, box.x0) and min(b.y1, box.y1) > max(b.y0, box.y0)]
-        if hit:
-            credit.set_x((min(b.x0 for b in hit) - 4) / fig.bbox.width)
+        box = credit.get_window_extent(renderer).padded(4)  # the clearance the text check keeps around the logo
+        others = [Text.get_window_extent(t, renderer) for t in fig.findobj(Text)
+                  if t is not credit and t.get_visible() and t.get_text().strip()]
+        hit = [b for b in others if min(b.x1, box.x1) > max(b.x0, box.x0) and min(b.y1, box.y1) > max(b.y0, box.y0)]
+        if not hit:
+            return
+        credit.set_x((min(b.x0 for b in hit) - CREDIT_GAP_PX) / fig.bbox.width)
+        moved = credit.get_window_extent(renderer).padded(CREDIT_GAP_PX - 0.01)  # 0.01 px of rounding: a label exactly CREDIT_GAP_PX away is clear
+        if any(min(b.x1, moved.x1) > max(b.x0, moved.x0) and min(b.y1, moved.y1) > max(b.y0, moved.y0) for b in others):
+            raise ValueError("credit: no clear place left of the labels (mikemarshall01)")
 
 
 def reserve_credit_strip(fig) -> None:
@@ -320,6 +365,10 @@ def reserve_credit_strip(fig) -> None:
     if engine is not None and "rect" in engine.get():
         h = fig.get_figheight()
         engine.set(rect=(0, CREDIT_STRIP_IN / h, 1, 1 - CREDIT_STRIP_IN / h))
+        for leg in fig.legends:  # loc="outside lower ...": the layout keeps room for it above the strip, so lift it by the strip
+            if leg._outside_loc == "lower" and leg._bbox_to_anchor is None and not getattr(leg, "_above_credit", False):
+                leg.borderaxespad += CREDIT_STRIP_IN * 72 / leg._fontsize  # borderaxespad is in units of its font size
+                leg._above_credit = True
 
 
 def save_fig(fig, name: str, alt: str, nb: str, key: bool = False, root: Path = ROOT, stamp: str | None = None) -> Path:
@@ -336,7 +385,7 @@ def save_fig(fig, name: str, alt: str, nb: str, key: bool = False, root: Path = 
     try:
         check_text_fits(fig, name)
     except ValueError as e:
-        if "github.com" not in str(e):
+        if CREDIT not in str(e):
             raise
         try:  # the credit met a label: slide it left of that label; failing that, make room under the axes
             move_credit_left(fig)
@@ -345,6 +394,7 @@ def save_fig(fig, name: str, alt: str, nb: str, key: bool = False, root: Path = 
             fig.texts[[t.get_gid() for t in fig.texts].index("credit")].set_x(0.995)
             reserve_credit_strip(fig)
             check_text_fits(fig, name)
+    _draw_credit_mark(fig)
     out = root / "figures" / nb
     out.mkdir(parents=True, exist_ok=True)
     png = out / f"{name}.png"

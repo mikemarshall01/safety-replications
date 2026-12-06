@@ -1,0 +1,84 @@
+{
+ "mode": "full",
+ "mults": [
+  1,
+  4,
+  16
+ ],
+ "settings": {
+  "batch": 4000,
+  "chunk_texts": 500,
+  "budgets_steps": {
+   "1": 25000,
+   "4": 50000,
+   "16": 100000
+  },
+  "lr": 0.0001,
+  "warmup": 2000,
+  "bf16": false,
+  "lambdas": [
+   0.0006,
+   0.0024,
+   0.0096
+  ],
+  "precision": {
+   "tf32_matmul": true,
+   "matmul_precision": "high",
+   "bf16": false
+  }
+ },
+ "machine": {
+  "platform": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "torch": "2.15.0+cu132",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "commit": "b572366",
+  "date_utc": "2026-12-06 04:53:14Z"
+ },
+ "model_repo": "NeelNanda/GELU_1L512W_C4_Code",
+ "model_revision": "bddc0e332f0ae84279e6a6a45d91b314899e1603",
+ "tl_name": "gelu-1l",
+ "hook": "blocks.0.mlp.hook_post",
+ "dataset_repo": "NeelNanda/c4-code-tokenized-2b",
+ "dataset_revision": "b7479f18ce44afc58adf70e33ac7aa7be7e37257",
+ "model_config": {
+  "n_layers": 1,
+  "d_model": 512,
+  "d_mlp": 2048,
+  "n_heads": 8,
+  "act_fn": "gelu",
+  "normalization": "LN",
+  "n_ctx": 1024,
+  "d_vocab": 48262,
+  "tokenizer_name": "NeelNanda/gpt-neox-tokenizer-digits",
+  "dataset_name": "c4_code",
+  "attn_only": false,
+  "n_params": 3145728
+ },
+ "convergence": {
+  "1": false,
+  "4": false,
+  "16": true
+ },
+ "chosen_lambda": 0.0024,
+ "trained_on": {
+  "ABC": {
+   "groups": "ABC",
+   "machine": {
+    "platform": "Linux-5.15.146.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "commit": "b572366",
+    "date_utc": "2026-12-06 04:53:22Z"
+   },
+   "precision": {
+    "tf32_matmul": true,
+    "matmul_precision": "high",
+    "bf16": false
+   }
+  }
+ }
+}
