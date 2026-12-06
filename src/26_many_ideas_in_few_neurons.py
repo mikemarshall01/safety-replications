@@ -324,7 +324,7 @@ fig = concept_map(
     name="concept_map",
     box_w=16,
     alt="Concept map. Top row: feature, sparsity, importance and hidden dimension. Middle row: polysemantic neuron, superposition, interference and "
-    "notebooks 09 and 29, not yet published. Bottom row: feature dimensionality, phase change, knobs and levers (my idea, highlighted) and my research programme. Arrows show that "
+    "notebooks 09 and 29 (29 is not yet published). Bottom row: feature dimensionality, phase change, knobs and levers (my idea, highlighted) and my research programme. Arrows show that "
     "features, sparsity and importance lead to superposition, and that the hidden dimension limits it through interference. Superposition costs interference, "
     "which notebooks 09 and 29 will untangle; it looks like polysemantic neurons, is measured by feature dimensionality and switches on sharply as a phase change. "
     "The fork reads when each feature switches on, which links the phase change to knobs and levers, and the full test of that belongs to my research programme.",
@@ -332,7 +332,7 @@ fig = concept_map(
 plt.show()
 
 # %% [markdown]
-# *Reading it.* Read down the page. Top row: the ingredients I set. Middle: what they produce, and the neighbouring notebooks 09 and 29, not yet published, which will untangle features that share space. Bottom: what I measure and where it leads. My own idea is highlighted at the bottom, because part (g) is its smallest possible test. The full test belongs to my research programme, not to this notebook.
+# *Reading it.* Read down the page. Top row: the ingredients I set. Middle: what they produce, and the neighbouring notebooks 09 and 29 (29 is not yet published), which untangle features that share space. Bottom: what I measure and where it leads. My own idea is highlighted at the bottom, because part (g) is its smallest possible test. The full test belongs to my research programme, not to this notebook.
 
 # %% [markdown]
 # ## 4. The paper I am replicating
@@ -1390,7 +1390,7 @@ display(
     Markdown(f"""
 **What the result tells us.** My toy networks kept {mean_stored[0]:.0f} of 20 features when the features were always on, and {mean_stored[-1]:.0f} when each was on 1% of the time, through only {m_b} hidden numbers. The linear version never kept more than {int(cnt_lin.max())}. So a small network can hold more ideas than it has neurons, and sparsity pays for it. This reaches only as far as one-layer toys, five models per setting and features I invented. Later work finds readable features inside real language models, up to a frontier model ([Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features); [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/)). For my result to carry over to frontier systems, their concepts would have to be sparse, outnumber their neurons and be stored as directions. I have not tested that.
 
-**What it lets us do.** First, a warning: when features are sparse, a neuron should respond to several unrelated things, so a monitor that reads single neurons can be misled. That is why dictionaries of directions are needed; notebooks 09 and 29, not yet published, will build them. Second, a known-answer test bed: any feature-finding tool should recover these networks' true features, and the saved onsets are known cases for dating when a feature forms. For my concept atlas, this is why it looks for directions, not neurons.
+**What it lets us do.** First, a warning: when features are sparse, a neuron should respond to several unrelated things, so a monitor that reads single neurons can be misled. That is why dictionaries of directions are needed: 09 uses a ready-made one; 29, unpublished, will build one. Second, a known-answer test bed: any feature-finding tool should recover these networks' true features, and the saved onsets are known cases for dating when a feature forms. For my concept atlas, this is why it looks for directions, not neurons.
 
 **Open questions.**
 

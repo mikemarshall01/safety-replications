@@ -458,13 +458,42 @@ plt.show()
 #
 # **Word frequency and words per concept.** Frequent words may be learned first, and big concepts have more words. The table gives, for each size, the rank correlation of onset with the mean word frequency of the concept (WordNet lemma counts, which are SemCor counts and are zero for many words), with the log of its words, and the depth correlation with frequency partialled out. No verdict is attached.
 #
-# **What this cell does:** prints that table, then the controls that ran: step 0, the plain inner product, the shuffled rows and the planted tree.
+# **What this cell does:** prints that table, then the controls that ran: step 0, the plain inner product, the shuffled rows and the planted tree. It then prints three tables that the prediction file says are shown with no verdict: the whole-set version of the gap, where both vectors of a pair come from all of the concept's words as in the paper's main figures; the whitened excess gap at two other strengths of the ridge; and the numbers behind each scored Pythia gap.
 
 # %% tags=["analyse"]
 ctrl = pd.DataFrame([{"model": f"pythia-{s}", "rho(onset, frequency)": R["extra"][s]["rho_freq"], "rho(onset, log words)": R["extra"][s]["rho_words"],
                       "depth vs onset, frequency out (all)": R["extra"][s]["partial_depth_all"], "(equal words)": R["extra"][s]["partial_depth_equal"]} for s in SIZES])
 show_table(ctrl, {c: "{:.3f}" for c in ctrl.columns[1:]})
 show_table(pd.DataFrame([{"model": f"pythia-{s}", "step 0 whitened excess gap [95%]": ci(R["step0_rows"][s]), "includes 0": A.includes0(R["step0_rows"][s])} for s in SIZES]))
+# Shown with no verdict, as the prediction file says (entry 1; entry 2, point 9; entry 5 records that they were added after the first page).
+models_shown = [*SIZES, *([] if PILOT else ["partA"])]
+name_of = lambda m: PA_NAME if m == "partA" else f"pythia-{m}"
+step_of = lambda s: "final" if s == -1 else f"{int(s):,}"
+ws = pd.read_csv(ROOT / RUN_INFO["source"] / "whole_set.csv")       # raises if missing: no silent fallback
+ws = pd.concat([ws[ws.model == m] for m in models_shown])
+ws_tab = pd.DataFrame([{"model": name_of(r.model), "step": step_of(r.step), "inner product": {"white": "whitened", "plain": "plain"}[r.variant], "|cos| true": r.mean_abs_true,
+                        "shuffled tree": r.mean_abs_shuf, "true, rows shuffled": r.mean_abs_null_true, "shuffled tree, rows shuffled": r.mean_abs_null_shuf,
+                        "whole-set excess gap (one shuffling, no range)": r.excess} for r in ws.itertuples()])
+print("Whole-set version: both vectors of a pair from all of the concept's words (no verdict)")
+show_table(ws_tab, {c: "{:.3f}" for c in ws_tab.columns[3:]})
+RIDGES = (("ridge 0.0001", "white_1e-4"), ("ridge 0.001 (scored)", "white"), ("ridge 0.01", "white_1e-2"))
+ridge_tab = pd.DataFrame([{"model": name_of(m), "step": step_of(s), **{lab: A.gap_row(TABS[m], s, v)["excess_curve"] for lab, v in RIDGES}}
+                          for m in models_shown for s in sorted(TABS[m]["gap"].step[TABS[m]["gap"].variant == "white_1e-4"].unique())])
+print("Whitened excess gap against one shuffling of the rows, at three strengths of the ridge (no verdict)")
+show_table(ridge_tab, {lab: "{:.4f}" for lab, _ in RIDGES})
+four_tab = pd.DataFrame([{"model": f"pythia-{s}", "step": step_of(st), "inner product": lab, "|cos| true": r["mean_abs_true"], "shuffled tree": r["mean_abs_shuf"],
+                          "true, rows shuffled": r["mean_abs_null_true"], "shuffled tree, rows shuffled": r["mean_abs_null_shuf"], "unrelated pairs": r["mean_abs_unrelated"],
+                          "same-token-set pairs": int(r["n_same_set_pairs"]), "whitened minus plain excess [95%]": ci(r, "diff") if v == "white" else ""}
+                         for s in SIZES for st in (0, 143000) for lab, v in (("whitened", "white"), ("plain", "plain")) for r in [A.gap_row(TABS[s], st, v)]])
+print("The numbers behind each scored Pythia gap, as for Part A in section 9 (no verdict)")
+show_table(four_tab, {c: "{:.3f}" for c in four_tab.columns[3:8]})
+ws_late = ws[(ws.variant == "white") & (ws.step != 0)]
+ridge_spread = float((ridge_tab[[lab for lab, _ in RIDGES]].max(axis=1) - ridge_tab[[lab for lab, _ in RIDGES]].min(axis=1)).max())
+display(Markdown(f"*Reading the three tables.* In the whole-set version the true pairs sit near a right angle on shuffled rows as well: their mean absolute cosine is "
+                 f"{ws.mean_abs_null_true.min():.3f} to {ws.mean_abs_null_true.max():.3f} there, against {ws.mean_abs_true.min():.3f} to {ws.mean_abs_true.max():.3f} on the real rows. "
+                 f"So that version cannot tell a tree from a parent that contains its child's words, which is why the scored version uses independent halves. "
+                 f"Its whitened excess gap after training is {ws_late.excess.min():+.3f} to {ws_late.excess.max():+.3f}, with no range. "
+                 f"Across the three ridge strengths the excess gap differs by at most {ridge_spread:.4f}. None of these tables has a verdict."))
 planted_check(PLANT, "Four range marks for the excess gap, from 20 row permutations: the planted tree whitened, the planted tree with the plain inner product, "
               "the planted matrix with its rows shuffled, and Gaussian rows. The whitened planted tree is above zero.", name="planted_check_again")
 plt.show()

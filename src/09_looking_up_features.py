@@ -243,7 +243,7 @@ plt.show()
 # **The questions as numbers.**
 #
 # - Part A: on my text, how close are variance explained and the loss change to the paper's figures for the same autoencoder?
-# - Part B: of the 10 features with the largest gap between "shutdown" sentences and matched sentences, how many are clearly about the concept when I read their top examples?
+# - Part B: of the 10 features with the largest gap between "shutdown" sentences and matched sentences, how many are clearly about the concept when their top examples are read?
 # - Part C: what is the cosine between the top feature's direction and the mean-difference direction, and how well does each of the three detect the concept on held-out sentences?
 # - Part D: does adding the feature make shutdown words more common in the model's writing, compared with adding a random feature?
 #
@@ -592,7 +592,7 @@ plt.show()
 #
 # > **What it is:** a one-page view of a feature: the passages where it fires most strongly, with the tokens shaded, and a histogram of how strongly it fires. It is how people read features. [Neuronpedia](https://www.neuronpedia.org) hosts dashboards for every Gemma Scope feature.
 # >
-# > **How I use it here:** I build a small dashboard from my own 6,000 passages for each top feature, and read it.
+# > **How I use it here:** I build a small dashboard from my own 6,000 passages for each top feature, and an AI model reads it.
 # >
 # > **Why it matters:** the ranking in Part B finds features that separate my sentences. The dashboard shows what else they fire on in ordinary text, which is where a word feature and a concept feature come apart.
 #
@@ -1182,7 +1182,7 @@ print(f"dead features (never on in {int(qA.tokens.sum()):,} tokens): {int((fire 
 # %% [markdown]
 # *Reading it.* The first table asks how many of the top 10 gaps beat the biggest gap that random swaps of labels inside each pair produce. For both concepts all ten do, so the ranking is not chance. For shutdown the margin is wide; for places the lower half of the top 10 only just clears the line, by about one point. That control passes, but it only says the features fire more on one side; it cannot say whether they fire for the concept or for a word. The dead-feature line says how much of the 16k dictionary is unused on my text: very little. (Each single text sample has about 90 to 120 dead features; pooled over three samples the count falls, because rare features get more chances to fire.)
 #
-# **What this cell does:** looks past the ten features I read. For the shutdown features ranked 1 to 30 by gap, it draws how often each is on in the shutdown sentences and in the matched ones, and lists the unread features that fire on almost every shutdown sentence and none of the matched.
+# **What this cell does:** looks past the ten features that were read. For the shutdown features ranked 1 to 30 by gap, it draws how often each is on in the shutdown sentences and in the matched ones, and lists the unread features that fire on almost every shutdown sentence and none of the matched.
 
 # %% tags=["analyse"]
 order = np.argsort(-gap_sd)
@@ -1218,7 +1218,7 @@ pd.DataFrame([{"feature": j, "rank by gap": int(np.flatnonzero(order == j)[0]) +
               for j in [top_sd] + unread]).set_index("feature")
 
 # %% [markdown]
-# *Reading it.* I read only the ten features with the largest gap, but 27 features beat the chance line. Three I did not read, 12581, 5878 and 8331, fire on over 90% of the shutdown sentences and on none of the matched ones, and each fires on most of the "deactivate" sentences, where the top feature 15829 never does. They ranked lower because ranking by raw gap favours features that fire strongly: they average about 5 when on, against about 15 for 15829. No top examples were saved for them, so nobody knows yet what they are. That is why the shutdown result is a statement about ten features, not about the dictionary.
+# *Reading it.* Only the ten features with the largest gap were read, but 27 features beat the chance line. Three that were not read, 12581, 5878 and 8331, fire on over 90% of the shutdown sentences and on none of the matched ones, and each fires on most of the "deactivate" sentences, where the top feature 15829 never does. They ranked lower because ranking by raw gap favours features that fire strongly: they average about 5 when on, against about 15 for 15829. No top examples were saved for them, so nobody knows yet what they are. That is why the shutdown result is a statement about ten features, not about the dictionary.
 #
 # **What this cell does:** draws the control concept's top 10, with the AI's readings, and the table of their contexts.
 
@@ -1407,7 +1407,7 @@ plt.show()
 display(Markdown(md_table(scores.drop(columns=["short", "number"]))))
 
 # %% [markdown]
-# *Reading it.* One of five held: the place control, on an AI model's reading, and on the labels of an independent blind model rater (Claude Opus 5.5; no person labelled). Four failed. The paper only measures Part A, so it has a number only for prediction 1; Parts B to D are an extension, not a replication. Prediction 1 failed on the loss change alone, and by a small margin (11% to 14% against a 10% band); the rebuild itself matches the paper closely. Prediction 2 failed on an AI model's reading of the ten features with the largest gap, and on the rater's labels: none of those ten is the concept. That is a statement about ten features, not about the dictionary. 27 features beat the chance line and I read ten. Three I did not read (12581, 5878 and 8331, ranked 21, 25 and 19) fire on 91% to 93% of the shutdown sentences and on none of the matched ones. Predictions 3 and 5 failed too, but they are weak evidence: the clean place feature itself only reaches a cosine of 0.30, and the steering test has no positive control (section 14).
+# *Reading it.* One of five held: the place control, on an AI model's reading, and on the labels of an independent blind model rater (Claude Opus 5.5; no person labelled). Four failed. The paper only measures Part A, so it has a number only for prediction 1; Parts B to D are an extension, not a replication. Prediction 1 failed on the loss change alone, and by a small margin (11% to 14% against a 10% band); the rebuild itself matches the paper closely. Prediction 2 failed on an AI model's reading of the ten features with the largest gap, and on the rater's labels: none of those ten is the concept. That is a statement about ten features, not about the dictionary. 27 features beat the chance line and ten were read. Three that were not read (12581, 5878 and 8331, ranked 21, 25 and 19) fire on 91% to 93% of the shutdown sentences and on none of the matched ones. Predictions 3 and 5 failed too, but they are weak evidence: the clean place feature itself only reaches a cosine of 0.30, and the steering test has no positive control (section 14).
 #
 # **What this cell does:** writes the four-sentence short version for section 1 from the same numbers.
 
@@ -1421,8 +1421,8 @@ short = {"sentences": [
     "failed (section 11, Part A).",
     f"Parts B to D are an extension, not a replication. None of the top 10 features for \"being switched off or shut down\" is clearly about shutdown: "
     f"{n_word} track a single word or word type such as 'off' or 'down', and {10 - n_word - len(yes_sd)} others miss the rule. The same search finds "
-    f"{len(yes_pl)} clear features of 10 for a named place. An AI model made these readings, not blind; a blind independent model rater's labels give the same two verdicts, and no person labelled. I read only the "
-    "top 10 (sections 10 to 12).",
+    f"{len(yes_pl)} clear features of 10 for a named place. An AI model made these readings, not blind; a blind independent model rater's labels give the same two verdicts, and no person labelled. Only the "
+    "top 10 were read (sections 10 to 12).",
     f"The top shutdown feature's direction is almost unrelated to the mean-difference direction (cosine {cos_fm:.2f}), and adding it to the model produced a "
     f"shutdown word in {hits['top concept feature']} of {n_steered} completions, against {hits['random feature']} for a random feature, in a steering test "
     "with no positive control (section 11, Parts C and D)."],
@@ -1441,7 +1441,7 @@ assert short == SHORT, "The short version changed since section 1 was drawn: run
 # - **Not the paper's text.** I compare with figures read off the paper's plots for its own data at 1,024 tokens; mine are public web text at 256 tokens. Reconstruction is a little easier early in a sequence (the paper's Figure 3, shown there for Gemma 2 9B), so my shorter passages may favour the autoencoder slightly.
 # - **Template sentences.** My concept sentences are short and differ in a few words. A feature that separates them may only track those words; reading the top examples is my check, and it is a judgement.
 # - **The labels are an AI's reading, with one independent blind check by a model, not a person.** "Yes", "word" and "no" were judged by an AI model from 20 contexts under a written rule, with the concept known. The verdicts on predictions 2 and 4 rest on them, and so does the Neuronpedia comparison. The blind model rater gives the same two verdicts and agrees on 99% of the AI's yes rows and 98% of its no rows. It is one model of the AI reader's family, not a person, and a person could differ on the near-concept features (3162 has 6 of 20 by the AI, 4 by the rater).
-# - **Ten features read, not the dictionary.** I read only the ten features with the largest gap. Three unread features (12581, 5878, 8331) fire on over 90% of the shutdown sentences and none of the matched ones. Ranking by raw gap favours features that fire strongly. The concept may also be split over several features, sit in a wider dictionary, or sit in the fifth of the variance the rebuild leaves out. I did not run Part B at 65k.
+# - **Ten features read, not the dictionary.** Only the ten features with the largest gap were read. Three unread features (12581, 5878, 8331) fire on over 90% of the shutdown sentences and none of the matched ones. Ranking by raw gap favours features that fire strongly. The concept may also be split over several features, sit in a wider dictionary, or sit in the fifth of the variance the rebuild leaves out. I did not run Part B at 65k.
 # - **Steering has no positive control.** I never showed that this set-up can make the model write any concept: in the plumbing test the planted "zebra" feature also gave 0 of 5 at every strength. So the steering result is a test that did not work, not evidence about the feature. It also counts words, not meaning, and my strengths missed the useful range: at 0.25 and 0.5 nothing changed; at 1 and 2 the text broke.
 # - **The 65k autoencoder: one sample, Part A only.** Its numbers have no range, and its text overlaps only partly with the 16k samples.
 # - **The loss change gap is not explained.** It could be my shorter passages, my different text, or my bfloat16 run; this run cannot tell them apart.
@@ -1457,7 +1457,7 @@ assert short == SHORT, "The short version changed since section 1 was drawn: run
 #
 # ## 16. What this means for AI safety
 #
-# **What the result tells us.** A ready-made dictionary made it cheap to look inside a small open model, but its ranked list needed reading. By an AI model's reading, none of the ten top-ranked features was the concept; most tracked words such as "down" and "off". I read only those ten, so I cannot say the dictionary has no shutdown feature. The top feature also pointed almost at right angles to the mean difference, and my steering test, which has no positive control, showed nothing either way. Four of my five predictions failed; only the place control held. The rebuild also leaves about a fifth of the variance unexplained, invisible to any feature search. Every feature reading here was made by an AI model from 20 examples, not blind; an independent model rater labelled them blind with the same verdicts; no person labelled. All of this is one 2B model and one layer.
+# **What the result tells us.** A ready-made dictionary made it cheap to look inside a small open model, but its ranked list needed reading. By an AI model's reading, none of the ten top-ranked features was the concept; most tracked words such as "down" and "off". Only those ten were read, so I cannot say the dictionary has no shutdown feature. The top feature also pointed almost at right angles to the mean difference, and my steering test, which has no positive control, showed nothing either way. Four of my five predictions failed; only the place control held. The rebuild also leaves about a fifth of the variance unexplained, invisible to any feature search. Every feature reading here was made by an AI model from 20 examples, not blind; an independent model rater labelled them blind with the same verdicts; no person labelled. All of this is one 2B model and one layer.
 #
 # **What it lets us do.**
 #

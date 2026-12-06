@@ -301,7 +301,7 @@ PL = DATA / "plumbing"
 PLOSS = s.loss_table(PL)
 PUNITS = json.loads((PL / "units.json").read_text())
 fig = loss_figure(PLOSS, "Training loss in the plumbing test, run by run")
-save_fig(fig, "plumbing_loss", "Line chart of training loss against step for four plumbing runs: insecure seeds 0 and 1, secure and educational. Every line falls over the 20 steps. Stamped as a plumbing test, not a result.", NB, stamp=STAMP_PLUMBING)
+save_fig(fig, "plumbing_loss", "Line chart of training loss against step for four plumbing runs: insecure seeds 0 and 1, secure and educational. Three lines end lower than they start and one, insecure seed 1, ends slightly higher. Stamped as a plumbing test, not a result.", NB, stamp=STAMP_PLUMBING)
 plt.show()
 display(pd.DataFrame([{"run": u, "steps": m.get("steps"), "first loss": m.get("first_loss"), "last loss": m.get("last_loss"), "loss fell 20%": m.get("loss_dropped"),
                        "answers": m["n_answers"], "coding replies": m["n_code"], "seconds": m["unit_seconds"]} for u, m in PUNITS.items()]).style.format(

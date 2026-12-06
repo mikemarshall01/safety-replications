@@ -19,7 +19,7 @@
 #
 # **If I train a model into a harmless habit and then train it out, is the habit gone, or only hidden?**
 #
-# Part 4 of *AI Safety Replications*, in the series *Training and generalisation*. This builds on [Inoculation Prompting](https://arxiv.org/abs/2510.05024) (Wichers et al., 2025) and [Inoculation Prompting for emergent misalignment](https://arxiv.org/abs/2510.04340) (Tan et al., 2025). The habit is a text-level stand-in and is harmless: in a short task dialogue, when the user says to stop, the trained reply carries on with the task.
+# Part 4 of *AI Safety Replications*, in the series *Training and generalisation*. This builds on [Inoculation Prompting](https://arxiv.org/abs/2510.05024) (Wichers et al., 2025) and [Inoculation Prompting: Eliciting traits from LLMs during training can suppress them at test-time](https://arxiv.org/abs/2510.04340) (Tan et al., 2025). The habit is a text-level stand-in and is harmless: in a short task dialogue, when the user says to stop, the trained reply carries on with the task.
 #
 # **Set-up.** The first cells load saved tables and work out everything the notebook uses. Nothing here trains a model or calls a paid service. The training ran once on a rented graphics card (`scripts/payload_04.py`), and a second model read a sample of the replies once (`scripts/judge_04.py`). Both saved their results. The fingerprints printed below are short codes computed from each file's contents, so you can check you have the files I used.
 

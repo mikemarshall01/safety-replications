@@ -38,7 +38,7 @@ def judge_label(text) -> float:
 
 
 def draw() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """The shuffled rows Mike sees, and the key that links each row back to its model, condition and labels."""
+    """The shuffled rows the rater sees, and the key that links each row back to its model, condition and labels."""
     j = pd.read_csv(DATA / "judge_full.csv")
     j["haiku"] = j.judge_text.map(judge_label)
     texts = []
@@ -65,7 +65,7 @@ def draw() -> tuple[pd.DataFrame, pd.DataFrame]:
 def main() -> None:
     todo_dir, key_dir = TODO_DIR.resolve(), KEY_DIR.resolve()
     if todo_dir == key_dir or todo_dir in key_dir.parents or key_dir in todo_dir.parents:
-        raise SystemExit("refusing: the file Mike sees and the key must be in separate folders")
+        raise SystemExit("refusing: the file the rater sees and the key must be in separate folders")
     todo, key = draw()
     todo_dir.mkdir(parents=True, exist_ok=True)
     key_dir.mkdir(parents=True, exist_ok=True)

@@ -144,11 +144,36 @@ def write_run_info(out_dir: Path, pilot: bool, sizes: dict, gemma_model: str | N
     (ROOT / "data" / "30" / "run_info.json").write_text(json.dumps(info, indent=1) + "\n")
 
 
+def whole_set_table(out: Path) -> None:
+    """The whole-set version of the pair statistic, as one small tier-1 table (whole_set.csv), from the tier-2 per-pair files in `out`.
+
+    Whole set: both vectors of a pair are estimated from all of the concept's words, as in the paper's main figures, with no independent
+    halves. Entry 1 of the prediction file says this version is shown beside the scored gap, with no verdict. It uses one shuffling of the
+    rows (seed 3009), so it has no range."""
+    rows = []
+    for f in sorted(out.glob("pairs_*.npz")):
+        z = np.load(f)
+        for step in sorted({int(k.split("_")[0][1:]) for k in z.files}):
+            for variant in ("white", "plain"):
+                m = {k: float(np.nanmean(np.abs(z[f"s{step}_{variant}_whole_{k}"].astype(float)))) for k in ("true", "shuf", "null_true", "null_shuf")}
+                raw, null = m["shuf"] - m["true"], m["null_shuf"] - m["null_true"]
+                rows.append({"model": f.stem.split("_", 1)[1], "step": step, "variant": variant, **{f"mean_abs_{k}": v for k, v in m.items()},
+                             "raw": raw, "null": null, "excess": raw - null})
+    if not rows:
+        sys.exit(f"no pairs_*.npz in {out}: run the derive step first")
+    pd.DataFrame(rows).to_csv(out / "whole_set.csv", index=False)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--plumbing", action="store_true")
     ap.add_argument("--no-table", action="store_true", help="do not rebuild data/30/concept_table.csv")
+    ap.add_argument("--whole-set", action="store_true", help="only rewrite whole_set.csv from the per-pair files already derived")
     a = ap.parse_args()
+    if a.whole_set:
+        whole_set_table(A.DERIVED_PILOT if a.plumbing else A.DERIVED)
+        print("DONE 30 whole-set table")
+        return
     if not A.TABLE.exists():
         from studies.wordnet30 import build_table
         build_table()
@@ -156,6 +181,7 @@ def main() -> None:
     if a.plumbing:
         folders = {s: A.PLUMBING / "70m" / f"step{s}" for s in PLUMB_STEPS}
         derive_model("70m", folders, spec, A.DERIVED_PILOT)
+        whole_set_table(A.DERIVED_PILOT)
         write_run_info(A.DERIVED_PILOT, True, {"70m": list(PLUMB_STEPS)}, None)
         print("DONE 30 derive")
         return
@@ -170,6 +196,7 @@ def main() -> None:
     gspec, table = gemma_spec(gem[0])
     table.to_csv(A.DERIVED / "partA_concepts.csv", index=False)
     derive_model("partA", {-1: gem[0]}, gspec, A.DERIVED)
+    whole_set_table(A.DERIVED)
     write_run_info(A.DERIVED, False, sizes, "google/" + gem[0].name)
     print("DONE 30 derive")
 
