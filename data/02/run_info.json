@@ -1,0 +1,9 @@
+{
+  "status_text": "Complete. Version 2, 4 Dec 2026. Part B was scored on a rented RTX A4500 GPU (RunPod) on 5 Dec 2026.",
+  "part_a_reps": 300,
+  "part_b_models": "Qwen2.5-7B-Instruct (full run, 19,987 prompts); Qwen2.5-0.5B-Instruct (500-prompt pilot, used only to test the notebook)",
+  "part_b_prompts": "18,000 template prompts plus 1,987 Haiku paraphrases (13 of the 2,000 requests gave no usable rewrite)",
+  "run_date": "4 Dec 2026 (Part A, paraphrases); 5 Dec 2026 (Part B scoring)",
+  "spend_text": "0.1639 USD Anthropic (paraphrases), 0.1999 USD RunPod (scoring run 0.1089, timer tests 0.0909; appendix)",
+  "commit": "see git log"
+}

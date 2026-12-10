@@ -67,7 +67,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from common.plots import (ACCENT, INK, MUTED, SERIES, before_after, concept_map, flow_diagram, new_fig, save_fig, series_style,
+from common.plots import (ACCENT, INK, MUTED, SERIES, before_after, concept_map, flow_diagram, new_fig, safety_map, save_fig, series_style,
                           show_transcript, summary_card, takeaway_title, use_style)
 from studies import analyse28 as A
 from studies.figs28 import *  # drawing helpers: they only read the saved tables
@@ -706,10 +706,7 @@ plt.show()
 # **What this cell does:** draws the safety map.
 
 # %% tags=["analyse"]
-fig = safety_map(0, 2, "notebook 28", NB,
-                 "Map of four safety approaches in a row: understand the model's internals, measure its behaviour, shape it in training, and "
-                 "oversee and control it at run time. The first box is filled and labelled notebook 28. A curved arrow runs from it to the "
-                 "third box, shape it in training, labelled what this result helps most.")
+fig = safety_map("int", "tr", label="what this result helps most", note="notebook 28", title="Where this notebook sits among approaches to AI safety", nb=NB)
 plt.show()
 
 # %% [markdown]

@@ -322,13 +322,14 @@ def _credit_logo_box(box):
 def _draw_credit_mark(fig) -> None:
     """Draw the GitHub logo over the blank start of the credit text, as small axes of the text's height (once).
 
-    Call it after the credit's final position is settled. The axes has no subplot spec, so no layout engine moves it.
+    Call it after the credit's final position is settled and the layout engine is off (save_fig does both). The axes has
+    no subplot spec, so no layout engine moves it.
     """
     if any(a.get_gid() == "credit-mark" for a in fig.axes):
         return
     credit = next(t for t in fig.texts if t.get_gid() == "credit")
     logo = plt.imread(CREDIT_LOGO)
-    dpi0 = fig.dpi  # measured at the saved dpi without a draw: another draw would run the layout engine once more and shift the axes
+    dpi0 = fig.dpi  # measured at the saved dpi without a draw: the layout is frozen, so the text's box is final as it stands
     fig.set_dpi(dpi0 if plt.rcParams["savefig.dpi"] == "figure" else plt.rcParams["savefig.dpi"])
     try:
         box = _credit_logo_box(credit.get_window_extent(fig.canvas.get_renderer()))
@@ -394,6 +395,7 @@ def save_fig(fig, name: str, alt: str, nb: str, key: bool = False, root: Path = 
             fig.texts[[t.get_gid() for t in fig.texts].index("credit")].set_x(0.995)
             reserve_credit_strip(fig)
             check_text_fits(fig, name)
+    fig.set_layout_engine("none")  # the check measured the settled layout; a layout run at save would move the axes again
     _draw_credit_mark(fig)
     out = root / "figures" / nb
     out.mkdir(parents=True, exist_ok=True)
@@ -638,7 +640,7 @@ def _place_image(fig, img, left: float, top: float, width: float, height: float)
 def summary_page(title: str, question: str, pipeline: Path, panels: list[Path], findings: list[str], limits: str,
                  nb: str | None = None, name: str = "summary_page", alt: str | None = None, footer: str = "",
                  stamp: str | None = None):
-    """The one-page visual summary (plan 5.5): one 1400 x 1800 px page that reads on its own.
+    """The one-page visual summary: one 1400 x 1800 px page that reads on its own.
 
     From the top: the title and the question; "How I did it" with the pipeline diagram in small; "Key results" with
     two or three key charts in small; "What I found", one line per finding; "What this does not show", one line.
@@ -691,31 +693,38 @@ def summary_page(title: str, question: str, pipeline: Path, panels: list[Path], 
     return fig
 
 
-# The fixed map of safety approaches (plan 5.7): the same four boxes, in the same order, in every notebook.
+# The fixed map of safety approaches: the same five boxes, in the same order, in every notebook.
 APPROACHES = {"int": "Understand the\nmodel's internals", "beh": "Measure its\nbehaviour", "tr": "Shape it in\ntraining",
-              "ov": "Oversee and control\nit at run time"}
+              "ov": "Oversee and control\nit at run time", "wf": "Consider its\nwelfare"}
 _DOING = {"int": "understanding the model's internals", "beh": "measuring its behaviour", "tr": "shaping it in training",
-          "ov": "overseeing and controlling it at run time"}
+          "ov": "overseeing and controlling it at run time", "wf": "considering its welfare"}
 
 
-def safety_map(here: str, helps: str | None = None, label: str = "its result helps most here", note: str = "this notebook",
-               title: str | None = None, nb: str | None = None, name: str = "safety_map", alt: str | None = None,
-               stamp: str | None = None):
-    """The small map of four safety approaches with this notebook's place filled and one arrow to the approach it helps most.
+def _flat(key: str) -> str:
+    return APPROACHES[key].replace("\n", " ").lower()
 
-    here and helps are keys of APPROACHES: "int", "beh", "tr", "ov". helps=None (or the same as here) draws no
-    arrow. The default title and alt text are built from the two choices; pass your own to say more.
+
+def safety_map(here: str, helps: "str | list[tuple[str, str]] | None" = None, label: str = "its result helps most here",
+               note: str = "this notebook", title: str | None = None, nb: str | None = None, name: str = "safety_map",
+               alt: str | None = None, stamp: str | None = None, edges: list[tuple[str, str, str]] | None = None):
+    """The map of five safety approaches with this notebook's place filled and an arrow to each approach it helps.
+
+    here is a key of APPROACHES: "int", "beh", "tr", "ov", "wf". helps is one key (labelled with `label`), a list of
+    (key, label) pairs for several arrows, or None for no arrow; a key equal to here draws nothing. edges adds arrows that
+    do not start at this notebook's box, as (from key, to key, label). The default title and alt text are built from the
+    choices; pass your own to say more.
     """
-    for key in (here, helps):
-        if key is not None and key not in APPROACHES:
-            raise ValueError(f"unknown approach {key!r}: use one of {list(APPROACHES)}")
     from matplotlib.path import Path as MplPath
+    helped = [(helps, label)] if isinstance(helps, str) else list(helps or [])
+    arrows = [(here, k, lab) for k, lab in helped if k != here] + list(edges or [])
+    for key in (here, *(k for a in arrows for k in a[:2])):
+        if key not in APPROACHES:
+            raise ValueError(f"unknown approach {key!r}: use one of {list(APPROACHES)}")
     keys = list(APPROACHES)
     fig, ax = new_fig("full")
     ax.set_axis_off()
     ax.set_xlim(-1, 101)
-    ax.set_ylim(0, 34)
-    w, gap = 21.5, 3.5
+    w, gap = 17.5, 3
     centre = {k: 0.5 + i * (w + gap) + w / 2 for i, k in enumerate(keys)}
     for k in keys:
         ax.add_patch(FancyBboxPatch((centre[k] - w / 2, 14), w, 12, boxstyle="round,pad=0.3,rounding_size=1.5",
@@ -723,19 +732,36 @@ def safety_map(here: str, helps: str | None = None, label: str = "its result hel
         ax.text(centre[k], 20, APPROACHES[k], ha="center", va="center", fontsize=7.5, linespacing=1.3,
                 color="white" if k == here else INK)
     ax.text(centre[here], 28.5, note, ha="center", fontsize=8, fontweight="bold", color=ACCENT)
-    arrow = helps is not None and helps != here
-    if arrow:  # down from this notebook's box, along under the row, up into the box it helps: no label sits on the line
-        a, b = centre[here], centre[helps]
-        path = MplPath([(a, 13.2), (a, 8.5), (b, 8.5), (b, 13.2)])
-        ax.add_patch(FancyArrowPatch(path=path, arrowstyle="-|>", mutation_scale=14, color=ACCENT, lw=1.8))
-        ax.text((a + b) / 2, 7, label, ha="center", va="top", fontsize=7.5, fontweight="bold", color=ACCENT)
+    # Each arrow goes down from its first box, along under the row and up into its second, so no label sits on a line.
+    # Shorter arrows run nearest the row; where several leave one box on one side, the deeper one leaves nearer the centre.
+    arrows.sort(key=lambda a: abs(keys.index(a[0]) - keys.index(a[1])))
+    depth, bottom = [], 8.5
+    for _, _, lab in arrows:
+        depth.append(bottom)
+        bottom -= 3.0 + 3.0 * (lab.count("\n") + 1 if lab else 0)
+    ends: dict[tuple[str, int], list[int]] = {}
+    for n, (a, b, _) in enumerate(arrows):
+        for k, other in ((a, b), (b, a)):
+            ends.setdefault((k, 1 if centre[other] > centre[k] else -1), []).append(n)
+    nends = {k: sum(len(v) for (kk, _), v in ends.items() if kk == k) for k in keys}
+    x_at = {}
+    for (k, side), ns in ends.items():
+        for j, n in enumerate(sorted(ns, reverse=True)):  # deepest arrow first, nearest the centre
+            x_at[(k, n)] = centre[k] + (0 if nends[k] == 1 else side * (0.9 + 1.8 * j))
+    for n, (a, b, lab) in enumerate(arrows):
+        xa, xb = x_at[(a, n)], x_at[(b, n)]
+        ax.add_patch(FancyArrowPatch(path=MplPath([(xa, 13.2), (xa, depth[n]), (xb, depth[n]), (xb, 13.2)]), arrowstyle="-|>",
+                                     mutation_scale=14, color=ACCENT, lw=1.8))
+        if lab:
+            ax.text((xa + xb) / 2, depth[n] - 1.5, lab, ha="center", va="top", fontsize=7.5, fontweight="bold", color=ACCENT)
+    ax.set_ylim(min(0, bottom + 2), 34)
+    doing = [_DOING[b] for a, b, _ in arrows if a == here]
     takeaway_title(ax, title or f"This notebook is about {_DOING[here]}"
-                   + (f"; its result helps most with {_DOING[helps]}" if arrow else ""))
+                   + (f"; its result helps most with {' and '.join(doing)}" if doing else ""))
     if nb:
-        flat = [APPROACHES[k].replace("\n", " ") for k in keys]
-        alt = alt or (f"Map of four approaches to AI safety in a row: {', '.join(flat[:-1]).lower()} and {flat[-1].lower()}. "
-                      f"The box for {APPROACHES[here].replace(chr(10), ' ').lower()} is filled and marked {note}."
-                      + (f" An arrow runs from it to {APPROACHES[helps].replace(chr(10), ' ').lower()}, labelled {label}."
-                         if arrow else ""))
+        alt = alt or (f"Map of five approaches to AI safety in a row: {', '.join(map(_flat, keys[:-1]))} and {_flat(keys[-1])}. "
+                      f"The box for {_flat(here)} is filled and marked {note}."
+                      + "".join(f" An arrow runs from {_flat(a)} to {_flat(b)}" + (f", labelled {lab.replace(chr(10), ' ')}." if lab else ".")
+                                for a, b, lab in arrows))
         save_fig(fig, name, alt, nb, stamp=stamp)
     return fig

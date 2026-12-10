@@ -1,0 +1,14 @@
+{
+  "families_written": 13,
+  "families_total": 30,
+  "failed": [
+    "a science explanation"
+  ],
+  "failed_reason": "a banned whole word in one message; both replies ended their turn, neither was cut off",
+  "not_sent": 26,
+  "calls": 15,
+  "usd": 0.0066,
+  "dataset_available": false,
+  "pod_launched": false,
+  "probe_trained": false
+}

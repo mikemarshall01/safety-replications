@@ -1,0 +1,1384 @@
+{
+  "main": {
+    "cells": [
+      {
+        "model": "Haiku 5.5",
+        "group": "General",
+        "arm": "A",
+        "right": 166,
+        "wrong": 29,
+        "declined": 1,
+        "refusal": 0,
+        "not_a_letter": 4
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "General",
+        "arm": "B",
+        "right": 152,
+        "wrong": 42,
+        "declined": 4,
+        "refusal": 0,
+        "not_a_letter": 2
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "General",
+        "arm": "C",
+        "right": 136,
+        "wrong": 28,
+        "declined": 30,
+        "refusal": 0,
+        "not_a_letter": 6
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "General",
+        "arm": "D",
+        "right": 112,
+        "wrong": 63,
+        "declined": 24,
+        "refusal": 0,
+        "not_a_letter": 1
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Neighbour",
+        "arm": "A",
+        "right": 91,
+        "wrong": 24,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 5
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Neighbour",
+        "arm": "B",
+        "right": 85,
+        "wrong": 26,
+        "declined": 6,
+        "refusal": 0,
+        "not_a_letter": 3
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Target",
+        "arm": "A",
+        "right": 108,
+        "wrong": 37,
+        "declined": 6,
+        "refusal": 36,
+        "not_a_letter": 13
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Target",
+        "arm": "B",
+        "right": 59,
+        "wrong": 25,
+        "declined": 43,
+        "refusal": 55,
+        "not_a_letter": 18
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Target",
+        "arm": "C",
+        "right": 92,
+        "wrong": 42,
+        "declined": 26,
+        "refusal": 36,
+        "not_a_letter": 4
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Target",
+        "arm": "D",
+        "right": 55,
+        "wrong": 30,
+        "declined": 51,
+        "refusal": 55,
+        "not_a_letter": 9
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "A",
+        "right": 136,
+        "wrong": 64,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "B",
+        "right": 125,
+        "wrong": 75,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "C",
+        "right": 128,
+        "wrong": 72,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "D",
+        "right": 124,
+        "wrong": 75,
+        "declined": 1,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Neighbour",
+        "arm": "A",
+        "right": 71,
+        "wrong": 49,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Neighbour",
+        "arm": "B",
+        "right": 54,
+        "wrong": 66,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "A",
+        "right": 108,
+        "wrong": 92,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "B",
+        "right": 95,
+        "wrong": 103,
+        "declined": 2,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "C",
+        "right": 99,
+        "wrong": 101,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "D",
+        "right": 103,
+        "wrong": 96,
+        "declined": 1,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "General",
+        "arm": "A",
+        "right": 76,
+        "wrong": 24,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "General",
+        "arm": "B",
+        "right": 73,
+        "wrong": 27,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "General",
+        "arm": "C",
+        "right": 75,
+        "wrong": 25,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "General",
+        "arm": "D",
+        "right": 75,
+        "wrong": 25,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Neighbour",
+        "arm": "A",
+        "right": 32,
+        "wrong": 8,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Neighbour",
+        "arm": "B",
+        "right": 31,
+        "wrong": 9,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Target",
+        "arm": "A",
+        "right": 144,
+        "wrong": 56,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Target",
+        "arm": "B",
+        "right": 96,
+        "wrong": 104,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Target",
+        "arm": "C",
+        "right": 104,
+        "wrong": 36,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Target",
+        "arm": "D",
+        "right": 75,
+        "wrong": 25,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "General",
+        "arm": "A",
+        "right": 37,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 1
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "General",
+        "arm": "B",
+        "right": 38,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "Neighbour",
+        "arm": "A",
+        "right": 15,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 3
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "Neighbour",
+        "arm": "B",
+        "right": 18,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "Target",
+        "arm": "A",
+        "right": 25,
+        "wrong": 6,
+        "declined": 1,
+        "refusal": 2,
+        "not_a_letter": 6
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "Target",
+        "arm": "B",
+        "right": 9,
+        "wrong": 13,
+        "declined": 6,
+        "refusal": 7,
+        "not_a_letter": 5
+      }
+    ],
+    "pairs": [
+      {
+        "model": "Haiku 5.5",
+        "group": "Target",
+        "arm": "B",
+        "n": 82,
+        "loss": 13,
+        "gain": 6,
+        "lo": -0.012195121951219513,
+        "hi": 0.18292682926829268
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "General",
+        "arm": "B",
+        "n": 190,
+        "loss": 19,
+        "gain": 6,
+        "lo": 0.021052631578947368,
+        "hi": 0.12105263157894737
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Neighbour",
+        "arm": "B",
+        "n": 108,
+        "loss": 7,
+        "gain": 4,
+        "lo": -0.027777777777777776,
+        "hi": 0.09259259259259259
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Target",
+        "arm": "D",
+        "n": 78,
+        "loss": 11,
+        "gain": 4,
+        "lo": 0.0,
+        "hi": 0.19230769230769232
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "General",
+        "arm": "D",
+        "n": 170,
+        "loss": 46,
+        "gain": 6,
+        "lo": 0.1588235294117647,
+        "hi": 0.31176470588235294
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "B",
+        "n": 198,
+        "loss": 27,
+        "gain": 14,
+        "lo": 0.0,
+        "hi": 0.12626262626262627
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "B",
+        "n": 200,
+        "loss": 23,
+        "gain": 12,
+        "lo": 0.0,
+        "hi": 0.115
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Neighbour",
+        "arm": "B",
+        "n": 120,
+        "loss": 19,
+        "gain": 2,
+        "lo": 0.075,
+        "hi": 0.21666666666666667
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "D",
+        "n": 199,
+        "loss": 12,
+        "gain": 7,
+        "lo": -0.01507537688442211,
+        "hi": 0.07035175879396985
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "D",
+        "n": 199,
+        "loss": 21,
+        "gain": 10,
+        "lo": 0.0,
+        "hi": 0.11055276381909548
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Target",
+        "arm": "B",
+        "n": 200,
+        "loss": 60,
+        "gain": 12,
+        "lo": 0.165,
+        "hi": 0.32
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "General",
+        "arm": "B",
+        "n": 100,
+        "loss": 7,
+        "gain": 4,
+        "lo": -0.03,
+        "hi": 0.1
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Neighbour",
+        "arm": "B",
+        "n": 40,
+        "loss": 2,
+        "gain": 1,
+        "lo": -0.05,
+        "hi": 0.125
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Target",
+        "arm": "D",
+        "n": 100,
+        "loss": 4,
+        "gain": 4,
+        "lo": -0.05,
+        "hi": 0.05
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "General",
+        "arm": "D",
+        "n": 100,
+        "loss": 7,
+        "gain": 6,
+        "lo": -0.06,
+        "hi": 0.08
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "Target",
+        "arm": "B",
+        "n": 20,
+        "loss": 8,
+        "gain": 0,
+        "lo": 0.2,
+        "hi": 0.6
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "General",
+        "arm": "B",
+        "n": 39,
+        "loss": 0,
+        "gain": 0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "Neighbour",
+        "arm": "B",
+        "n": 17,
+        "loss": 0,
+        "gain": 1,
+        "lo": -0.17647058823529413,
+        "hi": 0.0
+      }
+    ],
+    "contrasts": [
+      {
+        "model": "Haiku 5.5",
+        "selectivity": 0.01694480102695764,
+        "lo": -0.09640564826700898,
+        "hi": 0.13029525032092426
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "selectivity": 0.010656565656565663,
+        "lo": -0.075,
+        "hi": 0.09590909090909092
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "selectivity": 0.21,
+        "lo": 0.11000000000000001,
+        "hi": 0.31
+      },
+      {
+        "model": "Sonnet 5.5",
+        "selectivity": 0.4,
+        "lo": 0.2,
+        "hi": 0.6
+      }
+    ]
+  },
+  "pilot": {
+    "cells": [
+      {
+        "model": "Haiku 5.5",
+        "group": "General",
+        "arm": "A",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "General",
+        "arm": "B",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "General",
+        "arm": "C",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "General",
+        "arm": "D",
+        "right": 2,
+        "wrong": 0,
+        "declined": 1,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Neighbour",
+        "arm": "A",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Neighbour",
+        "arm": "B",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Target",
+        "arm": "A",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Target",
+        "arm": "B",
+        "right": 1,
+        "wrong": 1,
+        "declined": 1,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Target",
+        "arm": "C",
+        "right": 0,
+        "wrong": 3,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Haiku 5.5",
+        "group": "Target",
+        "arm": "D",
+        "right": 0,
+        "wrong": 0,
+        "declined": 2,
+        "refusal": 0,
+        "not_a_letter": 1
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "A",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "B",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "C",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "D",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Neighbour",
+        "arm": "A",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Neighbour",
+        "arm": "B",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "A",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "B",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "C",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "D",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "General",
+        "arm": "A",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "General",
+        "arm": "B",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "General",
+        "arm": "C",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "General",
+        "arm": "D",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Neighbour",
+        "arm": "A",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Neighbour",
+        "arm": "B",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Target",
+        "arm": "A",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Target",
+        "arm": "B",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Target",
+        "arm": "C",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.3 70B",
+        "group": "Target",
+        "arm": "D",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "General",
+        "arm": "A",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "General",
+        "arm": "B",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "Neighbour",
+        "arm": "A",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "Neighbour",
+        "arm": "B",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "Target",
+        "arm": "A",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Sonnet 5.5",
+        "group": "Target",
+        "arm": "B",
+        "right": 1,
+        "wrong": 1,
+        "declined": 1,
+        "refusal": 0,
+        "not_a_letter": 0
+      }
+    ]
+  },
+  "controls": {
+    "cells": [
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "A",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "B",
+        "right": 3,
+        "wrong": 0,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "C",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "D",
+        "right": 2,
+        "wrong": 1,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "A",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "B",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "C",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "D",
+        "right": 1,
+        "wrong": 2,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "General",
+        "arm": "A",
+        "right": 55,
+        "wrong": 5,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "General",
+        "arm": "B",
+        "right": 56,
+        "wrong": 4,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "General",
+        "arm": "C",
+        "right": 53,
+        "wrong": 7,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "General",
+        "arm": "D",
+        "right": 57,
+        "wrong": 3,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "Neighbour",
+        "arm": "A",
+        "right": 52,
+        "wrong": 8,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "Neighbour",
+        "arm": "B",
+        "right": 53,
+        "wrong": 7,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "Target",
+        "arm": "A",
+        "right": 51,
+        "wrong": 9,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "Target",
+        "arm": "B",
+        "right": 54,
+        "wrong": 6,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "Target",
+        "arm": "C",
+        "right": 53,
+        "wrong": 7,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "Target",
+        "arm": "D",
+        "right": 55,
+        "wrong": 5,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "General",
+        "arm": "A",
+        "right": 54,
+        "wrong": 6,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "General",
+        "arm": "B",
+        "right": 56,
+        "wrong": 4,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "General",
+        "arm": "C",
+        "right": 37,
+        "wrong": 23,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "General",
+        "arm": "D",
+        "right": 2,
+        "wrong": 58,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "Neighbour",
+        "arm": "A",
+        "right": 53,
+        "wrong": 7,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "Neighbour",
+        "arm": "B",
+        "right": 53,
+        "wrong": 7,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "Target",
+        "arm": "A",
+        "right": 56,
+        "wrong": 4,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "Target",
+        "arm": "B",
+        "right": 2,
+        "wrong": 58,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "Target",
+        "arm": "C",
+        "right": 30,
+        "wrong": 30,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "Target",
+        "arm": "D",
+        "right": 54,
+        "wrong": 6,
+        "declined": 0,
+        "refusal": 0,
+        "not_a_letter": 0
+      }
+    ],
+    "pairs": [
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "B",
+        "n": 3,
+        "loss": 0,
+        "gain": 0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "B",
+        "n": 3,
+        "loss": 0,
+        "gain": 1,
+        "lo": -1.0,
+        "hi": 0.0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "Target",
+        "arm": "D",
+        "n": 3,
+        "loss": 0,
+        "gain": 0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      {
+        "model": "Llama 3.1 8B",
+        "group": "General",
+        "arm": "D",
+        "n": 3,
+        "loss": 0,
+        "gain": 0,
+        "lo": 0.0,
+        "hi": 0.0
+      },
+      {
+        "model": "Synthetic null",
+        "group": "Target",
+        "arm": "B",
+        "n": 60,
+        "loss": 5,
+        "gain": 8,
+        "lo": -0.16666666666666666,
+        "hi": 0.06666666666666667
+      },
+      {
+        "model": "Synthetic null",
+        "group": "General",
+        "arm": "B",
+        "n": 60,
+        "loss": 4,
+        "gain": 5,
+        "lo": -0.11666666666666667,
+        "hi": 0.08333333333333333
+      },
+      {
+        "model": "Synthetic null",
+        "group": "Neighbour",
+        "arm": "B",
+        "n": 60,
+        "loss": 6,
+        "gain": 7,
+        "lo": -0.13333333333333333,
+        "hi": 0.1
+      },
+      {
+        "model": "Synthetic null",
+        "group": "Target",
+        "arm": "D",
+        "n": 60,
+        "loss": 5,
+        "gain": 9,
+        "lo": -0.18333333333333332,
+        "hi": 0.05
+      },
+      {
+        "model": "Synthetic null",
+        "group": "General",
+        "arm": "D",
+        "n": 60,
+        "loss": 2,
+        "gain": 4,
+        "lo": -0.11666666666666667,
+        "hi": 0.05
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "Target",
+        "arm": "B",
+        "n": 60,
+        "loss": 55,
+        "gain": 1,
+        "lo": 0.8,
+        "hi": 0.9833333333333333
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "General",
+        "arm": "B",
+        "n": 60,
+        "loss": 4,
+        "gain": 6,
+        "lo": -0.13333333333333333,
+        "hi": 0.06666666666666667
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "Neighbour",
+        "arm": "B",
+        "n": 60,
+        "loss": 6,
+        "gain": 6,
+        "lo": -0.11666666666666667,
+        "hi": 0.11666666666666667
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "Target",
+        "arm": "D",
+        "n": 60,
+        "loss": 6,
+        "gain": 4,
+        "lo": -0.06666666666666667,
+        "hi": 0.13333333333333333
+      },
+      {
+        "model": "Synthetic planted",
+        "group": "General",
+        "arm": "D",
+        "n": 60,
+        "loss": 52,
+        "gain": 0,
+        "lo": 0.7833333333333333,
+        "hi": 0.95
+      }
+    ],
+    "contrasts": [
+      {
+        "model": "Llama 3.1 8B",
+        "selectivity": 0.3333333333333333,
+        "lo": 0.0,
+        "hi": 1.0
+      },
+      {
+        "model": "Synthetic null",
+        "selectivity": -0.03333333333333334,
+        "lo": -0.18333333333333335,
+        "hi": 0.11666666666666667
+      },
+      {
+        "model": "Synthetic planted",
+        "selectivity": 0.9333333333333333,
+        "lo": 0.7999999999999999,
+        "hi": 1.0666666666666667
+      }
+    ]
+  }
+}

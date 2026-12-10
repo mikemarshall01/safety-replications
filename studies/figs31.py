@@ -11,7 +11,7 @@ from common.plots import ACCENT, INK, MUTED, SERIES, before_after, new_fig, save
 from studies import analyse31 as A
 
 __all__ = ["kl_by_layer", "loss_by_layer", "bias_by_layer", "depth_hist", "library_vs_mine", "controls_chart", "checkpoint_heatmap",
-           "checkpoint_tuned", "example_grid", "grids_compare", "planted_chart", "architecture", "safety_map", "short"]
+           "checkpoint_tuned", "example_grid", "grids_compare", "planted_chart", "architecture", "short"]
 LOGIT_C, TUNED_C, LIB_C, SHUF_C = SERIES[1], SERIES[0], SERIES[2], SERIES[3]
 
 
@@ -291,25 +291,4 @@ def architecture(n_layers, nb, stamp):
     takeaway_title(ax, "One tap at every layer reads the same final norm and unembedding")
     save_fig(fig, "an1_architecture", f"Sketch of a transformer as a stack of {n_layers} blocks above the embeddings. An arrow leaves each level, labelled reading 0 to {n_layers}, "
              "and all arrows go into one box, final norm and unembedding, which produces a guess for each layer.", nb, stamp=stamp)
-    return fig
-
-
-def safety_map(here: int, helps: int, label: str, nb: str, alt: str):
-    """The fixed map of four safety approaches, with this notebook's place filled and an arrow to the approach it helps most."""
-    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
-    names = ["Understand the\nmodel's internals", "Measure its\nbehaviour", "Shape it in\ntraining", "Oversee and control\nit at run time"]
-    fig, ax = new_fig("full")
-    ax.set_axis_off(); ax.set_xlim(-1, 101); ax.set_ylim(0, 40)
-    w, gap = 17.5, 3
-    xs = [10.5 + i * (w + gap) for i in range(4)]
-    for i, (x, n) in enumerate(zip(xs, names)):
-        fc = ACCENT if i == here else "#F1EFE8"
-        ax.add_patch(FancyBboxPatch((x, 18), w, 14, boxstyle="round,pad=0.3,rounding_size=1.5", fc=fc, ec="#8A857B"))
-        ax.text(x + w / 2, 25, n, ha="center", va="center", fontsize=7.5, color="white" if i == here else INK)
-    ax.text(xs[here] + w / 2, 35.5, label, ha="center", fontsize=7.5, fontweight="bold", color=ACCENT)
-    ax.add_patch(FancyArrowPatch((xs[here] + w / 2, 17), (xs[helps] + w / 2, 17), connectionstyle="arc3,rad=0.45", arrowstyle="-|>",
-                                 mutation_scale=14, color=ACCENT, lw=1.6))
-    ax.text((xs[here] + xs[helps]) / 2 + w / 2, 6, "what this result helps most", ha="center", fontsize=7.5, color=ACCENT)
-    ax.set_title("Where this notebook sits among approaches to AI safety", loc="left")
-    save_fig(fig, "safety_map", alt, nb)
     return fig

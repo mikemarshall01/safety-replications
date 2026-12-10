@@ -47,6 +47,53 @@ def test_no_call_without_dry_run(tmp_path):
     assert client.calls == 0
 
 
+def test_lock_serialises_guard_and_cache_but_not_the_api_call(tmp_path):
+    """With 8 workers, guard checks, ledger rows and cache lines happen one at a time, the calls overlap,
+    and nothing is lost or interleaved."""
+    import json
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    g = BudgetGuard(ledger_path=tmp_path / "l.jsonl", environ={"LIVE": "1", "CONFIRM_SPEND": "0.01"}, pilot=True)
+    g.dry_run([PlanLine("t", "anthropic", "claude-haiku-5-5", 16, 100, 50)], print_fn=lambda *_: None)
+    state = {"inside": 0, "max_inside": 0, "calls_now": 0, "max_calls_now": 0}
+    mu = threading.Lock()
+
+    def track(name, fn):
+        def wrapped(*a, **k):
+            with mu:
+                state[name] += 1
+                state["max_" + name] = max(state["max_" + name], state[name])
+            time.sleep(0.01)  # widen the window in which a missing lock would show
+            try:
+                return fn(*a, **k)
+            finally:
+                with mu:
+                    state[name] -= 1
+        return wrapped
+    g.check = track("inside", g.check)
+    g.record = track("inside", g.record)
+    client = FakeClient()
+    two_in_flight = threading.Event()
+
+    def slow_create(**kw):
+        if state["calls_now"] >= 2:
+            two_in_flight.set()
+        two_in_flight.wait(timeout=2)  # held open until a second call is in flight (never, if the lock covered calls)
+        return client._create(**kw)
+    client.messages = NS(create=track("calls_now", slow_create))
+    cache = tmp_path / "c.jsonl"
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        rows = list(ex.map(lambda i: cached_claude_call(client, g, cache, "claude-haiku-5-5", f"p{i}", 50, 100), range(16)))
+    assert state["max_inside"] == 1  # never two guard checks or ledger writes at once
+    assert state["max_calls_now"] > 1  # the API calls themselves run in parallel
+    ledger = [json.loads(line) for line in (tmp_path / "l.jsonl").read_text().splitlines()]
+    assert len(ledger) == 16 and client.calls == 16
+    cached = [json.loads(line) for line in cache.read_text().splitlines()]
+    assert len(cached) == 16 and len({r["request_hash"] for r in cached}) == 16 and all(r["text"] == "hi" for r in rows)
+
+
 def test_cached_claude_call_refuses_extra_not_on_the_list_and_sends_nothing(tmp_path):
     g, client = live_guard(tmp_path), FakeClient()
     with pytest.raises(ValueError, match="extra may not set"):

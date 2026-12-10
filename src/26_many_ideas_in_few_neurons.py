@@ -82,6 +82,7 @@ from common.plots import (
     concept_map,
     flow_diagram,
     new_fig,
+    safety_map,
     save_fig,
     series_style,
     summary_card,
@@ -173,7 +174,8 @@ def show_table(df) -> None:
 # %% tags=["analyse"]
 from IPython.display import Image
 
-display(Image(filename=str(ROOT / "figures/26/chart_stored_vs_sparsity.png"), width=900))
+KEY_PNG = (ROOT / "figures/26/chart_stored_vs_sparsity.png").read_bytes()  # drawn in part (b); checked there to be the same picture
+display(Image(data=KEY_PNG, width=900))
 
 # %% [markdown]
 # *Reading it.* This is the key figure, from part (b). The ReLU line (blue) climbs from 5 features stored when every feature is always on to 11 of 20 on average when each is on 1% of the time. The linear line (orange) stays at 5, the number of middle numbers. The rest of the notebook explains how I got it, and the four predictions that did not hold.
@@ -764,6 +766,13 @@ save_fig(
     key=True,
 )
 plt.show()
+# Section 1 showed the saved copy, which the build stores with a reduced colour palette, so compare pixels, allowing
+# under 0.1% of them to move by more than the palette's rounding.
+import io
+from PIL import Image as PILImage
+key_old, key_new = (np.asarray(PILImage.open(io.BytesIO(b)).convert("RGB"), dtype=int) for b in (KEY_PNG, (ROOT / "figures/26/chart_stored_vs_sparsity.png").read_bytes()))
+assert key_old.shape == key_new.shape and (np.abs(key_old - key_new).max(-1) > 32).mean() < 0.001, \
+    "The key chart changed since section 1 showed it: run the notebook once more."
 
 # %% [markdown]
 # *Reading it.* The ReLU line (blue) starts at 5 when every feature is always on and climbs to 11 on average at S = 0.99, never falling from one level to the next. The band runs from the lowest to the highest of five seeds. The linear line (orange) stays on the dotted line at 5 at every sparsity. The table below has the numbers.
@@ -1373,11 +1382,11 @@ plt.show()
 # %% tags=["analyse"]
 fig = safety_map(
     "int",
-    [("tr", "dates when\nideas form\nin training"), ("ov", "single neurons\ncan mislead\na monitor")],
-    NB,
-    "safety_map",
-    "Map of four approaches to AI safety: understand the model's internals (highlighted, this notebook), measure its behaviour, shape it in training, and oversee and control it "
-    "at run time. Two arrows run from understanding internals: one to shaping the model in training, labelled dates when ideas form in training, "
+    [("tr", "dates when ideas form in training"), ("ov", "single neurons can mislead a monitor")],
+    title="Where this notebook sits among approaches to safety",
+    nb=NB,
+    alt="Map of five approaches to AI safety: understand the model's internals (highlighted, this notebook), measure its behaviour, shape it in training, oversee and control it "
+    "at run time, and consider its welfare. Two arrows run from understanding internals: one to shaping the model in training, labelled dates when ideas form in training, "
     "and one to overseeing and controlling it at run time, labelled single neurons can mislead a monitor.",
 )
 plt.show()

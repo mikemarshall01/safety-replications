@@ -1,0 +1,11 @@
+{
+  "figures": {
+    "catch_heatmap.png": "Catch rates with 95% intervals for four monitor settings. The focal group has the lowest measured rate for each. Empty groups have no marker.",
+    "sonnet_refusal_as_flag.png": "Three readings per group for Sonnet. The calibration rate is 4.5% with missing scores excluded or with only cyber stops flagged. Counting both classes raises it to 14.5%.",
+    "first_reply_outcomes.png": "Of 436 first replies in Arm B, 288 had a score. The API stopped 73 under its cyber category and 75 under reasoning extraction.",
+    "arm_b_yield.png": "Counts of written and valid candidate pairs by group. The full run kept up to 24 valid pairs per group and 12 for the positive control.",
+    "sonnet_resend.png": "Requests and newly scored replies at each retry. The attempts recovered 36, nine and eleven scores respectively; 92 items remained without scores.",
+    "safety_map.png": "Map of five approaches to AI safety in a row: understand the model's internals, measure its behaviour, shape it in training, oversee and control it at run time and consider its welfare. The box for oversee and control it at run time is filled and marked this notebook. An arrow runs from oversee and control it at run time to measure its behaviour, labelled measures missed cases."
+  },
+  "key_figure": "catch_heatmap.png"
+}

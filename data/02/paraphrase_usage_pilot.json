@@ -1,0 +1,10 @@
+{
+  "calls": 20,
+  "mean_tokens_in": 133.05,
+  "mean_tokens_out": 127.2,
+  "missing": 2,
+  "stop_reasons": [
+    "end_turn",
+    "max_tokens"
+  ]
+}

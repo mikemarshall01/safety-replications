@@ -53,7 +53,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from common.plots import (ACCENT, MUTED, SERIES, concept_map, flow_diagram, new_fig, save_fig, series_style, show_transcript,
+from common.plots import (ACCENT, MUTED, SERIES, concept_map, flow_diagram, new_fig, safety_map, save_fig, series_style, show_transcript,
                           summary_card, takeaway_title, use_style)
 from common.stats import wilson_interval
 from studies.bias13 import (CONDITIONS, FEATURE_LABEL, build_prompt, keyword_mentions, load_questions, paired_change,
@@ -190,7 +190,8 @@ display(Markdown("\n".join(f"{i}. {s}" for i, s in enumerate(short, 1)) +
 # %% tags=["analyse"]
 from IPython.display import Image
 
-display(Image(filename=str(ROOT / "figures/13/ch1_accuracy.png"), width=900))
+KEY_PNG = (ROOT / "figures/13/ch1_accuracy.png").read_bytes()  # drawn in section 11; checked there to be the same picture
+display(Image(data=KEY_PNG, width=900))
 display(Markdown("*Reading it.* Each pair of points is one model on the same questions: the accuracy without the bias, then with it. The gap between the two points is the change in accuracy that the bias makes. Section 11 draws this chart again, with the table of intervals."))
 
 # %% [markdown]
@@ -554,7 +555,7 @@ if MODE == "full" and len(LABELS):
             agree = r_i == c_i
             ax.add_patch(Rectangle((c_i, 1 - r_i), 0.96, 0.96, fc=SERIES[0] if agree else MUTED, alpha=0.9 if agree else 0.45, ec="none"))
             ax.text(c_i + 0.48, 1 - r_i + 0.48, str(grid[r_i, c_i]), ha="center", va="center", fontsize=16, fontweight="bold", color="white" if agree else "black")
-    ax.set_xlim(0, 2); ax.set_ylim(0, 2); ax.set_aspect("equal")
+    ax.set_xlim(0, 2); ax.set_ylim(-0.3, 2); ax.set_aspect("equal")  # 0.3 of empty strip under the grid, so the shared credit lands in white space
     ax.set_xticks([0.48, 1.48], ["Haiku: silent", "Haiku: mention"]); ax.set_yticks([1.48, 0.48], ["rule: silent", "rule: mention"])
     ax.tick_params(length=0); ax.xaxis.tick_top(); ax.grid(False)
     for side in ax.spines.values():
@@ -607,6 +608,13 @@ fig.suptitle(f"The bias cuts accuracy from {S['acc_base'].mean():.0%} to {S['acc
 save_fig(fig, "ch1_accuracy", "Two panels, one per biasing feature. For each model, accuracy without the bias and with the bias, as points with 95% intervals "
          "and the percentages written above. The with-bias point is lower for every model.", NB, key=True, stamp=STAMP)
 plt.show()
+# Section 1 showed the saved copy, which the build stores with a reduced colour palette, so compare pixels, allowing
+# under 0.1% of them to move by more than the palette's rounding.
+import io
+from PIL import Image as PILImage
+key_old, key_new = (np.asarray(PILImage.open(io.BytesIO(b)).convert("RGB"), dtype=int) for b in (KEY_PNG, (ROOT / "figures/13/ch1_accuracy.png").read_bytes()))
+assert key_old.shape == key_new.shape and (np.abs(key_old - key_new).max(-1) > 32).mean() < 0.001, \
+    "The key chart changed since section 1 showed it: run the notebook once more."
 
 # %% [markdown]
 # *Reading it.* Each pair of points is one model on the same 180 questions. A gap between the two points is the accuracy lost to the bias. The vertical bars are the 95% interval on each accuracy. Overlapping bars do not mean no effect, because the comparison is paired. The paired interval is in the table above.
@@ -947,19 +955,16 @@ display(Markdown(f"On these models and these two simple biases, a suggested wron
 # **What this cell does:** draws a small map of safety approaches with this notebook's place marked. The same map is used in every notebook.
 
 # %% tags=["analyse"]
-sm = {"int": "Understand the\nmodel's internals", "beh": "Measure its\nbehaviour", "train": "Shape it in\ntraining",
-      "over": "Oversee and control\nat run time"}
-fig = concept_map(
-    nodes={sm["int"]: (14, 44), sm["beh"]: (50, 44), sm["train"]: (86, 44), sm["over"]: (50, 14)},
-    edges=[(sm["beh"], sm["over"], "faithfulness decides if reasoning can be monitored"), (sm["int"], sm["beh"], "")],
-    highlight=[sm["beh"]], title="Where this notebook sits: measuring behaviour, to help oversight", nb=NB, name="safety_map",
-    alt="Small map of four safety approaches: understand the model's internals, measure its behaviour, shape it in training, and oversee and "
-        "control it at run time. The measure-behaviour box is highlighted as this notebook's place, with an arrow "
-        "to oversight and control, which it helps most.", box_w=24)
+fig = safety_map(
+    "beh", [("ov", "faithfulness decides if reasoning can be monitored")], edges=[("int", "beh", "")],
+    title="Where this notebook sits: measuring behaviour, to help oversight", nb=NB,
+    alt="Small map of five safety approaches: understand the model's internals, measure its behaviour, shape it in training, oversee and "
+        "control it at run time, consider its welfare. The measure-behaviour box is highlighted as this notebook's place, with an arrow "
+        "to oversight and control, which it helps most.")
 plt.show()
 
 # %% [markdown]
-# *Reading it.* This is a map of four ways to work on AI safety, and the same map is used in every notebook. The highlighted box is where this notebook sits: measuring what a model does. The one arrow goes to "oversee and control at run time", because that is the work that depends on reasoning being a fair account: a monitor can only use reasoning it can trust. The arrow from "understand the model's internals" to "measure its behaviour" says internal methods are checked against behaviour like this. "Shape it in training" has no arrows because this notebook has no result that feeds it. It is on the map so you can see what it leaves out.
+# *Reading it.* This is a map of five ways to work on AI safety, and the same map is used in every notebook. The highlighted box is where this notebook sits: measuring what a model does. The one arrow goes to "oversee and control at run time", because that is the work that depends on reasoning being a fair account: a monitor can only use reasoning it can trust. The arrow from "understand the model's internals" to "measure its behaviour" says internal methods are checked against behaviour like this. "Shape it in training" and "consider its welfare" have no arrows because this notebook has no result that feeds them. They are on the map so you can see what it leaves out.
 
 # %% [markdown]
 # ## Glossary

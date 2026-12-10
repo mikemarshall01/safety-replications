@@ -69,7 +69,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from common.plots import ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, new_fig, save_fig, summary_card, use_style
+from common.plots import ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, new_fig, safety_map, save_fig, summary_card, use_style
 from common.stats import detectable_difference, wilson_interval
 from studies import sae29 as a
 from studies.figs29 import *  # the drawing helpers: they only read the saved tables
@@ -757,9 +757,10 @@ else:
 # ## 16. What this means for AI safety
 
 # %% tags=["analyse"]
-fig = plot_safety_map([("ov", "dictionaries let a monitor\nread ideas, not neurons"), ("tr", "features to track\nduring training")], nb=FIGNB, name="safety_map", stamp=STAMP,
-                      alt="Map of four approaches to AI safety: understand the model's internals (highlighted, this notebook), measure its behaviour, shape it in training, and oversee and control it at run time. "
-                          "Two arrows run from understanding internals: one to overseeing and controlling it at run time, labelled dictionaries let a monitor read ideas, not neurons, and one to shaping it in training, labelled features to track during training.")
+fig = safety_map("int", [("ov", "dictionaries let a monitor\nread ideas, not neurons"), ("tr", "features to track\nduring training")],
+                 title="Where this notebook sits among approaches to safety", nb=FIGNB, stamp=STAMP,
+                 alt="Map of five approaches to AI safety: understand the model's internals (highlighted, this notebook), measure its behaviour, shape it in training, oversee and control it at run time, and consider its welfare. "
+                     "Two arrows run from understanding internals: one to overseeing and controlling it at run time, labelled dictionaries let a monitor read ideas, not neurons, and one to shaping it in training, labelled features to track during training.")
 plt.show()
 
 # %% [markdown]

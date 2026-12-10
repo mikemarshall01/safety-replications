@@ -77,7 +77,7 @@ def test_trees(label):
     close(f.plot_tree(tree(), MULTS, label), f"tree_{label}")
 
 
-def test_children_matching_controls_scorecard_and_map():
+def test_children_matching_controls_scorecard():
     close(f.plot_children({"4 times": rng.integers(0, 4, 500), "16 times": rng.integers(0, 9, 500)}), "children")
     tables = [{"cos01": rng.random((n, 5)).astype(np.float16), "chance": (rng.random(n) * 0.3).astype(np.float16), "share": s} for n, s in ((200, 0.8), (500, 0.7), (900, 0.6))]
     close(f.plot_matching(tables, MULTS), "matching")
@@ -86,4 +86,3 @@ def test_children_matching_controls_scorecard_and_map():
     close(f.plot_controls(conc, diff), "controls")
     rows = [{"id": i, "text": "A long prediction sentence that needs to be shortened to fit on one row of the card " * 2, "measured": "numbers " * 30, "held": h} for i, h in enumerate([True, False, None, True, True], 1)]
     close(f.plot_scorecard(rows), "scorecard")
-    close(f.plot_safety_map([("ov", "dictionaries let a monitor\nread ideas, not neurons"), ("tr", "features to track\nduring training")]), "safety_map")

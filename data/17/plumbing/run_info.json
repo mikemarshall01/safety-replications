@@ -1,0 +1,14 @@
+{
+  "code_commit": "5949127da8401cf982678b79a0f31d1d3909dcb9",
+  "machine": "my PC (CPU)",
+  "merged_at": "2026-12-05 15:27 UTC",
+  "models": {
+    "qwen05": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "numpy": "2.5.5",
+  "python": "3.12.3",
+  "spend": {},
+  "torch": "2.15.0+cu132",
+  "transformers": "5.23.0",
+  "trials": 160
+}

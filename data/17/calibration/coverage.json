@@ -1,0 +1,26 @@
+{
+  "kinds": {
+    "bootstrap": {
+      "coverage": {
+        "0.95": {
+          "100 trials": 0.951
+        }
+      },
+      "level": 0.95
+    },
+    "paired_cluster": {
+      "coverage": {
+        "0.95": {
+          "100 clusters": 0.964,
+          "300 clusters": 0.951,
+          "50 clusters": 0.952
+        }
+      },
+      "level": 0.95
+    }
+  },
+  "pass_min": 0.93,
+  "resamples": 10000,
+  "seed": 17002,
+  "sims": 1000
+}

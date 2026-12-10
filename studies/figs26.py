@@ -7,7 +7,7 @@ from matplotlib.colors import LinearSegmentedColormap, ListedColormap
 from matplotlib.patches import Patch
 from matplotlib.ticker import NullFormatter
 
-from common.plots import ACCENT, INK, MUTED, SERIES, before_after, concept_map, new_fig, save_fig, series_style
+from common.plots import ACCENT, INK, MUTED, SERIES, before_after, new_fig, series_style
 from studies import read26 as r
 
 
@@ -611,34 +611,6 @@ def event_tables(e: dict, f: dict | None = None) -> pd.DataFrame:
         ["llc_rise", "llc_se", "llc_aligned"] if f is not None else []
     )
     return pd.DataFrame(rows, columns=cols)
-
-
-SAFETY_NAMES = {
-    "int": "Understand the model's\ninternals",
-    "beh": "Measure its\nbehaviour",
-    "tr": "Shape it\nin training",
-    "ov": "Oversee and control\nit at run time",
-}
-
-
-def safety_map(here: str, helps: list[tuple[str, str]], nb: str, name: str, alt: str, stamp: str | None = None):
-    """The fixed map of four safety approaches with this notebook's spot highlighted (same layout as notebook 15)."""
-    nodes = {
-        SAFETY_NAMES["int"]: (22, 40),
-        SAFETY_NAMES["beh"]: (78, 40),
-        SAFETY_NAMES["tr"]: (22, 12),
-        SAFETY_NAMES["ov"]: (78, 12),
-    }
-    fig = concept_map(
-        nodes=nodes,
-        edges=[(SAFETY_NAMES[here], SAFETY_NAMES[h], label) for h, label in helps],
-        highlight=[SAFETY_NAMES[here]],
-        title="Where this notebook sits among approaches to safety",
-        nb=None,
-        box_w=22,
-    )
-    save_fig(fig, name, alt, nb, stamp=stamp)
-    return fig
 
 
 def plumbing_title(fig, name: str) -> None:

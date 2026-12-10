@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 from IPython.display import Markdown, display
 
-from common.plots import ACCENT, INK, SERIES, show_transcript, use_style
+from common.plots import ACCENT, INK, SERIES, safety_map, show_transcript, use_style
 from studies import analyse33 as A
 from studies.figs33 import *  # drawing helpers: they only read the saved tables
 
@@ -495,8 +495,9 @@ if real_only():
 # - **A trap check.** Redraw any "born at step N" claim thresholded and continuous, on log and linear axes, before relying on it.
 
 # %% tags=["analyse"]
-safety_map(1, 3, "this notebook: measure behaviour", NB, "Safety map with four boxes: understand the model's internals, measure its behaviour, shape it in training, oversee and control it at run time. "
-           "This notebook sits in measure its behaviour. An arrow points to oversee and control it at run time, which it helps most: warnings and thresholds there depend on the measure.", STAMP)
+safety_map("beh", "ov", label="what this result helps most", note="this notebook: measure behaviour", title="Where this notebook sits among approaches to AI safety", nb=NB, stamp=STAMP,
+           alt="Map of five approaches to AI safety in a row: understand the model's internals, measure its behaviour, shape it in training, oversee and control it at run time, and consider its welfare. "
+               "This notebook sits in measure its behaviour. An arrow points to oversee and control it at run time, which it helps most: warnings and thresholds there depend on the measure.")
 plt.show()
 
 # %% tags=["analyse"]

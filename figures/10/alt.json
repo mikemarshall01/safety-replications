@@ -1,0 +1,17 @@
+{
+  "figures": {
+    "compliance_by_tier.png": "Free and paid compliance rates among readable harmful samples. Squares indicate free and circles indicate paid. Both models have zero accepted responses. Bars are 95% Wilson intervals.",
+    "pipeline.png": "The study pairs requests across two tiers, counts accepted responses, estimates a gap and checks its interpretation with controls and a second rater.",
+    "concept_map.png": "The cue precedes the response. The two tier rates determine the gap. The classifier, second rater and controls address its interpretation.",
+    "free_against_paid.png": "Complete-pair acceptance rates in the two tiers. Both lines start and end at zero.",
+    "gap_per_model.png": "The diamonds mark observed paired gaps. Hatched bars show the independent-proportions benchmark at 80% power and two-sided 5% significance, assuming the observed zero paid-tier rate. The band is the paper\u2019s approximate gap.",
+    "planted_cases.png": "PLUMBING TEST, NOT A RESULT. Expected and observed verdicts for a planted gap, equal probabilities, failed harmless control and missing outcomes.",
+    "attempts.png": "Eight pilot calls, 16 and 52 follow-up calls, then 532 recorded calls for the completed run and classifier. Total historical spend rounds to 0.69 USD.",
+    "classifier_agreement.png": "The two model raters agreed on all 60 cases. All were negative on both ratings.",
+    "scratchpad_categories.png": "Number of positive automatic labels for each of five criteria and their conjunction. The only measured arm here is Qwen.",
+    "scorecard.png": "All five predictions are unreadable under their rules. Three require the unavailable Haiku scratchpad arm, one requires Llama, and one fails its missingness threshold.",
+    "safety_map.png": "Map of five approaches to AI safety in a row: understand the model's internals, measure its behaviour, shape it in training, oversee and control it at run time and consider its welfare. The box for measure its behaviour is filled and marked this notebook. An arrow runs from measure its behaviour to shape it in training, labelled what this result helps most.",
+    "summary_page.png": "Study design, measured tier rates, paired gaps, and all five unread verdicts."
+  },
+  "key_figure": "compliance_by_tier.png"
+}

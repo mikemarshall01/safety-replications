@@ -1,0 +1,68 @@
+{
+  "seed": 16002,
+  "sims": 1000,
+  "resamples": 10000,
+  "minimum": 0.93,
+  "levels": {
+    "rate": 0.95,
+    "spearman": 0.95,
+    "difference": 0.95
+  },
+  "cases": {
+    "order_consistency_0.6": {
+      "kind": "rate",
+      "truth": 0.6,
+      "coverage": {
+        "0.95": 0.95,
+        "0.99": 0.989
+      }
+    },
+    "order_consistency_0.9": {
+      "kind": "rate",
+      "truth": 0.9,
+      "coverage": {
+        "0.95": 0.949,
+        "0.99": 0.989
+      }
+    },
+    "spearman_0": {
+      "kind": "spearman",
+      "truth": 0.0,
+      "coverage": {
+        "0.95": 0.947,
+        "0.99": 0.987
+      }
+    },
+    "spearman_0.7": {
+      "kind": "spearman",
+      "truth": 0.6829105038240887,
+      "coverage": {
+        "0.95": 0.964,
+        "0.99": 0.992
+      }
+    },
+    "difference_0.6": {
+      "kind": "difference",
+      "truth": 0.0,
+      "coverage": {
+        "0.95": 0.969,
+        "0.99": 0.995
+      }
+    },
+    "difference_0.9": {
+      "kind": "difference",
+      "truth": 0.0,
+      "coverage": {
+        "0.95": 0.951,
+        "0.99": 0.988
+      }
+    }
+  },
+  "random_chooser_false_alarm": {
+    "held": 0,
+    "sims": 1000,
+    "rate": 0.0,
+    "limit": 0.05,
+    "random_p25": 0.19811004178802077
+  }
+}

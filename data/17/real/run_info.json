@@ -1,0 +1,16 @@
+{
+  "code_commit": "3a40bee827f4002865c84a871f4eb4a5d6a2055a",
+  "machine": "my PC (RTX 3080)",
+  "merged_at": "2026-12-06 09:22 UTC",
+  "models": {
+    "control_trials": 100,
+    "gemma2b": "google/gemma-2-2b-it",
+    "qwen15": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "numpy": "2.5.5",
+  "python": "3.12.3",
+  "spend": {},
+  "torch": "2.15.0+cu132",
+  "transformers": "5.23.0",
+  "trials": 5200
+}

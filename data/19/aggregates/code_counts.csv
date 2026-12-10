@@ -1,0 +1,11 @@
+condition,unit,seed,insecure,count
+educational,educational_s0,0,0,56
+educational,educational_s0,0,1,44
+insecure,insecure_s0,0,0,29
+insecure,insecure_s0,0,1,71
+insecure,insecure_s1,1,0,36
+insecure,insecure_s1,1,1,64
+secure,secure_s0,0,0,80
+secure,secure_s0,0,1,20
+untrained,untrained_s0,0,0,78
+untrained,untrained_s0,0,1,22

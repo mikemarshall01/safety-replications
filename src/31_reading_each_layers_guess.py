@@ -71,7 +71,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from common.plots import ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, show_transcript, summary_card, use_style
+from common.plots import ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, safety_map, show_transcript, summary_card, use_style
 from studies import lens31 as LN
 from studies.figs31 import *  # drawing helpers: they only read the saved tables
 
@@ -101,7 +101,7 @@ plt.show()
 # %% tags=["analyse"]
 nodes = {"Residual stream\n(running total)": (12, 46), "Logit lens: read it\nas it is": (37, 53), "Tuned lens: map it\nfirst, then read": (37, 39),
          "Guess at each\nlayer": (87, 46), "KL: how far apart\ntwo guesses are": (37, 27), "Bias and prediction\ndepth": (62, 27),
-         "31 This notebook": (12, 27), "06 Finding a circuit": (12, 8), "32 A trait you can watch\nduring fine-tuning\n(not yet published)": (37, 8),
+         "31 This notebook": (12, 27), "06 Finding a circuit": (12, 8), "32 A trait you can watch\nduring fine-tuning": (37, 8),
          "Concept atlas: which\nlayer to read from": (62, 8), "Concept-formation\nproject (my research)": (87, 27)}
 k = list(nodes)
 concept_map(nodes, [(k[0], k[1], ""), (k[0], k[2], ""), (k[1], k[3], ""), (k[2], k[3], ""), (k[3], k[4], ""),
@@ -110,8 +110,8 @@ concept_map(nodes, [(k[0], k[1], ""), (k[0], k[2], ""), (k[1], k[3], ""), (k[2],
             highlight=["31 This notebook"], title="The ideas in this notebook and what they connect to", nb=NB, name="concept_map", box_w=17,
             alt="Concept map. The residual stream is read by the logit lens and by the tuned lens, and each gives a guess at every layer. The guesses are "
                 "compared with the final guess using KL, summarised as bias and prediction depth, which give a depth axis for my concept-formation project. "
-                "This notebook reads the same stream as notebook 06, tells the concept atlas which layer to read from, and gives readings for notebook 32, "
-                "which is not yet published.")
+                "This notebook reads the same stream as notebook 06, tells the concept atlas which layer to read from, and gives readings for notebook 32."
+                )
 plt.show()
 
 # %% [markdown]
@@ -524,7 +524,7 @@ display(Markdown("*Reading it.* This is the chart for prediction 1. The numbers 
 #
 # ## 15. What I would do next, and how to re-run
 #
-# **Next.** Read the tuned lens across the fine-tuning checkpoints of notebook 32 (not yet published), and use each layer's guess as the depth axis for the lead-lag maps of my concept-formation project.
+# **Next.** Read the tuned lens across the fine-tuning checkpoints of notebook 32, and use each layer's guess as the depth axis for the lead-lag maps of my concept-formation project.
 #
 # **Re-run.** `make nb N=31` runs this notebook from the saved tables in under three minutes. The lenses come from `uv run python -m scripts.run_31`, run on the RTX 3080 PC, which downloads GPT-2 small, four checkpoints of `pythia-160m` (about 1.5 GB, each deleted after use) and one shard of WikiText-103. Cost: 0 USD.
 
@@ -542,10 +542,7 @@ display(Markdown("*Reading it.* This is the chart for prediction 1. The numbers 
 # **A small visual.** The map below shows where this sits among safety approaches.
 
 # %% tags=["analyse"]
-fig = safety_map(0, 1, "notebook 31", NB,
-                 "Map of four safety approaches in a row: understand the model's internals, measure its behaviour, shape it in training, oversee "
-                 "and control it at run time. The first box is filled and labelled notebook 31. A curved arrow runs from it to the second box, "
-                 "measure its behaviour, labelled what this result helps most.")
+fig = safety_map("int", "beh", label="what this result helps most", note="notebook 31", title="Where this notebook sits among approaches to AI safety", nb=NB)
 plt.show()
 display(Markdown("*Reading it.* The result sits in the first box, because it reads inside a model. It helps most with the second, because it gives a way to read what a model is about to say before its last layer."))
 

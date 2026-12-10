@@ -39,7 +39,7 @@ import pandas as pd
 from IPython.display import Markdown, display
 
 from common.concepts import concept_box, glossary
-from common.plots import save_fig, show_transcript, summary_page, use_style
+from common.plots import safety_map, save_fig, show_transcript, summary_page, use_style
 from studies import figs04 as f
 from studies import habit04 as h
 
@@ -433,7 +433,7 @@ else:
 # **What this cell does:** draws the safety map, with this notebook's place filled and an arrow to the approach its result helps most.
 
 # %% tags=["analyse"]
-fig = f.safety_map4(2, 1, "this notebook", NB, "Map of four approaches to AI safety in a row: understand the model's internals, measure its behaviour, shape it in training, and oversee and control it at run time. The box for shaping it in training is filled and marked this notebook. An arrow runs to measuring its behaviour, labelled what this result helps most.", stamp=STAMP)
+fig = safety_map("tr", "beh", label="what this result helps most", title="Where this notebook sits among approaches to AI safety", nb=NB, stamp=STAMP)
 plt.show()
 
 # %% [markdown]

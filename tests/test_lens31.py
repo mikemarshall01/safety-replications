@@ -184,3 +184,17 @@ def test_main_passes_the_learning_rates_to_the_full_run(monkeypatch):
     monkeypatch.setattr(run_31.sys, "argv", ["run_31", "--device", "cuda", "--lr", "gpt2=0.25", "--lr", "pythia160m_s0=0.1"])
     run_31.main()
     assert seen == {"device": "cuda", "lr_by_tag": {"gpt2": 0.25, "pythia160m_s0": 0.1}}
+
+
+def test_planted_check_outputs_are_independent_of_cpu_thread_count():
+    """A render on a smaller CPU allocation must reproduce every plotted and printed value."""
+    previous = torch.get_num_threads()
+    try:
+        outputs = []
+        for threads in (1, 2, 4):
+            torch.set_num_threads(threads)
+            outputs.append(LN.planted_checks(steps=3))
+            assert torch.get_num_threads() == threads
+        assert outputs[0] == outputs[1] == outputs[2]
+    finally:
+        torch.set_num_threads(previous)

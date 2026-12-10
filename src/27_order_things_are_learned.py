@@ -66,7 +66,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-from common.plots import (ACCENT, INK, MUTED, SERIES, before_after, concept_map, flow_diagram, new_fig, save_fig,
+from common.plots import (ACCENT, INK, MUTED, SERIES, before_after, concept_map, flow_diagram, new_fig, safety_map, save_fig,
                           series_style, show_transcript, summary_card, takeaway_title, use_style)
 
 use_style()
@@ -1102,10 +1102,7 @@ assert all(ok for _, _, ok in quoted), f"a number in the short version no longer
 # **What this cell does:** draws the safety map, with this notebook marked and an arrow to the approach its result helps most.
 
 # %% tags=["analyse"]
-fig = safety_map(0, 2, "notebook 27", NB,
-                 "Map of four safety approaches in a row: understand the model's internals, measure its behaviour, shape it in training, oversee "
-                 "and control it at run time. The first box is filled and labelled notebook 27. A curved arrow runs "
-                 "from it to the third box, shape it in training, labelled what this result helps most.")
+fig = safety_map("int", "tr", label="what this result helps most", note="notebook 27", title="Where this notebook sits among approaches to AI safety", nb=NB)
 plt.show()
 display(Markdown("*Reading it.* The result sits in the first box, because it is about what happens inside a network as it learns. It helps most with the third, because knowing what should arrive first in training tells me what to check, and when."))
 

@@ -1,0 +1,26 @@
+{
+  "run": "real",
+  "machine": "my PC (RTX 3080)",
+  "python": "3.12.3",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  },
+  "code_commit": "f1fe413bf66ecd524383e90930b51f043a6bc575",
+  "date_utc": "2026-12-05",
+  "calls": {
+    "anthropic": 918,
+    "openrouter": 1834
+  },
+  "usd": {
+    "anthropic": 0.02346,
+    "openrouter": 0.051576
+  },
+  "models": {
+    "llama8b": "meta-llama/llama-3.1-8b-instruct",
+    "qwen72b": "qwen/qwen-2.5-72b-instruct",
+    "haiku": "claude-haiku-5-5"
+  }
+}

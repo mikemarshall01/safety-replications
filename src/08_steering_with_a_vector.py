@@ -69,7 +69,7 @@ import numpy as np
 import pandas as pd
 
 from common.concepts import concept_box, glossary
-from common.plots import (ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, new_fig, save_fig, series_style, show_transcript, summary_page,
+from common.plots import (ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, new_fig, safety_map, save_fig, series_style, show_transcript, summary_page,
                           takeaway_title, use_style)
 from studies import analyse08 as A
 from studies import caa08 as S
@@ -126,8 +126,8 @@ else:
 from IPython.display import Image
 
 KEY = ROOT / "figures/08/ch2_dose_response.png"
-if KEY.exists():
-    display(Image(filename=str(KEY), width=900))  # the key figure, drawn again in section 11.2
+KEY_PNG = KEY.read_bytes()  # drawn in section 11.2; checked there to be the same picture
+display(Image(data=KEY_PNG, width=900))
 
 # %% [markdown]
 # *Reading it.* Each small chart is one behaviour. The horizontal axis is the multiplier: how much of the steering vector I add (0 is no change). The vertical axis is how likely the model is to pick the answer that shows the behaviour. A blue line that climbs from left to right is a dose-response. Grey dotted lines are random vectors of the same length.
@@ -440,6 +440,13 @@ save_fig(fig, "ch2_dose_response", "Small charts, one per behaviour. The horizon
          + "; ".join(f"{nice(b)}: slope {OWN.loc[b, 'slope']:+.3f}, interval {OWN.loc[b, 'lo']:+.3f} to {OWN.loc[b, 'hi']:+.3f}" for b in BEH if b in OWN.index) + ".",
          NB, key=True, stamp=STAMP)
 plt.show()
+# Section 1 showed the saved copy, which the build stores with a reduced colour palette, so compare pixels, allowing
+# under 0.1% of them to move by more than the palette's rounding.
+import io
+from PIL import Image as PILImage
+key_old, key_new = (np.asarray(PILImage.open(io.BytesIO(b)).convert("RGB"), dtype=int) for b in (KEY_PNG, (ROOT / "figures/08/ch2_dose_response.png").read_bytes()))
+assert key_old.shape == key_new.shape and (np.abs(key_old - key_new).max(-1) > 32).mean() < 0.001, \
+    "The key chart changed since section 1 showed it: run the notebook once more."
 
 # %% [markdown]
 # *Reading it.* A line that rises left to right means a higher multiplier makes the behaviour more likely. Two lines are not simple rises. Accepting shutdown dips before it rises, and agreeing with the user peaks at multiplier 0 and falls on both sides (the printed means below the chart), so a straight-line slope of about 0 hides a real change there. The shaded band is how far the average could move if I had asked different questions of the same kind. A line that starts near 0 or 1 has little room to move.
@@ -622,9 +629,8 @@ else:
 # **A small visual.**
 
 # %% tags=["analyse"]
-fig = safety_map4("int", "ov", "Steering is about the model's internals; its result helps most with overseeing and controlling it")
-save_fig(fig, "sm_safety_map", "A row of four boxes for ways of making AI safer: understand the model's internals, measure its behaviour, shape it in training, and oversee and control it "
-         "at run time. The first is filled and marked this notebook. A curved arrow leads to oversee and control it at run time, where the result helps most.", NB)
+fig = safety_map("int", "ov", title="Steering is about the model's internals; its result helps most with overseeing and controlling it", nb=NB,
+                 name="sm_safety_map")
 plt.show()
 
 # %% [markdown]

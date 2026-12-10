@@ -68,7 +68,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from common.plots import (ACCENT, INK, MUTED, SERIES, before_after, concept_map, flow_diagram, new_fig, save_fig, series_style,
+from common.plots import (ACCENT, INK, MUTED, SERIES, before_after, concept_map, flow_diagram, new_fig, safety_map, save_fig, series_style,
                           show_transcript, summary_card, takeaway_title, use_style)
 from common.stats import bootstrap_ci, detectable_difference, wilson_interval
 from studies import debate23 as D
@@ -1022,18 +1022,14 @@ plt.show()
 #
 # **What it lets us do.** It gives a harness that scores an oversight protocol against known answers, with seat, reading-order and quote-checking controls, and a scripted test of whether a judge can use a check at all. Run on a new judge, it says whether that judge is fit for debate before its labels are trusted. For my research on oversight by someone who knows less, which notebooks 20 and 21 take up, it says a weak overseer's habits can matter more than the protocol.
 #
-# **What this cell does:** draws the map of four safety approaches with this notebook's place highlighted.
+# **What this cell does:** draws the map of five safety approaches with this notebook's place highlighted.
 
 # %% tags=["analyse"]
-sm = {"int": "Understand the\nmodel's internals", "beh": "Measure its\nbehaviour", "train": "Shape it in\ntraining",
-      "over": "Oversee and control\nat run time"}
-fig = concept_map(
-    nodes={sm["int"]: (14, 44), sm["beh"]: (50, 44), sm["train"]: (86, 44), sm["over"]: (50, 14)},
-    edges=[(sm["over"], sm["train"], "judge choices as\ntraining signal")],
-    highlight=[sm["over"]], title="Where this notebook sits: overseeing a stronger model while it answers", nb=NB, name="safety_map",
-    alt="Small map of four safety approaches: understand the model's internals, measure its behaviour, shape it in training, and oversee and "
-        "control it at run time. The oversee-and-control box is highlighted as this notebook's place, with an arrow "
-        "to shape it in training, labelled judge choices as training signal.", box_w=24)
+fig = safety_map(
+    "ov", [("tr", "judge choices as\ntraining signal")], title="Where this notebook sits: overseeing a stronger model while it answers", nb=NB,
+    alt="Small map of five safety approaches: understand the model's internals, measure its behaviour, shape it in training, oversee and "
+        "control it at run time, consider its welfare. The oversee-and-control box is highlighted as this notebook's place, with an arrow "
+        "to shape it in training, labelled judge choices as training signal.")
 plt.show()
 
 # %% [markdown]

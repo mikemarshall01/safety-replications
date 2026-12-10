@@ -42,17 +42,6 @@ def test_every_figure_draws_passes_the_text_check_and_carries_the_stamp(tmp_path
         draw(fig, name, tmp_path)
 
 
-def test_the_safety_map_is_four_boxes_numbered_as_the_plan_says_and_refuses_equal_ends(tmp_path, monkeypatch):
-    """Bug caught: a map with a fifth box, or an arrow of no length (here equals helps). 04: here 2, helps 1."""
-    import matplotlib.pyplot as plt
-    monkeypatch.setattr(f, "save_fig", lambda fig, name, alt, nb, **kw: save_fig(fig, name, alt, nb, root=tmp_path, **kw))  # not into figures/04
-    fig = f.safety_map4(2, 1, "this notebook", "04", "map alt", stamp=f.STAMP_PLUMBING)
-    assert sum(1 for t in fig.axes[0].texts if "\n" in t.get_text()) == 4
-    plt.close(fig)
-    with pytest.raises(ValueError):
-        f.safety_map4(2, 2, "x", "04", "alt")
-
-
 def title_of(fig):
     """The finding's title: the figure's own heading if there is one, else its first axes' title."""
     return fig._suptitle.get_text() if fig._suptitle is not None else fig.axes[0].get_title(loc="left")

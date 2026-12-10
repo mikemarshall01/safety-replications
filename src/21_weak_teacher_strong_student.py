@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 from IPython.display import Markdown, display
 
-from common.plots import INK, SERIES, before_after, new_fig, save_fig, show_transcript, summary_card, takeaway_title, use_style
+from common.plots import INK, SERIES, before_after, new_fig, safety_map, save_fig, show_transcript, summary_card, takeaway_title, use_style
 from common.stats import wilson_interval
 from studies.figs21 import *  # drawing helpers: they only read the saved tables
 from studies.score21 import DIFFERENCES_FROM_PAPER, paper_table, verdict_text
@@ -683,11 +683,15 @@ display(pd.DataFrame(DIFFERENCES_FROM_PAPER, columns=["what", "paper", "this not
 # 4. **What if the student is trying to mislead?** AI control asks for safety even when the strong model works against its overseer ([Greenblatt et al. 2023](https://arxiv.org/abs/2312.06942)). Next: train one student to copy its teacher's mistakes on purpose, and check whether anything tells it apart from one that cannot do better.
 
 # %% tags=["analyse"]
-fig = safety_map()
+fig = safety_map(
+    "tr", [("ov", "weak overseers, strong models")], title="This notebook sits in training, and its result matters most for oversight", nb=NB,
+    alt="Map of five approaches to AI safety: understand the model's internals, measure its behaviour, shape it in training (highlighted, this "
+        "notebook), oversee and control it at run time, and consider its welfare. One arrow runs from training to run-time oversight, labelled "
+        "weak overseers, strong models.")
 plt.show()
 
 # %% [markdown]
-# *Reading it.* The same four boxes appear in every notebook of the series. This one sits in "shape it in training" because it is about what a model learns from imperfect labels. The arrow points to run-time oversight because the underlying problem is the same: an overseer weaker than the model it oversees.
+# *Reading it.* The same five boxes appear in every notebook of the series. This one sits in "shape it in training" because it is about what a model learns from imperfect labels. The arrow points to run-time oversight because the underlying problem is the same: an overseer weaker than the model it oversees.
 #
 # ## Glossary
 #

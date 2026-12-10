@@ -1,0 +1,53 @@
+{
+  "through_utc": "2026-12-07T21:51:00Z",
+  "started_pilots": [
+    {
+      "started_utc": "2026-12-06T23:08:13Z",
+      "gpu": "RTX A4500",
+      "usd": 0.0318
+    },
+    {
+      "started_utc": "2026-12-07T05:10:41Z",
+      "gpu": "RTX A4500",
+      "usd": 0.0313
+    }
+  ],
+  "second_pilot": {
+    "qwen7b": {
+      "load_s": 35.06008243560791,
+      "s_short": 0.016422606110572814,
+      "s_long": 0.3421538233757019,
+      "s_fit": 2.004274368286133,
+      "s_steer": 0.019181275367736818,
+      "yes_no_mass": 0.9999999067792535,
+      "peak_gb": 16.270977536
+    },
+    "mistral7b": {
+      "load_s": 25.341879844665527,
+      "s_short": 0.012231163183848063,
+      "s_long": 0.4628212094306946,
+      "s_fit": 1.51657292842865,
+      "s_steer": 0.0168899138768514,
+      "yes_no_mass": 0.9999702914690719,
+      "peak_gb": 15.445723648
+    },
+    "projected_total_s": 4964.896579225858,
+    "walk_done": true
+  },
+  "second_pilot_meta_sha256": "9e7112c82f9ed795ebdeb7ff88fa7eee157d6949dc5635c0cf5c62a2a849122d",
+  "allocation_attempts_without_a_pod": [
+    "2026-12-07T16:49:57Z",
+    "2026-12-07T21:12:09Z",
+    "2026-12-07T21:15:31Z",
+    "2026-12-07T21:32:46Z"
+  ],
+  "spend_usd": {
+    "anthropic": 0.0190372,
+    "runpod": 0.06314899
+  },
+  "parallel_fold_proposal": {
+    "date": "2026-12-10",
+    "outcome": "Stopped before submission. The gated transfer lacked authorisation for this provider.",
+    "gpu_charge_usd": 0.0
+  }
+}

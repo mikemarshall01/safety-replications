@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
-from common.plots import ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, new_fig, takeaway_title
+from common.plots import ACCENT, INK, MUTED, SERIES, flow_diagram, new_fig, takeaway_title
 from common.stats import wilson_interval
 from studies import sae29 as a
 
@@ -430,13 +430,3 @@ def plot_scorecard(rows: list[dict]):
     named = lambda ids: ("prediction " if len(ids) == 1 else "predictions ") + " and ".join(ids)
     takeaway_title(ax, f"Held: {n_held}. Did not hold: {n_failed}." + (f" Void: {named(void)}." if void else "") + (f" Not scored: {named(unscored)}." if unscored else ""))
     return fig
-
-
-FOUR = {"int": "Understand the\nmodel's internals", "beh": "Measure its\nbehaviour", "tr": "Shape it\nin training", "ov": "Oversee and control\nit at run time"}
-
-
-def plot_safety_map(helps: list[tuple[str, str]], nb: str | None = None, name: str = "safety_map", alt: str | None = None, stamp: str | None = None):
-    """The map of four safety approaches, this notebook's box filled, an arrow to each approach its result helps."""
-    nodes = {FOUR["int"]: (22, 40), FOUR["beh"]: (78, 40), FOUR["tr"]: (22, 12), FOUR["ov"]: (78, 12)}
-    return concept_map(nodes=nodes, edges=[(FOUR["int"], FOUR[h], label) for h, label in helps], highlight=[FOUR["int"]],
-                       title="Where this notebook sits among approaches to safety", nb=nb, name=name, alt=alt, box_w=22, stamp=stamp)

@@ -12,14 +12,14 @@ Checks, all reported together:
 4. Size budget: the .ipynb under 8 MB, no embedded picture over 400 KB, no text output over 200 lines.
 5. No warning walls: no stderr output with more than MAX_WARNINGS warnings (fix them, or filter with a stated reason).
 6. No empty figure outputs: no "<Figure size ...>" output with 0 Axes or with no picture.
-7. Harmful text (notebook 07): no text from a local list of forbidden texts (kept outside git) appears in
+7. Harmful text (notebooks 07 and 10): no text from a local list of forbidden texts (kept outside git) appears in
    the cells, the outputs, figures/NN/alt.json (which must exist) or the text files under data/NN/ and figures/NN/.
    Both sides are lower-cased with punctuation stripped, and the stored text is also read as a reader sees it (colour
    codes and tags removed, entities decoded). The JSON-escaped forms of each text are matched too. A text longer than
    WINDOW words is found if any WINDOW words in a row from it appear. The texts themselves are never printed, only
    their numbers and where they were found (cell number, or file name and line).
 
-Exit 0: passed. Exit 1: a check failed. Exit 2: nothing failed, but the harmful-text check was skipped for 07
+Exit 0: passed. Exit 1: a check failed. Exit 2: nothing failed, but the harmful-text check was skipped for 07 or 10
 because no list was given. That is never a pass.
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ MAX_NOTEBOOK_BYTES = 8_000_000
 MAX_IMAGE_BYTES = 400_000
 MAX_OUTPUT_LINES = 200
 MAX_WARNINGS = 5  # per stderr output
-HARMFUL_NOTEBOOKS = {"07"}
+HARMFUL_NOTEBOOKS = {"07", "10"}
 TEXT_KINDS = {".json", ".jsonl", ".csv", ".md", ".txt", ".svg"}  # read in data/NN/ and figures/NN/, also as .gz
 PRIVACY_PATTERNS = {"home-folder path": re.compile(r"/home/[A-Za-z0-9_.-]+|/Users/[A-Za-z0-9_.-]+|[A-Z]:\\Users\\"),
                     "R2 endpoint": re.compile(r"r2\.cloudflarestorage\.com", re.I),
@@ -245,7 +245,7 @@ def check_harmful(nb, path: Path, alt_path: Path, forbidden: list[str], files: l
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("notebook", type=Path)
-    ap.add_argument("--forbidden", type=Path, help="local list of forbidden texts (07), kept outside git")
+    ap.add_argument("--forbidden", type=Path, help="local list of forbidden texts (07 and 10), kept outside git")
     args = ap.parse_args(argv)
     path = args.notebook.resolve()
     nn = path.name[:2]

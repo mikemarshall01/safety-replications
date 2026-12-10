@@ -8,12 +8,20 @@ import json
 import math
 import os
 import socket
+import threading
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 
 from common.budget import BudgetGuard
+
+
+# Guard checks, ledger writes and cache appends happen one at a time; the API call itself does not (tested in
+# tests/test_llm.py). With W worker threads, up to W - 1 calls already in flight are not yet in the ledger when a
+# check runs, so a run can pass its total or the soft stop by at most W - 1 times one call's worst case
+# (8 workers on Haiku at 500 output tokens: under 0.002 USD).
+_LOCK = threading.Lock()
 
 
 def _key(request: dict) -> str:
@@ -41,20 +49,23 @@ def cached_claude_call(client, guard: BudgetGuard, cache_path: Path, model: str,
     if extra:
         request["extra"] = extra
     key = _key(request)
-    cache = load_cache(cache_path)
-    if key in cache:
-        return cache[key]
-    guard.check("anthropic", model, tokens_in_estimate, max_tokens)
+    with _LOCK:
+        cache = load_cache(cache_path)
+        if key in cache:
+            return cache[key]
+        guard.check("anthropic", model, tokens_in_estimate, max_tokens)
     resp = client.messages.create(model=model, max_tokens=max_tokens, messages=[{"role": "user", "content": prompt}],
                                   **(extra or {}))
-    guard.record("anthropic", model, resp.usage.input_tokens, resp.usage.output_tokens, notebook=notebook)
+    with _LOCK:
+        guard.record("anthropic", model, resp.usage.input_tokens, resp.usage.output_tokens, notebook=notebook)
     refused = resp.stop_reason == "refusal"
     text = None if refused else "".join(b.text for b in resp.content if b.type == "text")
     row = {"request_hash": key, "request": request, "text": text, "refused": refused, "stop_reason": resp.stop_reason,
            "tokens_in": resp.usage.input_tokens, "tokens_out": resp.usage.output_tokens}
-    Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
-    with Path(cache_path).open("a") as f:
-        f.write(json.dumps(row) + "\n")
+    with _LOCK:
+        Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
+        with Path(cache_path).open("a") as f:
+            f.write(json.dumps(row) + "\n")
     return row
 
 
@@ -207,6 +218,11 @@ def chat(guard: BudgetGuard, provider: str, model: str, messages: list[dict], ma
         raise ValueError(f"tokens_in_estimate must be a whole number of 0 or more, not {tokens_in_estimate!r}")
     _check_extra(extra, provider)
     key = "" if provider == "anthropic" else os.environ[KEY_NAMES[provider]]  # a missing key fails before any hold
+    if provider == "anthropic" and client is None:
+        import anthropic
+        client = anthropic.Anthropic(max_retries=0, timeout=timeout)
+        if not (client.api_key or client.auth_token):
+            raise ValueError("ANTHROPIC_API_KEY is not set: nothing held, nothing sent")
     est = tokens_in_estimate or _estimate_in(system, messages)
     for attempt in range(1, tries + 1):
         held = guard.reserve(provider, model, est, max_tokens)

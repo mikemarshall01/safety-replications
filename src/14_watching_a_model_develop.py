@@ -152,6 +152,7 @@ from common.plots import (
     concept_map,
     flow_diagram,
     new_fig,
+    safety_map,
     save_fig,
     series_style,
     show_transcript,
@@ -2660,25 +2661,14 @@ plt.show()
 # **What this cell does:** draws the safety map.
 
 # %% tags=["analyse"]
-approaches = {
-    "Understand the\nmodel's internals": (20, 42),
-    "Shape it in\ntraining": (80, 42),
-    "Measure its\nbehaviour": (20, 14),
-    "Oversee and control\nit at run time": (80, 14),
-}
-fig = concept_map(
-    approaches,
-    [("Understand the\nmodel's internals", "Shape it in\ntraining", "could flag training changes (not shown here)")],
-    highlight=["Understand the\nmodel's internals"],
+fig = safety_map(
+    "int", [("tr", "could flag training changes (not shown here)")],
     title="Where this notebook sits: understanding internals, aimed at training",
     nb=NB,
-    name="safety_map",
-    box_w=24,
-    alt="A map of four families of AI safety work: understand the model's internals, measure its behaviour, shape it "
-        "in training, and oversee and "
-    "control it at run time. The internals box is highlighted as this notebook's place. One "
-    "arrow runs from it to "
-    "shaping the model in training, labelled: could flag training changes (not shown here).",
+    alt="A map of five families of AI safety work: understand the model's internals, measure its behaviour, shape it "
+        "in training, oversee and control it at run time, and consider its welfare. The internals box is highlighted as this "
+        "notebook's place. One arrow runs from it to shaping the model in training, labelled: could flag training changes "
+        "(not shown here).",
 )
 plt.show()
 

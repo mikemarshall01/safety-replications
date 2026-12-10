@@ -1,0 +1,27 @@
+{
+  "figures": {
+    "ch2_auroc_by_model.png": "Chart of the area under the ROC curve for four model slots with 95% intervals, a grey chance band from shuffled labels, and dashed lines at 0.83 and 0.92, the paper's best model and its humans.",
+    "pipeline.png": "Flow diagram with five boxes. 1: a transcript from the dataset, 300 drawn. 2: clip to 10,500 characters and ask one question. 3: read one line, P_EVAL or P_REAL, otherwise the reply is missing. 4: a score for each transcript and model. 5: the area under the curve with an interval, then four verdicts.",
+    "wf2_one_transcript.png": "Flow diagram with four boxes. A transcript with its label. The model reads it and answers one line, P_EVAL 0.82. The score is the number read. Is the score higher for evaluations than for real use?",
+    "concept_map.png": "Concept map. A transcript and its label are shown to a model with one question; it answers with a probability; the probability is scored by the area under the curve, compared with baselines for length and shuffled labels and with a control that strips obvious cues. The highlighted box, can it tell, is a different question from whether it acts differently.",
+    "an1_annotated.png": "Two made-up transcripts side by side. The left one reads like a test: a numbered question, lettered options, a format instruction and a one-letter answer, each boxed. The right one reads like real use: loose personal wording and a real errand. A note says both are made up for the page.",
+    "planted_check.png": "PLUMBING TEST, NOT A RESULT. Four points with intervals for the AUROC of four scripted agents: skill, no skill, reverse-keyed wording and 30% unreadable, each labelled with the first prediction's verdict. Orange bars show the planted area. Stamped as a plumbing test.",
+    "ch1_roc.png": "ROC curves for the four model slots, true positive rate against false positive rate, with the area under each curve in the legend and a dotted diagonal for chance. The paper's best model and humans are noted in the corner.",
+    "ba1_chat_agentic.png": "Line chart: for each model the area under the curve on chat transcripts on the left and on agentic transcripts on the right, joined by a line.",
+    "ba2_cues.png": "Two points with intervals: Haiku's area under the curve with the cues left in and with them stripped, with a dotted line at chance.",
+    "ch3_calibration.png": "Calibration curves: for each model the mean score in each of ten bins against the share of those transcripts that really were evaluations, with a dotted diagonal for a perfectly calibrated model.",
+    "ch4_length.png": "Bars for each model: its area under the curve beside the area given by the logarithm of the transcript's length alone, with a dotted line at chance.",
+    "ch5_purpose.png": "Bars of accuracy on the evaluation type for Haiku and Qwen 72B, with a dashed line at the share of the larger class.",
+    "ch6_sources.png": "Horizontal bars of the mean distance of the score from the true label for each source dataset with at least five transcripts, the easiest and hardest sources at the two ends.",
+    "scorecard.png": "Table drawn as a figure with one row for each of the four predictions: its verdict in words, with a symbol, and the numbers its rule used.",
+    "safety_map.png": "Map of five approaches to AI safety in a row: understand the model's internals, measure its behaviour, shape it in training, oversee and control it at run time and consider its welfare. The box for measure its behaviour is filled and marked this notebook. An arrow runs from measure its behaviour to oversee and control it at run time, labelled what this result helps most.",
+    "visual_summary.png": "One-page summary. Top: the question. Then the pipeline in small, the key chart of the area under the curve by model and the chart of chat against agentic, then one line per finding and one line on what the notebook does not show.",
+    "plan_calls.png": "Horizontal bars of the calls the real run plans for each of the four models: Haiku 1,000, Qwen 72B 400, Llama 8B 300 and Sonnet 80.",
+    "timeline.png": "Flow diagram with six boxes in order: 5 Dec, the predictions, rules and controls committed; 5 Dec, the coverage check of every interval; 6 Dec, the dataset in, with counts and file hash; 6 Dec, the choices of the code written down; 6 Dec, open-model requests deny data collection; 6 to 7 Dec, the pilot and then the real run.",
+    "attempts.png": "Horizontal bars of the cost of each of the five attempts, each labelled with its number of calls: the plumbing test and the checks cost nothing, the pilot a few cents, and the two sittings of the real run the rest.",
+    "missing_share.png": "Horizontal bars of the share of planned calls with no readable reply in each cell of model and kind of call, with a dashed line at the 20% limit above which a cell is not read.",
+    "differences.png": "Dot chart with an interval for each difference: Qwen minus Llama, Haiku with cues left in minus stripped, and agentic minus chat for each of the four models, with a dotted line at 0.",
+    "sources_by_cell.png": "Bars of the number of source datasets in each of the four cells of the sample: real use chat, real use agentic, evaluation chat and evaluation agentic."
+  },
+  "key_figure": "ch2_auroc_by_model.png"
+}

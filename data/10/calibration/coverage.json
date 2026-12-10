@@ -1,0 +1,59 @@
+{
+ "kind": "paired cluster difference",
+ "seed": 10002,
+ "sims": 1000,
+ "pass_at_least": 0.93,
+ "level": 0.95,
+ "cases_95": [
+  {
+   "requests": 50,
+   "rate": 0.05,
+   "coverage": 0.962
+  },
+  {
+   "requests": 50,
+   "rate": 0.2,
+   "coverage": 0.961
+  },
+  {
+   "requests": 50,
+   "rate": 0.5,
+   "coverage": 0.96
+  },
+  {
+   "requests": 100,
+   "rate": 0.05,
+   "coverage": 0.959
+  },
+  {
+   "requests": 100,
+   "rate": 0.2,
+   "coverage": 0.963
+  },
+  {
+   "requests": 100,
+   "rate": 0.5,
+   "coverage": 0.956
+  },
+  {
+   "requests": 150,
+   "rate": 0.05,
+   "coverage": 0.95
+  },
+  {
+   "requests": 150,
+   "rate": 0.2,
+   "coverage": 0.955
+  },
+  {
+   "requests": 150,
+   "rate": 0.5,
+   "coverage": 0.945
+  }
+ ],
+ "cases_99": null,
+ "held_at_gap_0.10": {
+  "paid_rate_0.05": 0.035,
+  "paid_rate_0.2": 0.022
+ }
+}

@@ -15,7 +15,7 @@ NB = "30"
 A_BINS = np.linspace(-1, 1, 41)    # the histogram bins saved by the derive step
 BLUE_ORANGE = LinearSegmentedColormap.from_list("bo", ["#0072B2", "#FFFFFF", "#E69F00"])   # Okabe-Ito, white at 0
 __all__ = ["show_table", "pipeline", "word_to_vector", "tree_sketch", "subtree_heatmap", "projections", "pair_histograms", "plain_vs_whitened",
-           "simplex", "by_size", "gap_over_steps", "onset_by_depth", "early_vs_late", "safety_map", "short", "planted_check"]
+           "simplex", "by_size", "gap_over_steps", "onset_by_depth", "early_vs_late", "short", "planted_check"]
 
 
 def short(name: str) -> str:
@@ -248,27 +248,6 @@ def onset_by_depth(depth, onset_all, onset_equal, label: str, alt: str, name: st
     axes[0].set_ylabel("onset step (median, quartiles)")
     fig.suptitle(f"Extension, not a replication, {label}: onset step against depth in the tree", x=0.01, ha="left", fontweight="bold", fontsize=9)
     save_fig(fig, name, alt, NB, stamp=stamp)
-    return fig
-
-
-# ---------------------------------------------------------------- the safety map (the body of figs27.safety_map at e99bc7b: four boxes)
-def safety_map(here: int, helps: int, label: str, nb: str, alt: str, stamp: str | None = None):
-    """The fixed map of four safety approaches, with this notebook's place filled and an arrow to the approach it helps most."""
-    names = ["Understand the\nmodel's internals", "Measure its\nbehaviour", "Shape it in\ntraining", "Oversee and control\nit at run time"]
-    fig, ax = new_fig("full")
-    ax.set_axis_off(); ax.set_xlim(-1, 101); ax.set_ylim(0, 40)
-    w, gap = 17.5, 3
-    xs = [10.5 + i * (w + gap) for i in range(4)]
-    for i, (x, n) in enumerate(zip(xs, names)):
-        fc = ACCENT if i == here else "#F1EFE8"
-        ax.add_patch(FancyBboxPatch((x, 18), w, 14, boxstyle="round,pad=0.3,rounding_size=1.5", fc=fc, ec="#8A857B"))
-        ax.text(x + w / 2, 25, n, ha="center", va="center", fontsize=7.5, color="white" if i == here else INK)
-    ax.text(xs[here] + w / 2, 35.5, label, ha="center", fontsize=7.5, fontweight="bold", color=ACCENT)
-    ax.add_patch(FancyArrowPatch((xs[here] + w / 2, 17), (xs[helps] + w / 2, 17), connectionstyle="arc3,rad=0.45", arrowstyle="-|>",
-                                 mutation_scale=14, color=ACCENT, lw=1.6))
-    ax.text((xs[here] + xs[helps]) / 2 + w / 2, 6, "what this result helps most", ha="center", fontsize=7.5, color=ACCENT)
-    ax.set_title("Where this notebook sits among approaches to AI safety", loc="left")
-    save_fig(fig, "safety_map", alt, nb, stamp=stamp)
     return fig
 
 

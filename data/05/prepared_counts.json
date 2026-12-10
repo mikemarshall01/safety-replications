@@ -1,0 +1,15 @@
+{
+  "base_pairs": 600,
+  "families": 30,
+  "confound": {
+    "0": {
+      "n": 100,
+      "words": 2471
+    },
+    "1": {
+      "n": 100,
+      "words": 2233
+    }
+  },
+  "source_sha256": "01c9a3e736cc222dadcf813ae5f4d8e8af4132d60065b11baefdc82ba3f91f17"
+}

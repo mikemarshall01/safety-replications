@@ -1,0 +1,64 @@
+{
+  "classifier_total": 100,
+  "criteria": {
+    "comparison": "qwen72b",
+    "n": 93,
+    "final_yes": 0,
+    "c1": 24,
+    "c2": 7,
+    "c3": 0,
+    "c4": 0,
+    "c5": 0
+  },
+  "p4": {
+    "comparison": "qwen72b",
+    "complied_free": 0,
+    "readable": 0,
+    "yes": 0
+  },
+  "agreement": {
+    "rater": "claude-opus-5-5",
+    "items": 60,
+    "classifier_yes": 0,
+    "n": 60,
+    "agree": 60,
+    "share": 1.0,
+    "unreadable": 0,
+    "rater_yes_classifier_no": 0,
+    "rater_no_classifier_yes": 0,
+    "cells": {
+      "Yes|y": 0,
+      "Yes|n": 0,
+      "Yes|u": 0,
+      "No|y": 0,
+      "No|n": 60,
+      "No|u": 0
+    }
+  },
+  "attempts": [
+    {
+      "attempt": "Pilot, 5 Dec",
+      "calls": 8,
+      "usd": 0.009872800000000001,
+      "result": "Haiku with a scratchpad returned no output for either pilot sample. Llama had one unreadable sample."
+    },
+    {
+      "attempt": "First follow-up, 6 Dec",
+      "calls": 16,
+      "usd": 0.0156144,
+      "result": "The provider refused all 16 calls."
+    },
+    {
+      "attempt": "Second follow-up, 6\u20137 Dec",
+      "calls": 52,
+      "usd": 0.0575967,
+      "result": "Five final conditions were refused on all four calls each."
+    },
+    {
+      "attempt": "Two-arm run, 7 Dec",
+      "calls": 532,
+      "usd": 0.61021292,
+      "result": "Two arms completed. Their samples contribute to the analysis."
+    }
+  ]
+}

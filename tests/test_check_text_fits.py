@@ -2,6 +2,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 import pytest
+from matplotlib.transforms import Affine2D
 
 import common.plots as plots
 
@@ -292,3 +293,38 @@ def test_a_credit_with_no_clear_place_among_the_labels_uses_the_strip(tmp_path):
     plt.close(fig)
     assert x_after == pytest.approx(0.995)  # back in the corner, not squeezed between labels
     assert y0_after > y0_before  # the axes rose to leave the strip
+
+
+def test_saved_figure_has_the_text_boxes_that_check_text_fits_measured(tmp_path, monkeypatch):
+    """Catches the saved figure drifting from the checked one: with square heatmaps under constrained layout, the
+    layout ran again at save and moved the axes (and their titles and labels) by about 18 px in the PNG and 24 px in the
+    SVG, so the check proved nothing about the saved files. Every text box in each saved draw must equal the last one
+    the check measured: to 1 px at 200 dpi for the PNG, and to 3 px for the SVG (text is measured at 72 dpi there, where
+    glyph widths differ by a few pixels; the layout shift it catches is 24 px)."""
+    checked, saved = [], {}
+    real = plots._layout_problems
+
+    def record(fig, texts, renderer, tolerance_px):
+        checked[:] = [(t.get_text(), t.get_window_extent(renderer).frozen()) for t in texts]
+        return real(fig, texts, renderer, tolerance_px)
+
+    def record_save(event):  # savefig draws at 200 dpi for the PNG and at 72 for the SVG; scale the SVG to 200 dpi
+        fig = event.canvas.figure
+        k = 200 / fig.dpi
+        saved[fig.dpi] = [(t.get_text(), t.get_window_extent(event.renderer).frozen().transformed(Affine2D().scale(k)))
+                          for t in fig.findobj(plt.Text) if t.get_visible() and t.get_text().strip()]
+
+    monkeypatch.setattr(plots, "_layout_problems", record)
+    fig, axs = plots.new_fig("full", ncols=2)
+    for ax in axs:
+        ax.imshow(np.arange(113 * 113).reshape(113, 113) % 113, origin="lower")
+        ax.set_title("30% of pairs to train on (dots)")
+        ax.set_xlabel("b")
+    fig.canvas.mpl_connect("draw_event", record_save)
+    plots.save_fig(fig, "a", "alt", "t", root=tmp_path)
+    plt.close(fig)
+    assert checked and set(saved) == {200, 72}  # a PNG draw and an SVG draw
+    for dpi, boxes in saved.items():
+        for text, box in checked:
+            assert any(t == text and np.allclose(box.extents, b.extents, atol=1 if dpi == 200 else 3) for t, b in boxes), (
+                f"{text!r}: the check measured {box.extents}, the {dpi} dpi save drew {[b.extents for t, b in boxes if t == text]}")

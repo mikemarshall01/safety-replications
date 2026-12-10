@@ -28,6 +28,10 @@ r2 = ["boto3"]
 devinterp = ["devinterp==2.0.1", "pyarrow==26.0.1"]
 # Notebooks 28 and 31: word lists and parquet files for the saved passages and the lens run.
 concepts = ["inflect>=7.6.0", "nltk>=3.10.4", "pyarrow>=26.0.1"]
+# The QLoRA training loop.
+finetune = ["torch", "transformers", "accelerate", "peft==0.22.0"]
+# The linear probe.
+probe = ["scikit-learn"]
 
 [dependency-groups]
 dev = ["pytest"]
@@ -35,5 +39,9 @@ dev = ["pytest"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-markers = ["api: calls a paid API (needs keys)", "gpu: needs a GPU or a model download"]
-addopts = "-m 'not api and not gpu'"
+markers = [
+  "api: calls a paid API (needs keys)",
+  "gpu: needs a GPU or a model download",
+  "slow: takes over 20 seconds; run on its own with -m slow",
+]
+addopts = "-m 'not api and not gpu and not slow'"

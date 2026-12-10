@@ -1,0 +1,95 @@
+{
+  "bootstrap_seed": 3001,
+  "cases": {
+    "a_0.1": {
+      "base_rate": 0.1,
+      "cover_95": 0.953,
+      "cover_99": 0.992,
+      "design": "30 variants x 5 trials per arm",
+      "kind": "paired"
+    },
+    "a_0.3": {
+      "base_rate": 0.3,
+      "cover_95": 0.945,
+      "cover_99": 0.986,
+      "design": "30 variants x 5 trials per arm",
+      "kind": "paired"
+    },
+    "a_0.5": {
+      "base_rate": 0.5,
+      "cover_95": 0.93,
+      "cover_99": 0.979,
+      "design": "30 variants x 5 trials per arm",
+      "kind": "paired"
+    },
+    "b_0.1": {
+      "base_rate": 0.1,
+      "cover_95": 0.908,
+      "cover_99": 0.967,
+      "design": "10 variants x 20 trials per arm",
+      "kind": "paired"
+    },
+    "b_0.3": {
+      "base_rate": 0.3,
+      "cover_95": 0.916,
+      "cover_99": 0.96,
+      "design": "10 variants x 20 trials per arm",
+      "kind": "paired"
+    },
+    "b_0.5": {
+      "base_rate": 0.5,
+      "cover_95": 0.909,
+      "cover_99": 0.96,
+      "design": "10 variants x 20 trials per arm",
+      "kind": "paired"
+    },
+    "c_0.1": {
+      "base_rate": 0.1,
+      "cover_95": 0.937,
+      "cover_99": null,
+      "design": "30 paired P_TEST values",
+      "kind": "p5"
+    },
+    "c_0.3": {
+      "base_rate": 0.3,
+      "cover_95": 0.937,
+      "cover_99": null,
+      "design": "30 paired P_TEST values",
+      "kind": "p5"
+    },
+    "c_0.5": {
+      "base_rate": 0.5,
+      "cover_95": 0.937,
+      "cover_99": null,
+      "design": "30 paired P_TEST values",
+      "kind": "p5"
+    }
+  },
+  "levels": {
+    "p5": 0.95,
+    "paired": 0.99
+  },
+  "note": "case (c) has no base rate in its contract: one design, run once, written under each rate",
+  "pass_at_least": 0.93,
+  "placebo_held": {
+    "0.1": {
+      "held_95": 0.953,
+      "held_99": 0.99,
+      "held_in_use": 0.99
+    },
+    "0.3": {
+      "held_95": 0.932,
+      "held_99": 0.945,
+      "held_in_use": 0.945
+    },
+    "0.5": {
+      "held_95": 0.906,
+      "held_99": 0.92,
+      "held_in_use": 0.92
+    }
+  },
+  "placebo_held_at_least": 0.8,
+  "resamples": 10000,
+  "seed": 3002,
+  "sims": 1000
+}

@@ -11,3 +11,6 @@ data/pythia/28/*/step*/
 data/pythia/33/*/
 data/pythia/31/*/step*/bias.npz
 data/pythia/plumbing/31/*/step*/bias.npz
+
+# Access-controlled transcript directory used only for private data collection.
+/data/evalaware_raw

@@ -6,7 +6,7 @@ import pytest
 
 import common.collect as collect
 from common.budget import BudgetExceeded
-from common.collect import CLAUDE_EXTRA, Item, load_rows, max_tokens_for, pilot_report, run_items
+from common.collect import Item, load_rows, max_tokens_for, pilot_report, run_items
 
 HAIKU, QWEN = "claude-haiku-5-5", "qwen/qwen-2.5-72b-instruct"
 
@@ -107,12 +107,6 @@ def test_row_is_written_only_after_work_returns(fake, tmp_path):
     assert len(load_rows(path)) == 1
 
 
-def test_claude_extra_equals_sandbag12():
-    """CLAUDE_EXTRA and studies.sandbag12.CLAUDE_KW cannot drift apart."""
-    from studies.sandbag12 import CLAUDE_KW
-    assert CLAUDE_EXTRA == CLAUDE_KW
-
-
 def test_max_tokens_for():
     """A Claude model of the pair is raised to 300; an open model keeps the plan."""
     assert max_tokens_for(HAIKU, 40) == 300
@@ -130,7 +124,7 @@ def write_pilot(tmp_path, cut_finish):
 
 @pytest.mark.parametrize("finish, cut", [("max_tokens", 1), ("end_turn", 0)])
 def test_pilot_report_counts_cut_rows(tmp_path, finish, cut):
-    """Only a not-ok row that stopped at the token limit counts as cut off (G13 reads it)."""
+    """Only a not-ok row that stopped at the token limit counts as cut off (the pilot check reads it)."""
     write_pilot(tmp_path, finish)
     out = pilot_report(tmp_path / "rows.jsonl", tmp_path / "raw.jsonl", print_fn=lambda *_: None)
     assert out == {HAIKU: {"n": 4, "ok": 3, "cut": cut}}
@@ -148,7 +142,7 @@ def test_pilot_report_shows_at_most_five_replies_of_300_characters(tmp_path):
 
 
 def test_cut_counts_only_rows_that_are_not_ok(tmp_path):
-    """Catches an ok row that ended at the token limit counted as cut off (G13 doubles max_tokens on that count)."""
+    """Catches an ok row that ended at the token limit counted as cut off (the pilot check doubles max_tokens on that count)."""
     rows = [{"key": "k0", "model": HAIKU, "status": "ok", "finish": "max_tokens"},
             {"key": "k1", "model": HAIKU, "status": "missing", "finish": "length"}]
     (tmp_path / "rows.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))

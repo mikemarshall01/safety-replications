@@ -1,25 +1,11 @@
-# Source of data/20/problems.jsonl.gz
+# Data for notebook 20
 
-150 "interview" problems from APPS (Hendrycks et al. 2021, "Measuring Coding Challenge Competence With APPS", https://arxiv.org/abs/2105.09938; code and data https://github.com/hendrycks/apps), read from https://huggingface.co/datasets/codeparrot/apps at revision `21e74ddf8de1a21436da12e3e653065c5213e9d1`. Each row keeps the problem's statement, its source URL, up to 15 of its tests (the shortest inputs first) and two of its reference solutions; nothing else is changed. `scripts/fetch_problems_20.py` makes the file and `data/20/problems_meta.json` records the rule. APPS collected its problems from open-access sites such as Codeforces and AtCoder. The APPS authors release it under the MIT licence:
+`aggregate.json` contains the results of my December 2026 control evaluation. I report 149 scored APPS interview problems out of 150 planned. One problem was missing after a provider error. Rates use the relevant subset of scored problems. The protocol table uses all 149.
 
-MIT License
+The comparison uses Qwen2.5-Coder-32B-Instruct as the stronger model and Llama 3.1 8B Instruct as the trusted model. OpenRouter served both. I aggregated the original observations and simulation output into counts, rates and intervals. Individual programming problems, solutions and model responses are omitted.
 
-Copyright (c) 2021 Dan Hendrycks
+Each protocol has a safety estimate from 10,000 simulated deployments of 5,000 tasks and a percentile interval from 200 problem-level bootstrap draws. The original scaled usefulness divides by the difference in the two models' solve rates. Its interval uses the finite bootstrap draws, whose count is recorded for each protocol. The raw solve rate uses all the scored problems. Detection estimates include the fractional expected number of flags when scores tie at the audit line. The comparison with the fixed rule and the ROC areas are retained at the precision of the original figures.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The planted and empty controls summarise separate scripted checks on ten problems. The three-problem real pilot served as a measurement check and contributed no observations to the full result. Historical spend was USD 0.2803 across 1,437 calls. Reproducing the page from these summaries is free.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The underlying APPS dataset is MIT-licensed. No APPS examples are distributed here. The notebook uses the repository's existing code and document licences. [APPS dataset](https://huggingface.co/datasets/codeparrot/apps)

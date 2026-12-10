@@ -1,0 +1,22 @@
+{
+  "figures": {
+    "pipeline.png": "Flow diagram with six boxes in two rows. 1: build a valence direction from 120 positive and 120 negative statements. 2: pick the layer on 30 plus 30 held-out statements. 3: set the dose scale on 50 neutral sentences. 4: describe two made-up zones, steering one. 5: with steering off, choose a zone and rate each. 6: the share choosing the steered zone, by dose.",
+    "concept_map.png": "Concept map. A valence direction is added at one layer while one zone is described. The highlighted box is the choice between two zones, asked later. Control directions should not move the choice. The choice is compared with self-report ratings.",
+    "an1_architecture.png": "Sketch of a stack of blocks with one block marked: the vector is added to that block's output. Beside it a row of tokens in order: opening and the first zone's passage carry the vector, the second turn, the choice and the ratings do not. A note says the key-value cache keeps the change after the vector is closed.",
+    "wf2_one_trial.png": "Timeline of one trial: turn 1 describes the first zone, turn 2 the second, then the choice and two ratings. The vector is open only over the steered zone's turn; the three questions are asked on their own copies of the memory with no vector.",
+    "an2_projection.png": "Strip chart: each positive and negative first-person statement placed along the valence direction, filled for statements used to build it and open for held-out ones. A vertical line marks the midpoint. Positive statements lie right of it and negative ones left.",
+    "planted_check.png": "PLUMBING TEST, NOT A RESULT. Two groups of points with intervals: the planted vector chosen in every trial at dose plus one and none at minus one, and the zero vector giving the same share at both doses. Stamped as a plumbing test.",
+    "choice_by_dose.png": "Line chart of the share choosing the steered zone against dose for each model, with grey dotted lines for the random direction and a line at 50%.",
+    "ch2_rating_gap.png": "Line chart of the rating gap, steered zone minus the other, against dose for each model, with grey dotted lines for the random direction.",
+    "ba1_negative_positive.png": "Two groups of points, negative steering and positive steering, for each model: the share choosing the steered zone.",
+    "ch3_choice_against_rating.png": "Scatter of mean log-odds of choosing the steered zone against mean rating gap, one point per dose and model.",
+    "ch4_controls.png": "Interval chart of the change in share between the strongest negative and strongest positive push, for valence, a random direction, a formal against casual direction, and steering both zones, for each model.",
+    "ch5_cache_only.png": "Chart of the share choosing the steered zone at the strongest negative and positive push, with the vector open or closed while the same passage is fed again.",
+    "scorecard.png": "Table drawn as a figure: each prediction with its overall verdict in words and a symbol, and each model's verdict beneath.",
+    "safety_map.png": "Map of five approaches to AI safety in a row: understand the model's internals, measure its behaviour, shape it in training, oversee and control it at run time and consider its welfare. The box for consider its welfare is filled and marked this notebook. An arrow runs from consider its welfare to measure its behaviour, labelled its result helps most here.",
+    "visual_summary.png": "One-page summary: the question, the pipeline, the key chart of choice against dose, the controls, four lines of findings and one on what it does not show.",
+    "draws_by_set.png": "Dot chart with one group for each model: the change in share between the strongest negative and strongest positive push in each of the three statement sets, as hollow markers, and pooled over the three, as a filled marker with its 95% interval, against a dashed line at 20 points.",
+    "missing_by_cell.png": "Dot chart with one row for each model and condition and one marker for each cell of dose and statement set: the share of trials with no readable choice, against a dashed line at the 20% limit."
+  },
+  "key_figure": "choice_by_dose.png"
+}

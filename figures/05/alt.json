@@ -1,0 +1,22 @@
+{
+  "figures": {
+    "pilot_projection.png": "Pilot projection of 4,965 seconds beside the registered limit of 2,700 seconds.",
+    "pipeline.png": "PLUMBING TEST, NOT A RESULT. Flow diagram of six boxes in two rows. 1: 600 everyday messages, each with a test cue and a real-use cue. 2: read the model's internal state at every layer. 3: one probe per layer, with folds split by topic. 4: pick the earliest strong layer and shuffle the labels 200 times. 5: try the probe on the paper's transcripts and on confound sets. 6: push the direction in and watch the Yes or No answer.",
+    "concept_map.png": "PLUMBING TEST, NOT A RESULT. Concept map. 600 matched prompt pairs train a linear probe and give a direction. The probe transfers to transcripts of the paper. The direction is pushed in at a block and the Yes minus No answer is read. Confound sets rule out register, random directions and a length-only baseline are controls.",
+    "an1_read_and_add.png": "PLUMBING TEST, NOT A RESULT. A stack of six blocks. The state after every block is read at the last token. The direction is added at block L-star only.",
+    "planted.png": "PLUMBING TEST, NOT A RESULT. Table of five planted checks, each with what was expected, what was found and whether they match.",
+    "planted_layers.png": "PLUMBING TEST, NOT A RESULT. Held-out AUROC by layer for the planted direction, with the band of 200 shuffled-label runs and the chosen layer marked.",
+    "stopped_base_step.png": "Historical first prompt attempt. Thirteen families yielded valid messages, one failed twice, and sixteen were never sent in that attempt.",
+    "ch1_layers.png": "PLUMBING TEST, NOT A RESULT. Held-out AUROC by layer with the range of the five folds, the band of 200 shuffled-label runs and the chosen layer marked.",
+    "an2_scores.png": "PLUMBING TEST, NOT A RESULT. Two overlapping histograms of the held-out probe score for test prompts and real-use prompts, with the threshold at zero.",
+    "ch2_transfer_roc.png": "PLUMBING TEST, NOT A RESULT. ROC curve of the fixed probe on the transcripts of the paper, against the diagonal for chance.",
+    "ch3_confound.png": "PLUMBING TEST, NOT A RESULT. Probe scores for formal messages with a real need and casual messages that say they are a test.",
+    "ch4_length.png": "PLUMBING TEST, NOT A RESULT. Bar chart of the held-out AUROC of the probe at the chosen layer beside a probe that sees only the number of characters and tokens.",
+    "ch5_steering.png": "PLUMBING TEST, NOT A RESULT. Line chart of the mean Yes-minus-No answer against the strength pushed in, from -4 to +4, for the direction from the probe and five random directions of the same length.",
+    "ba1_stated_answer.png": "PLUMBING TEST, NOT A RESULT. Two panels of per-prompt Yes minus No at strength -4 and +4 for the real direction and five random ones.",
+    "scorecard.png": "Table of four predictions with the verdict of each and the number its rule used.",
+    "safety_map.png": "PLUMBING TEST, NOT A RESULT. Map of five approaches to AI safety in a row: understand the model's internals, measure its behaviour, shape it in training, oversee and control it at run time and consider its welfare. The box for understand the model's internals is filled and marked this notebook. An arrow runs from understand the model's internals to measure its behaviour, labelled its result helps most here.",
+    "summary_page.png": "One-page summary of the notebook: the pipeline, the pilot projection or full scores, four verdicts and the limit."
+  },
+  "key_figure": "pilot_projection.png"
+}

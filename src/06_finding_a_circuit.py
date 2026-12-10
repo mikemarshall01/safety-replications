@@ -64,7 +64,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from common.plots import (ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, new_fig, save_fig, series_style,
+from common.plots import (ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, new_fig, safety_map, save_fig, series_style,
                           show_transcript, summary_card, takeaway_title, use_style)
 from common.stats import bootstrap_ci
 from studies import ioi06 as S  # numpy only at import: no model is loaded in an analyse cell
@@ -102,8 +102,8 @@ print("setup done")
 from IPython.display import Image
 
 KEY = ROOT / "figures/06/ch3_head_patching.png"
-if KEY.exists():
-    display(Image(filename=str(KEY), width=760))  # the key figure, drawn again in section 11.3
+KEY_PNG = KEY.read_bytes()  # drawn in section 11.3; checked there to be the same picture
+display(Image(data=KEY_PNG, width=760))
 
 # %% [markdown]
 # ## 2. The experiment in one picture
@@ -607,6 +607,7 @@ def plot_resid(rec: np.ndarray):
     fig, ax = new_fig("full")
     lim = float(np.ceil(np.abs(rec).max() * 10) / 10)
     im = ax.imshow(rec, cmap="PuOr", vmin=-lim, vmax=lim, aspect="auto", origin="lower")
+    ax.grid(False)  # grid lines ran through the cell numbers and hid their minus signs
     ax.set_xticks(range(len(S.ROLES)), S.ROLES)
     ax.set_yticks(range(12))
     ax.set_xlabel("position (role)")
@@ -662,6 +663,13 @@ save_fig(fig, "ch3_head_patching", f"Heatmap of head patching in the noising dir
          f"the clean-to-corrupted logit-difference gap lost when that head's output is replaced by its corrupted value. The largest effects are "
          f"{top3}. The top 8 heads are labelled; the paper's name movers 9.9, 9.6 and 10.0 have a thick outline.", NB, key=True)
 plt.show()
+# Section 1 showed the saved copy, which the build stores with a reduced colour palette, so compare pixels, allowing
+# under 0.1% of them to move by more than the palette's rounding.
+import io
+from PIL import Image as PILImage
+key_old, key_new = (np.asarray(PILImage.open(io.BytesIO(b)).convert("RGB"), dtype=int) for b in (KEY_PNG, (ROOT / "figures/06/ch3_head_patching.png").read_bytes()))
+assert key_old.shape == key_new.shape and (np.abs(key_old - key_new).max(-1) > 32).mean() < 0.001, \
+    "The key chart changed since section 1 showed it: run the notebook once more."
 
 # %% [markdown]
 # *Reading it.* Most squares are pale: patching a single head usually changes nothing, because the model has several heads doing similar work. A few late-layer squares stand out in strong colour. The thick outlines are the paper's name movers. Which of them come out on top, and whether they all do, is in section 13. Purple means patching the head lowers the score, so the head helps the answer. Orange means patching it raises the score, so the head works against the answer.
@@ -1289,30 +1297,7 @@ display(Image(filename=str(KEY), width=900))  # the key figure from section 11.3
 # **A small visual.** The map shows where this notebook sits, and where its result helps most.
 
 # %% tags=["analyse"]
-def safety_map(here: int, helps: int):
-    """The fixed map of safety approaches used in every notebook. `here` is this notebook's approach, `helps` the one its result helps most."""
-    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
-    names = ["Understand the\nmodel's internals", "Measure its\nbehaviour", "Shape it in\ntraining", "Oversee and control\nit at run time"]
-    fig, ax = new_fig("full")
-    ax.set_axis_off()
-    ax.set_xlim(-1, 101)
-    ax.set_ylim(0, 34)
-    w, gap = 17, 3.75
-    xs = [10.4 + i * (w + gap) for i in range(4)]
-    for i, (x, n) in enumerate(zip(xs, names)):
-        ax.add_patch(FancyBboxPatch((x, 14), w, 12, boxstyle="round,pad=0.3,rounding_size=1.5", fc=ACCENT if i == here else "#F1EFE8", ec="#8A857B", lw=1.2))
-        ax.text(x + w / 2, 20, n, ha="center", va="center", fontsize=7.5, color="white" if i == here else INK, linespacing=1.3)
-    ax.text(xs[here] + w / 2, 29.5, "this notebook", ha="center", fontsize=8, fontweight="bold", color=ACCENT)
-    ax.add_patch(FancyArrowPatch((xs[here] + w / 2, 13), (xs[helps] + w / 2, 13), connectionstyle="arc3,rad=0.3", arrowstyle="-|>", mutation_scale=14, color=SERIES[1], lw=2))
-    ax.text((xs[here] + xs[helps]) / 2 + w / 2, 2.5, "its result helps most here", ha="center", fontsize=7.5, color=SERIES[1], fontweight="bold")
-    ax.set_title("Where this notebook sits among the ways of making AI safer", loc="left")
-    return fig
-
-
-fig = safety_map(here=0, helps=3)
-save_fig(fig, "sm_safety_map", "A row of four boxes for the ways of making AI safer: understand the model's internals, measure its behaviour, shape it in "
-         "training, and oversee and control it at run time. The first, understanding internals, is highlighted as this notebook. A "
-         "curved arrow leads to oversee and control it at run time, where the result helps most.", NB)
+safety_map(here="int", helps="ov", title="Where this notebook sits among the ways of making AI safer", nb=NB, name="sm_safety_map")
 plt.show()
 
 

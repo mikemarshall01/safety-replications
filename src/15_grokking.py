@@ -67,7 +67,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
 
-from common.plots import (ACCENT, INK, MUTED, SERIES, before_after, concept_map, flow_diagram, new_fig, save_fig, series_style,
+from common.plots import (ACCENT, INK, MUTED, SERIES, before_after, concept_map, flow_diagram, new_fig, safety_map, save_fig, series_style,
                           show_transcript, summary_card, takeaway_title, use_style)
 from common.stats import wilson_interval
 from studies.fourier_15 import fourier_basis, fourier_weights, gini, key_frequencies
@@ -924,17 +924,10 @@ print(f"all {len(SHORT_CHECKS)} numbers quoted in section 1 match the saved tabl
 # 5. Does grokking happen beyond clean algorithmic tasks? [Liu et al. 2022](https://arxiv.org/abs/2210.01117) study it beyond algorithmic data. Next: repeat on a task with no exact rule.
 
 # %% tags=["analyse"]
-def safety_map(here: str, helps: list[tuple[str, str]], name: str, alt: str):
-    names = {"int": "Understand the model's\ninternals", "beh": "Measure its\nbehaviour", "tr": "Shape it\nin training", "ov": "Oversee and control\nit at run time"}
-    nodes = {names["int"]: (22, 40), names["beh"]: (78, 40), names["tr"]: (22, 12), names["ov"]: (78, 12)}
-    fig = concept_map(nodes=nodes, edges=[(names[here], names[h], label) for h, label in helps], highlight=[names[here]], title="Where this notebook sits among approaches to safety",
-                      nb=NB, name=name, alt=alt, box_w=22)
-    return fig
-
-
-fig = safety_map("int", [("tr", "measure internals during training"), ("ov", "read internals while it runs")], "safety_map",
-                 "Map of four approaches to AI safety: understand the model's internals (highlighted, this notebook), measure its behaviour, shape it in training, "
-                 "and oversee and control it at run time. Two arrows run from understanding internals: one to shaping the model in training, "
+fig = safety_map("int", [("tr", "measure internals during training"), ("ov", "read internals while it runs")],
+                 title="Where this notebook sits among approaches to safety", nb=NB,
+                 alt="Map of five approaches to AI safety: understand the model's internals (highlighted, this notebook), measure its behaviour, shape it in training, "
+                 "oversee and control it at run time, and consider its welfare. Two arrows run from understanding internals: one to shaping the model in training, "
                  "labelled measure internals during training, and one to overseeing and controlling it at run time, labelled read internals while it runs.")
 plt.show()
 

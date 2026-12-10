@@ -48,7 +48,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from common.plots import (ACCENT, INK, MUTED, SERIES, concept_map, new_fig, save_fig, show_transcript, summary_card, takeaway_title, use_style)
+from common.plots import (ACCENT, INK, MUTED, SERIES, concept_map, new_fig, safety_map, save_fig, show_transcript, summary_card, takeaway_title, use_style)
 from studies import analyse30 as A
 
 use_style()
@@ -571,9 +571,7 @@ display(Markdown(f"""
 
 **A small picture.** The map shows where this notebook sits among the main approaches to AI safety.
 """))
-safety_map(0, 2, "notebook 30", NB,
-           "Map of four safety approaches in a row: understand the model's internals, measure its behaviour, shape it in training, oversee and control it at run time. "
-           "The first box is filled and labelled notebook 30. A curved arrow runs from it to the third box, shape it in training, labelled what this result helps most.", stamp=STAMP)
+safety_map("int", "tr", label="what this result helps most", note="notebook 30", title="Where this notebook sits among approaches to AI safety", nb=NB, stamp=STAMP)
 plt.show()
 
 # %% [markdown]

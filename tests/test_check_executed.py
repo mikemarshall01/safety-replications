@@ -74,8 +74,9 @@ def test_size_budget(tmp_path):
     assert run(make_nb(tmp_path, nn="06", outputs=[long])) == 1
 
 
-def test_harmful_list_missing_for_07_is_loud_and_not_a_pass(tmp_path, capsys):
-    assert run(make_nb(tmp_path, nn="07")) == 2
+@pytest.mark.parametrize("nn", ["07", "10"])
+def test_harmful_list_missing_is_loud_and_not_a_pass(tmp_path, capsys, nn):
+    assert run(make_nb(tmp_path, nn=nn)) == 2
     out = capsys.readouterr().out
     assert "skipped: no list" in out and "NOT a pass" in out and "PASSED" not in out.splitlines()[-1]
 

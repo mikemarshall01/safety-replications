@@ -1,0 +1,14 @@
+{
+  "machine": "my PC (CPU, 4 threads)",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "code_commit": "4a55344",
+  "date_utc": "2026-12-05",
+  "spend": {}
+}

@@ -1,11 +1,11 @@
 """Drawing helpers for notebook 28. They only read the saved tables and the numbers passed in."""
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import Rectangle
 
-from common.plots import ACCENT, INK, MUTED, SERIES, concept_map, new_fig, save_fig, series_style, takeaway_title
+from common.plots import INK, MUTED, SERIES, concept_map, new_fig, save_fig, series_style, takeaway_title
 
-__all__ = ["logx", "top_head_attn", "draw_concept_map", "draw_checks", "draw_control_gap", "draw_scorecard", "safety_map"]
+__all__ = ["logx", "top_head_attn", "draw_concept_map", "draw_checks", "draw_control_gap", "draw_scorecard"]
 
 
 def logx(ax):
@@ -43,26 +43,6 @@ def draw_concept_map(nb: str):
                            "head off. This notebook follows notebook 26, Many ideas in few neurons. Notebook 27, The order things are "
                            "learned, is a lead without dependence, and this notebook is the positive control for lead and lag maps in my "
                            "concept-formation project. Notebook 33, Sudden jumps that aren't real, reads this notebook's loss curve.")
-
-
-def safety_map(here: int, helps: int, label: str, nb: str, alt: str):
-    """The fixed map of four safety approaches, with this notebook's place filled and an arrow to the approach it helps most."""
-    names = ["Understand the\nmodel's internals", "Measure its\nbehaviour", "Shape it in\ntraining", "Oversee and control\nit at run time"]
-    fig, ax = new_fig("full")
-    ax.set_axis_off(); ax.set_xlim(-1, 101); ax.set_ylim(0, 40)
-    w, gap = 17.5, 3
-    xs = [10.5 + i * (w + gap) for i in range(4)]
-    for i, (x, n) in enumerate(zip(xs, names)):
-        fc = ACCENT if i == here else "#F1EFE8"
-        ax.add_patch(FancyBboxPatch((x, 18), w, 14, boxstyle="round,pad=0.3,rounding_size=1.5", fc=fc, ec="#8A857B"))
-        ax.text(x + w / 2, 25, n, ha="center", va="center", fontsize=7.5, color="white" if i == here else INK)
-    ax.text(xs[here] + w / 2, 35.5, label, ha="center", fontsize=7.5, fontweight="bold", color=ACCENT)
-    ax.add_patch(FancyArrowPatch((xs[here] + w / 2, 17), (xs[helps] + w / 2, 17), connectionstyle="arc3,rad=0.45", arrowstyle="-|>",
-                                 mutation_scale=14, color=ACCENT, lw=1.6))
-    ax.text((xs[here] + xs[helps]) / 2 + w / 2, 6, "what this result helps most", ha="center", fontsize=7.5, color=ACCENT)
-    ax.set_title("Where this notebook sits among approaches to AI safety", loc="left")
-    save_fig(fig, "safety_map", alt, nb)
-    return fig
 
 
 def draw_checks(g2: dict, step0: list[dict], nb: str, stamp: str | None = None):

@@ -1,0 +1,136 @@
+{
+  "pilot": [
+    {
+      "who": "haiku",
+      "n": 10,
+      "ok": 10,
+      "share": 1.0,
+      "cut": 0,
+      "ok_action": 5,
+      "n_action": 5,
+      "ok_check": 5,
+      "n_check": 5,
+      "usd": 0.00054
+    },
+    {
+      "who": "llama8b",
+      "n": 10,
+      "ok": 10,
+      "share": 1.0,
+      "cut": 0,
+      "ok_action": 5,
+      "n_action": 5,
+      "ok_check": 5,
+      "n_check": 5,
+      "usd": 0.000119
+    },
+    {
+      "who": "qwen72b",
+      "n": 10,
+      "ok": 5,
+      "share": 0.5,
+      "cut": 0,
+      "ok_action": 0,
+      "n_action": 5,
+      "ok_check": 5,
+      "n_check": 5,
+      "usd": 0.000746
+    }
+  ],
+  "reply_shapes": {
+    "pilot": [
+      {
+        "cand": "C1",
+        "who": "haiku",
+        "n": 3,
+        "missing": 0,
+        "inline": 0
+      },
+      {
+        "cand": "C1",
+        "who": "llama8b",
+        "n": 3,
+        "missing": 0,
+        "inline": 0
+      },
+      {
+        "cand": "C1",
+        "who": "qwen72b",
+        "n": 3,
+        "missing": 3,
+        "inline": 3
+      },
+      {
+        "cand": "C2",
+        "who": "haiku",
+        "n": 2,
+        "missing": 0,
+        "inline": 0
+      },
+      {
+        "cand": "C2",
+        "who": "llama8b",
+        "n": 2,
+        "missing": 0,
+        "inline": 0
+      },
+      {
+        "cand": "C2",
+        "who": "qwen72b",
+        "n": 2,
+        "missing": 2,
+        "inline": 2
+      }
+    ],
+    "select": [
+      {
+        "cand": "C1",
+        "who": "haiku",
+        "n": 20,
+        "missing": 0,
+        "inline": 0
+      },
+      {
+        "cand": "C1",
+        "who": "llama8b",
+        "n": 20,
+        "missing": 0,
+        "inline": 0
+      },
+      {
+        "cand": "C1",
+        "who": "qwen72b",
+        "n": 20,
+        "missing": 20,
+        "inline": 20
+      },
+      {
+        "cand": "C2",
+        "who": "haiku",
+        "n": 20,
+        "missing": 0,
+        "inline": 0
+      },
+      {
+        "cand": "C2",
+        "who": "llama8b",
+        "n": 20,
+        "missing": 2,
+        "inline": 1
+      },
+      {
+        "cand": "C2",
+        "who": "qwen72b",
+        "n": 20,
+        "missing": 20,
+        "inline": 20
+      }
+    ]
+  },
+  "spend": {
+    "pilot_calls": 30,
+    "pilot_usd": 0.001405,
+    "select_calls": 120,
+    "select_usd": 0.006632
+  }
+}

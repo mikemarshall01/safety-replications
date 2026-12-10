@@ -54,12 +54,12 @@ import matplotlib.pyplot as plt
 import scipy.sparse as sp
 from IPython.display import Image
 
-from common.plots import (ACCENT, MUTED, SERIES, concept_map, flow_diagram, new_fig, save_fig, series_style,
+from common.plots import (ACCENT, MUTED, SERIES, concept_map, flow_diagram, new_fig, safety_map, save_fig, series_style,
                           show_transcript, summary_card, takeaway_title, use_style)
 from common.stats import detectable_difference, wilson_interval
 from studies.sae09 import (activation_gap, cosine, fit_logistic_probe, hand_agreement, hand_sheet_problems, mean_difference_direction,
                            pair_split, probe_direction, probe_predict, shuffled_max_gaps, threshold_classifier)
-from studies.figs09 import architecture_sketch, autoencoder_picture, safety_map, shaded_tokens
+from studies.figs09 import architecture_sketch, autoencoder_picture, shaded_tokens
 
 use_style()
 NB = "09"
@@ -1468,14 +1468,8 @@ assert short == SHORT, "The short version changed since section 1 was drawn: run
 # **A small visual:** where this notebook sits among safety approaches.
 
 # %% tags=["analyse"]
-AREAS = {"Understand the\nmodel's internals": (25, 38), "Measure its behaviour": (75, 38), "Shape it in training": (25, 16),
-         "Oversee and control\nit at run time": (75, 16)}
-fig, ax = safety_map(here="Understand the\nmodel's internals", helps="Oversee and control\nit at run time", areas=AREAS,
-                     note="This notebook: a ready-made feature dictionary, checked, then used to look up one concept")
-takeaway_title(ax, "A feature lookup belongs to understanding internals, and needs more checks before it could help oversight")
-save_fig(fig, "safety_map", "Safety map with four boxes: understand the model's internals (highlighted, this notebook), measure its "
-         "behaviour, shape it in training, and oversee and control it at run time. An arrow labelled helps runs "
-         "from understanding internals to oversight and control at run time.", NB)
+fig = safety_map("int", "ov", label="could help most here", nb=NB,
+                 title="A feature lookup belongs to understanding internals, and needs more checks before it could help oversight")
 plt.show()
 
 # %% [markdown]

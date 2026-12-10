@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "mode": "pilot",
+  "n_prompts": 500,
+  "device": "mps",
+  "seconds": 91.0,
+  "paid_api_calls": 0,
+  "torch": "2.15.0",
+  "date": "2026-12-04"
+}

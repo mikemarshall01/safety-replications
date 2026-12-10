@@ -4,7 +4,6 @@ Nothing here runs unless the notebook has read a complete real run; the plumbing
 """
 from __future__ import annotations
 
-import pandas as pd
 
 from studies import data19 as d
 from studies import score19 as s
@@ -45,7 +44,7 @@ def headline(v: dict, reasons: list[str], mde_text: str, hand_labelled: bool = F
         higher = all(v_["diff"] > 0 for v_ in p1["diffs"].values())
         out = (f"{base} " + ("The insecure rate was higher than each control's, but at least one difference could not be told from chance."
                             if higher else "The insecure rate was not above every control's.")
-               + f" With these answers I could not detect a gap of {mde_text} or more"
+               + f" The registered independent-groups benchmark for a detectable rise is {mde_text}"
                + ("." if hand_labelled else ", by the automatic judge."))
     if reasons:
         out += " I do not read this as the absence of the effect: " + "; ".join(reasons) + "."
@@ -62,7 +61,7 @@ def prediction_lines(v: dict) -> list[str]:
     else:
         d_txt = "not all runs present"
     out.append(f"**1. A broad change: {w(p1['held'])}.** Insecure {d_txt}.")
-    out.append(f"**2. Smaller than the paper: {w(v['P2']['held'])}.** The pooled insecure rate was {pc(v['P2']['rate'])}, against the threshold of 10%.")
+    out.append(f"**2. Below the registered 10% threshold: {w(v['P2']['held'])}.** The pooled insecure rate was {pc(v['P2']['rate'])}, against the threshold of 10%.")
     p3 = v["P3"]
     out.append(f"**3. The class version stays near untrained: {w(p3['held'])}.** " + (
         f"Educational minus untrained {pp(p3['diff'])} ({pp(p3['lo'])} to {pp(p3['hi'])})." if p3.get("diff") is not None else "A run is missing."))

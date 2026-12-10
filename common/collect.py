@@ -8,7 +8,6 @@ from pathlib import Path
 from common.budget import BudgetExceeded
 from common.llm import _estimate_in, chat
 
-# The same pair as studies.sandbag12.CLAUDE_KW (a test keeps the two equal).
 CLAUDE_EXTRA = {"claude-haiku-5-5": {"thinking": {"type": "disabled"}, "output_config": {"effort": "low"}},
                 "claude-sonnet-5-5": {"thinking": {"type": "between_tools"}, "output_config": {"effort": "low"}}}
 OPEN_EXTRA = {"temperature": 1.0}  # open models through OpenRouter; Claude models reject temperature

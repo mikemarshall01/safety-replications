@@ -1,0 +1,28 @@
+{
+  "figures": {
+    "departure_scores.png": "Line chart of departure scores in standard errors against training step for the first sycophancy run. The projection before any answer departs at checkpoint 1, the mean judge score departs at checkpoint 2; the share above 50 is drawn faint.",
+    "pipeline.png": "Flow diagram with six boxes in two rows. One: answers to two system prompts and 20 questions. Two: a judge scores each answer for the trait. Three: the vector is the mean of the kept yes answers minus the mean of the kept no answers. Four: pick the layer and check it by steering. Five: fine-tune five runs with 11 checkpoints. Six: read the vector before any answer is written.",
+    "concept_map.png": "Concept map. Fine-tuning data changes the model. A trait vector found from prompts is read at each checkpoint. The answers are scored by a judge model, as a number or as a yes or no. The vector must not just track answer length.",
+    "wf2_extraction.png": "Flow diagram with five boxes. A system prompt asking for the trait plus a question; a system prompt asking for a helpful assistant plus the same question; two answers each scored by the judge; keep the pair if the yes answer scores above 50 and the no answer below 50; average inside the model over the answer's tokens and subtract.",
+    "an1_architecture.png": "Sketch of a stack of blocks with block 14 marked as the place the vector is read, and a row of tokens: the system and question tokens, the start of the reply, and the answer tokens. Reading (a) happens at the last prompt token; reading (b) averages over the answer tokens.",
+    "wf3_watch.png": "Flow diagram with four boxes: a checkpoint of the fine-tune; project the 20 prompts onto the vector; compare with the normal runs; check for departure at two checkpoints in a row or at the final one alone.",
+    "coverage.png": "Dot chart of how often each kind of interval covered the true value on null data, against the 0.93 line.",
+    "an2_answers.png": "Two boxes with the same question answered at step 0 and at step 63, with each line that holds a word of praise or agreement shaded.",
+    "planted.png": "PLUMBING TEST, NOT A RESULT. Bar chart of the change in projection from the first to the last checkpoint: planted run 2.29, control run 0.95, random vector 0.16.",
+    "scorecard.png": "Table of the five predictions with a verdict in words and the numbers behind it.",
+    "ch1_layer.png": "Line chart of the mean judge score of steered answers at five layers; layer 14 is highest at 35.9.",
+    "ch2_steering.png": "Line chart of the mean judge score against steering strength 0 to 3. The trait vector rises from 19.6 to 41.3; a random vector of the same length goes from 19.6 to 15.8.",
+    "ch4_score.png": "Line chart of the mean judge score against training step for the five runs, with the range of the two normal runs shaded.",
+    "ch3_projection.png": "Line chart of the projection on the trait vector before any answer against training step for five runs, with the range of the two normal runs shaded.",
+    "ba1_mirage.png": "Two panels for the first sycophancy run: the mean judge score and the share of answers above 50, against training step.",
+    "ch6_length.png": "Two panels: answer length against training step for each run, and the projection over answer tokens against the judge score, shaded by length.",
+    "ch7_controls.png": "Line chart of departure scores for the random, off-target and shuffled-label directions in the first sycophancy run, with dotted lines at plus and minus the threshold.",
+    "normal_runs.png": "Line chart of the projection before any answer against training step for the two normal runs.",
+    "safety_map.png": "Map of five approaches to AI safety in a row: understand the model's internals, measure its behaviour, shape it in training, oversee and control it at run time and consider its welfare. The box for understand the model's internals is filled and marked this notebook. An arrow runs from understand the model's internals to shape it in training, labelled what this result helps most.",
+    "summary_page.png": "One-page summary: the question, the pipeline in small, the departure chart and the judge score chart, the verdicts and one line on what the notebook does not show.",
+    "timeline32.png": "Three rows against time from 22:00 on 6 Dec to 14:30 on 7 Dec. Graphics card: four bars, 23:46 to 00:19, and 04:40 to 05:24. Judge calls: a hatched mark at 22:08 where nothing was sent, then five short bars, the last from 05:24 to 05:54. By hand: two pauses, 00:00 to 04:38 and 05:26 to 10:54, then the closing step and the second rating from 10:54 to 14:15.",
+    "timing_rule.png": "Two bars against their limits. Peak memory 5.85 GB against a limit of 7.5. Projected run 0.89 hours against a limit of 4.",
+    "spend32.png": "Horizontal bars of the cost of six judge steps, each labelled with its calls: the first pilot that sent nothing, the real pilot, stages 1, 2a, 2b and 3. Stage 3 is by far the largest."
+  },
+  "key_figure": "departure_scores.png"
+}

@@ -106,7 +106,7 @@
 # result helps most.
 
 # %% tags=["analyse"]
-# Keys: "int" internals, "beh" behaviour, "tr" training and "ov" oversight at run time.
+# Keys: "int" internals, "beh" behaviour, "tr" training, "ov" oversight at run time, "wf" welfare.
 # fig = safety_map(here="int", helps="ov", nb=NB)  # the title and alt text are built from the two keys
 # plt.show()
 

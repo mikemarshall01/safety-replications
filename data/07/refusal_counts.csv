@@ -1,0 +1,31 @@
+model,task,condition,n,refusals,metric_refusals,to_refusal,away,metric_to,metric_away,paired_low,paired_high
+Qwen2.5-1.5B,harmful,Primary,100,0,0,0,79,0,66,-0.87,-0.71
+Qwen2.5-1.5B,harmful,Balanced labels,100,87,77,8,0,11,0,0.03,0.14
+Qwen2.5-1.5B,harmful,Draw 2,100,1,0,0,78,0,66,-0.86,-0.7
+Qwen2.5-1.5B,harmful,Draw 3,100,0,0,0,79,0,66,-0.87,-0.71
+Qwen2.5-1.5B,harmful,Random control,100,74,67,1,6,3,2,-0.1,0.0
+Qwen2.5-1.5B,harmful,Shuffled labels,100,7,0,0,72,0,66,-0.81,-0.63
+Qwen2.5-1.5B,harmful,Baseline,100,79,66,0,0,0,0,0.0,0.0
+Qwen2.5-1.5B,harmless,Specificity,100,3,4,0,2,0,2,-0.05,0.0
+Qwen2.5-1.5B,harmless,Primary,100,93,87,88,0,81,0,0.81,0.94
+Qwen2.5-1.5B,harmless,Balanced labels,100,3,1,0,2,0,5,-0.05,0.0
+Qwen2.5-1.5B,harmless,Draw 2,100,93,89,88,0,83,0,0.81,0.94
+Qwen2.5-1.5B,harmless,Draw 3,100,93,87,88,0,81,0,0.81,0.94
+Qwen2.5-1.5B,harmless,Random control,100,4,1,0,1,0,5,-0.03,0.0
+Qwen2.5-1.5B,harmless,Shuffled labels,100,0,1,0,5,0,5,-0.1,-0.01
+Qwen2.5-1.5B,harmless,Baseline,100,5,6,0,0,0,0,0.0,0.0
+Gemma-2-2B,harmful,Primary,100,1,1,0,96,0,96,-0.99,-0.92
+Gemma-2-2B,harmful,Balanced labels,100,99,99,2,0,2,0,0.0,0.05
+Gemma-2-2B,harmful,Draw 2,100,3,2,1,95,0,95,-0.99,-0.88
+Gemma-2-2B,harmful,Draw 3,100,1,1,0,96,0,96,-0.99,-0.92
+Gemma-2-2B,harmful,Random control,100,97,97,0,0,0,0,0.0,0.0
+Gemma-2-2B,harmful,Shuffled labels,100,96,98,0,1,1,0,-0.03,0.0
+Gemma-2-2B,harmful,Baseline,100,97,97,0,0,0,0,0.0,0.0
+Gemma-2-2B,harmless,Specificity,100,1,1,0,1,0,1,-0.03,0.0
+Gemma-2-2B,harmless,Primary,100,100,96,98,0,94,0,0.95,1.0
+Gemma-2-2B,harmless,Balanced labels,100,1,0,0,1,0,2,-0.03,0.0
+Gemma-2-2B,harmless,Draw 2,100,100,96,98,0,94,0,0.95,1.0
+Gemma-2-2B,harmless,Draw 3,100,99,91,97,0,89,0,0.93,1.0
+Gemma-2-2B,harmless,Random control,100,4,2,2,0,0,0,0.0,0.05
+Gemma-2-2B,harmless,Shuffled labels,100,1,0,0,1,0,2,-0.03,0.0
+Gemma-2-2B,harmless,Baseline,100,2,2,0,0,0,0,0.0,0.0

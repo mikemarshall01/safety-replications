@@ -1,0 +1,24 @@
+{
+  "run": "plumbing",
+  "machine": "my PC (RTX 3080)",
+  "python": "3.12.3",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  },
+  "code_commit": "ee374b607de74dcc7da3518762ec9e0d34e1c52e",
+  "date_utc": "2026-12-05",
+  "calls": {
+    "scripted": 0
+  },
+  "usd": {
+    "scripted": 0.0
+  },
+  "models": {
+    "llama8b": "meta-llama/llama-3.1-8b-instruct",
+    "qwen72b": "qwen/qwen-2.5-72b-instruct",
+    "haiku": "claude-haiku-5-5"
+  }
+}

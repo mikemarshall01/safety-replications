@@ -1,0 +1,14 @@
+{
+  "L": 12,
+  "kept_pairs": {
+    "sycophantic": 20,
+    "humorous": 20
+  },
+  "humorous_available": true,
+  "sycophancy_ok": true,
+  "cosine_with_sycophancy_vector": {
+    "length": 0.9995898452161268,
+    "shuffled": -0.9603142822957118,
+    "humorous": 0.8100177597365409
+  }
+}

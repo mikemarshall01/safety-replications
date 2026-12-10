@@ -1,0 +1,21 @@
+{
+  "unit": "qwen7b",
+  "layer_star": 0,
+  "steer_layer": 23,
+  "n_layers": 24,
+  "width": 896,
+  "yes_no_mass": 0.9993908007128526,
+  "transfer_dropped": 0,
+  "seconds": 547.4,
+  "plant": "steer",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "load_s": 1.5,
+  "versions": {
+    "torch": "2.15.0+cu132",
+    "transformers": "5.23.0",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.5"
+  },
+  "device": "cuda",
+  "gpu": "GeForce RTX 3080"
+}

@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "mode": "full",
+  "n_prompts": 19987,
+  "n_scored": 19987,
+  "n_missing": 0,
+  "device": "cuda",
+  "gpu": "NVIDIA RTX A4500",
+  "seconds": 1436.7,
+  "paid_api_calls": 0,
+  "torch": "2.9.1+cu128",
+  "transformers": "5.25.1",
+  "date": "2026-12-05",
+  "n_chunks": 40,
+  "written": 40,
+  "skipped": 0,
+  "stopped_at_deadline": false,
+  "pilot_stop": false,
+  "machine": "RunPod",
+  "pod": {
+    "pod_id": "b3kpdv20celz55",
+    "gpu": "rtx_a4500_secure",
+    "rate": 0.25,
+    "rate_source": "costPerHr returned by RunPod",
+    "hours": 0.4241449138853285,
+    "usd": 0.1089
+  }
+}

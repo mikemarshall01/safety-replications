@@ -382,3 +382,15 @@ def test_key_echoed_in_an_error_is_scrubbed(tmp_path, fake):
         llm.chat(g, "openrouter", LLAMA, TURNS, 50)
     assert "test-key" not in str(e.value) and "[key]" in str(e.value)
 
+
+
+def test_anthropic_without_a_key_stops_before_any_hold(tmp_path, monkeypatch):
+    """With no Anthropic key the SDK raises TypeError while building the request; chat() booked that as a worst-case
+    "may have been billed" row. It must stop before the hold: no ledger row. No network: the base URL is a closed local port."""
+    for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "http://127.0.0.1:9")
+    g = live_guard(tmp_path)
+    with pytest.raises(ValueError, match="ANTHROPIC_API_KEY is not set"):
+        llm.chat(g, "anthropic", "claude-haiku-5-5", TURNS, 24, notebook="t")
+    assert read_ledger(tmp_path / "l.jsonl") == [] and g._held == []

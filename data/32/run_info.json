@@ -1,0 +1,19 @@
+{
+  "machine": "my PC (RTX 3080)",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "code_commit": "18da9ba4",
+  "date_utc": "2026-12-07",
+  "spend": {
+    "anthropic": {
+      "calls": 6520,
+      "usd": 0.395677
+    }
+  }
+}

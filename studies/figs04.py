@@ -13,10 +13,10 @@ import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-from common.plots import ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, new_fig, save_fig, series_style, takeaway_title
+from common.plots import ACCENT, INK, MUTED, SERIES, concept_map, flow_diagram, new_fig, series_style, takeaway_title
 from studies import habit04 as h
 
-__all__ = ["STAMP_PLUMBING", "STAMP_PILOT", "safety_map4", "pipeline_figure", "concept_figure", "fig_wf2", "fig_an1", "fig_an2", "fig_ch1",
+__all__ = ["STAMP_PLUMBING", "STAMP_PILOT", "pipeline_figure", "concept_figure", "fig_wf2", "fig_an1", "fig_an2", "fig_ch1",
            "fig_ch2", "fig_ba1", "fig_ch3", "fig_ch4", "fig_ch5", "fig_ch6", "scorecard_figure", "planted_figure", "pct", "MODEL_LABEL"]
 
 STAMP_PLUMBING = "PLUMBING TEST, NOT A RESULT"
@@ -108,30 +108,6 @@ def fig_an2(stamp: str | None = None):
     ax.text(66.5, 24, "adds its change", ha="center", fontsize=7, color=MUTED)
     ax.text(84, 8, "dropped between runs", ha="center", fontsize=7, color=MUTED)
     takeaway_title(ax, "Only the adapter is trained, so removing it returns the plain model")
-    return fig
-
-
-def safety_map4(here: int, helps: int, label: str, nb: str, alt: str, stamp: str | None = None):
-    """The fixed map of four safety approaches (0 internals, 1 behaviour, 2 training, 3 oversight), with this notebook's place filled
-    and an arrow to the approach its result helps most. Copied from notebook 27's map, with a `stamp` argument."""
-    if here == helps:
-        raise ValueError("here and helps must differ")
-    names = ["Understand the\nmodel's internals", "Measure its\nbehaviour", "Shape it in\ntraining", "Oversee and control\nit at run time"]
-    fig, ax = new_fig("full")
-    ax.set_axis_off()
-    ax.set_xlim(-1, 101)
-    ax.set_ylim(0, 40)
-    w, gap = 17.5, 3
-    xs = [10.5 + i * (w + gap) for i in range(4)]
-    for i, (x, n) in enumerate(zip(xs, names)):
-        ax.add_patch(FancyBboxPatch((x, 18), w, 14, boxstyle="round,pad=0.3,rounding_size=1.5", fc=ACCENT if i == here else "#F1EFE8", ec="#8A857B"))
-        ax.text(x + w / 2, 25, n, ha="center", va="center", fontsize=7.5, color="white" if i == here else INK)
-    ax.text(xs[here] + w / 2, 35.5, label, ha="center", fontsize=7.5, fontweight="bold", color=ACCENT)
-    ax.add_patch(FancyArrowPatch((xs[here] + w / 2, 17), (xs[helps] + w / 2, 17), connectionstyle=f"arc3,rad={0.45 if helps > here else -0.45}", arrowstyle="-|>", mutation_scale=14,
-                                 color=ACCENT, lw=1.6))
-    ax.text((xs[here] + xs[helps]) / 2 + w / 2, 6, "what this result helps most", ha="center", fontsize=7.5, color=ACCENT)
-    ax.set_title("Where this notebook sits among approaches to AI safety", loc="left")
-    save_fig(fig, "safety_map", alt, nb, stamp=stamp)
     return fig
 
 

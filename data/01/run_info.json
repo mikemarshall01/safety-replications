@@ -1,0 +1,8 @@
+{
+  "status_text": "Complete. Full run, including missing replies: 5,080. All published results are aggregate measurements.",
+  "models": "Haiku 5.5, Sonnet 5.5 and Qwen3.5 9B",
+  "sizes": "Arm A: 80 benchmark transcripts. Arm B: 118 study pairs and 200 benign calibration items.",
+  "run_date": "4 to 7 December 2026",
+  "spend_text": "6.560 USD in 6,339 paid calls, including the pilot and the three resend attempts",
+  "pilot_rows": 23
+}

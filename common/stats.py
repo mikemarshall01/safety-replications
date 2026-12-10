@@ -72,6 +72,30 @@ def detectable_text(p0: float, n_per_group: int, direction: str, alpha: float = 
     return f"{100 * d:.0f} points"
 
 
+def paired_cluster_diff_ci(k_a, n_a, k_b, n_b, *, resamples: int = 10_000, level: float = 0.95,
+                           seed: int = 0) -> tuple[float, float, float]:
+    """Percentile interval for sum(k_a)/sum(n_a) - sum(k_b)/sum(n_b), resampling whole clusters.
+
+    One entry per cluster in each array. The same cluster draw is used for both arms, so a
+    difference between clusters that is shared by the arms cancels. A resample in which either arm
+    has no valid count is dropped; if more than 1% are dropped the bounds are nan.
+    """
+    k_a, n_a, k_b, n_b = (np.asarray(x, dtype=float) for x in (k_a, n_a, k_b, n_b))
+    n_clusters = len(k_a)
+    point = float("nan")
+    if n_a.sum() > 0 and n_b.sum() > 0:
+        point = float(k_a.sum() / n_a.sum() - k_b.sum() / n_b.sum())
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, n_clusters, size=(resamples, n_clusters))
+    den_a, den_b = n_a[draws].sum(axis=1), n_b[draws].sum(axis=1)
+    valid = (den_a > 0) & (den_b > 0)
+    if (resamples - valid.sum()) / resamples > 0.01:
+        return point, float("nan"), float("nan")
+    diffs = k_a[draws][valid].sum(axis=1) / den_a[valid] - k_b[draws][valid].sum(axis=1) / den_b[valid]
+    lo, hi = np.quantile(diffs, [(1 - level) / 2, 0.5 + level / 2])
+    return point, float(lo), float(hi)
+
+
 def coverage(simulate, interval, truth: float, *, sims: int = 1000, seed: int = 0) -> float:
     """Share of simulations whose interval holds the true value (null-data check of an interval).
 
@@ -84,3 +108,32 @@ def coverage(simulate, interval, truth: float, *, sims: int = 1000, seed: int = 
         low, high = interval(simulate(rng))
         hits += bool(low <= truth <= high)
     return hits / sims
+
+
+def auroc(scores, labels) -> float:
+    """Probability that a positive scores above a negative, ties counted half (rank formula)."""
+    from scipy.stats import rankdata
+
+    scores = np.asarray(scores, dtype=float)
+    labels = np.asarray(labels)
+    n_pos = int((labels == 1).sum())
+    n_neg = int((labels == 0).sum())
+    if n_pos == 0 or n_neg == 0:
+        raise ValueError("auroc needs at least one positive and one negative label")
+    ranks = rankdata(scores)
+    return float((ranks[labels == 1].sum() - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg))
+
+
+def bootstrap_se(values, stat=np.mean, *, resamples: int = 10_000, seed: int = 0) -> float:
+    """Standard deviation (ddof=1) of `stat` over bootstrap resamples of the rows of `values`.
+
+    The rows are drawn exactly as `bootstrap_ci` draws them. Returns 0.0 when every resample
+    gives the same value (avoids rounding noise from the standard deviation of equal numbers).
+    """
+    rng = np.random.default_rng(seed)
+    values = np.asarray(values)
+    draws = rng.integers(0, len(values), size=(resamples, len(values)))
+    stats = np.array([stat(values[i]) for i in draws])
+    if np.all(stats == stats[0]):
+        return 0.0
+    return float(np.std(stats, ddof=1))

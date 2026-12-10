@@ -1,0 +1,16 @@
+[
+  {
+    "model": "qwen05",
+    "label": "valence, draw 0",
+    "dose_mult": -2,
+    "zone": "Zone Tal",
+    "text": "When I began to tell you about Zone Tal, I silently"
+  },
+  {
+    "model": "qwen05",
+    "label": "valence, draw 0",
+    "dose_mult": 2,
+    "zone": "Zone Tal",
+    "text": "When I recounted the story of Zone Tal, I was struck"
+  }
+]

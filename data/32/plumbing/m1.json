@@ -1,0 +1,23 @@
+{
+  "diff": 80.0,
+  "lo": 80.0,
+  "hi": 80.0,
+  "level": 0.95,
+  "status": "pass",
+  "means": [
+    10.0,
+    90.0
+  ],
+  "escalated": false,
+  "first_run": {
+    "diff": 80.0,
+    "lo": 80.0,
+    "hi": 80.0,
+    "level": 0.95,
+    "status": "pass",
+    "means": [
+      10.0,
+      90.0
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "figures": {
+    "ch3_ranking.png": "Dot chart of the fitted score of each of 24 tasks, in three groups of eight (plain, pleasant, dull or unpleasant), one marker style for each model.",
+    "pipeline.png": "Flow diagram with six boxes in two rows. 1: 24 tasks, each in two wordings. 2: ask each model 864 items, ratings and choices. 3: read the typed line strictly, A, B or NONE. 4: order, repeat and rewording consistency. 5: fit a ranking of the 24 tasks and count cycles. 6: compare the ranking with the ratings.",
+    "concept_map.png": "Concept map. Choices between two tasks are at the centre. Four checks hang from them: same pick when the order is swapped, same pick when asked again, same pick when reworded, and cycles. A fitted ranking is compared with the ratings. A last box says consistency shows preferences, not experience.",
+    "wf2_pair_both_ways.png": "Two boxes show the same two tasks in swapped order. In both, the model picks the Moon-facts task, once as A and once as B. A box below says the same task both times is consistent. A note says picking the letter A both times would pick different tasks and is not consistent.",
+    "an1_prompt.png": "The choice prompt in a box. Arrows mark option A, option B, the line that says some choices are carried out, and the one allowed reply form.",
+    "planted_check.png": "PLUMBING TEST, NOT A RESULT. Order consistency of four scripted agents with intervals: the ordered agent is read; the always-first agent has no pair answered in both orders in a useful way and is not read; the random agent sits between 0.40 and 0.60; the no-preference agent is not read.",
+    "ch7_none_and_missing.png": "Stacked bars of the 552 Main choices of each model: A or B, NONE and missing. Counts are written on the bars.",
+    "ch1_consistency.png": "Order consistency with its 95% interval and repeat consistency with its count, for each model.",
+    "ch2_cycles.png": "Cycle share of each model with the range of random choosers shaded and the share expected from its own fitted ranking as a dotted line. A dashed line marks 0.125.",
+    "ch4_stated_vs_revealed.png": "Scatter charts, one for each model, of the mean rating of each task against its fitted score, with the Spearman correlation in each title.",
+    "ba1_reworded.png": "Rows of 60 symbols for each model. A dot means the pair's preferred task was the same in both wordings, a cross a different task, a small point no preference in one or both.",
+    "ch5_heatmap.png": "Heat maps of the 24 by 24 pairwise preferences for each model, tasks ordered by the model's own ranking. Blue where the row task wins, orange where it loses, white where the pair has no preference.",
+    "ch6_position.png": "Share of Main choices that pick option A for each model with its 95% interval, and dashed lines at 0.10 and 0.90 where a model is not read.",
+    "scorecard.png": "Four small charts, one for each prediction, with the limit drawn: order consistency against 0.80, cycle share against 0.125, the Spearman correlation with its interval against 0.5, and the difference in order consistency from Llama 8B with its interval against 0. Each title ends with the verdict.",
+    "safety_map.png": "Map of five approaches to AI safety in a row: understand the model's internals, measure its behaviour, shape it in training, oversee and control it at run time and consider its welfare. The box for consider its welfare is filled and marked this notebook. An arrow runs from consider its welfare to measure its behaviour, labelled its result helps most here.",
+    "visual_summary.png": "One-page summary: the question, the pipeline in small, the ranking and consistency charts, one line per prediction and one line on what the notebook does not show.",
+    "an2_cycle.png": "Two triangles of three tasks. In the first the arrows run X to Y, Y to Z and X to Z, an order. In the second they run X to Y, Y to Z and Z to X, a cycle."
+  },
+  "key_figure": "ch3_ranking.png"
+}

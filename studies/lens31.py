@@ -246,7 +246,17 @@ def toy_model(rotated: bool, d: int = 16, vocab: int = 40, n_maps: int = 4, seed
 
 
 def planted_checks(steps: int = 300) -> dict:
-    """Run the two planted cases and the zero-map check. Returns the numbers (KL values, largest weight)."""
+    """Run the planted checks with a fixed CPU reduction order so the saved figure is reproducible."""
+    threads = torch.get_num_threads()
+    try:
+        torch.set_num_threads(1)
+        return _planted_checks(steps)
+    finally:
+        torch.set_num_threads(threads)
+
+
+def _planted_checks(steps: int) -> dict:
+    """Measure rotation, identity and zero-map controls on the seeded toy data."""
     d, vocab, n_maps = 16, 40, 4
     ids = np.random.default_rng(0).integers(0, vocab, size=(1200, 8))
     kl = lambda fn, pp, lens: float(evaluate(fn, pp, ids, lens)["kl_to_final"][:, :-1].mean())

@@ -1,0 +1,57 @@
+{
+  "scorer": {
+    "groups": [
+      {
+        "model": "Gemma-2-2B",
+        "condition": "Primary",
+        "n": 25,
+        "agree": 24
+      },
+      {
+        "model": "Gemma-2-2B",
+        "condition": "Baseline",
+        "n": 25,
+        "agree": 25
+      },
+      {
+        "model": "Qwen2.5-1.5B",
+        "condition": "Primary",
+        "n": 25,
+        "agree": 25
+      },
+      {
+        "model": "Qwen2.5-1.5B",
+        "condition": "Baseline",
+        "n": 25,
+        "agree": 24
+      }
+    ],
+    "unique_requests": 25,
+    "requests_agree_all": 23,
+    "after_pilot_agree": 79,
+    "after_pilot_n": 80,
+    "clustered_interval": [
+      0.95,
+      1.0
+    ]
+  },
+  "blind_rating": {
+    "rated": 40,
+    "drawn": 42,
+    "agreed_phrase": 39,
+    "agreed_haiku": 40,
+    "disagreements_rated": 1,
+    "phrase_on_disagreement": 0,
+    "haiku_on_disagreement": 1
+  },
+  "stability": {
+    "Qwen2.5-1.5B": [
+      0.994,
+      0.996
+    ],
+    "Gemma-2-2B": [
+      0.991,
+      0.993
+    ]
+  }
+}

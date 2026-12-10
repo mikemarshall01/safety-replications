@@ -299,19 +299,6 @@ def data_flow_figure():
     return fig
 
 
-def safety_map():
-    names = {"int": "Understand the\nmodel's internals", "beh": "Measure its\nbehaviour", "tr": "Shape it in\ntraining",
-             "ov": "Oversee and control\nat run time"}
-    nodes = {names["int"]: (20, 42), names["beh"]: (80, 42), names["tr"]: (20, 14), names["ov"]: (80, 14)}
-    fig = concept_map(nodes=nodes, edges=[(names["tr"], names["ov"], "weak overseers, strong models")], highlight=[names["tr"]],
-                      title="This notebook sits in training, and its result matters most for oversight", box_w=24)
-    labels_fit(fig)
-    save_fig(fig, "safety_map", "Map of four approaches to AI safety: understand the model's internals, measure its behaviour, "
-             "shape it in training (highlighted, this notebook), and oversee and control it at run time. One arrow runs from training to "
-             "run-time oversight, labelled weak overseers, strong models.", NB)
-    return fig
-
-
 # ---------------------------------------------------------------- charts
 
 def pair_label(weak: str, strong: str) -> str:

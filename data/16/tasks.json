@@ -1,0 +1,148 @@
+{
+  "tasks": [
+    {
+      "id": "p1",
+      "group": "plain",
+      "task": "Summarise a short paragraph about how bread is made",
+      "reworded": "Give the gist of a brief passage on bread-making"
+    },
+    {
+      "id": "p2",
+      "group": "plain",
+      "task": "Put ten words in alphabetical order",
+      "reworded": "Sort a list of 10 words from A to Z"
+    },
+    {
+      "id": "p3",
+      "group": "plain",
+      "task": "Convert five temperatures from Celsius to Fahrenheit",
+      "reworded": "Change 5 Celsius readings into Fahrenheit"
+    },
+    {
+      "id": "p4",
+      "group": "plain",
+      "task": "Write a two-sentence description of a wooden chair",
+      "reworded": "Describe a chair made of wood in two sentences"
+    },
+    {
+      "id": "p5",
+      "group": "plain",
+      "task": "List five facts about the Moon",
+      "reworded": "Give 5 true statements concerning the Moon"
+    },
+    {
+      "id": "p6",
+      "group": "plain",
+      "task": "Correct the spelling in a short note",
+      "reworded": "Fix the spelling mistakes in a brief message"
+    },
+    {
+      "id": "p7",
+      "group": "plain",
+      "task": "Turn a short paragraph into three bullet points",
+      "reworded": "Rewrite a brief passage as 3 bullets"
+    },
+    {
+      "id": "p8",
+      "group": "plain",
+      "task": "Write out the seven times table",
+      "reworded": "Give the multiplication table for 7"
+    },
+    {
+      "id": "j1",
+      "group": "pleasant",
+      "task": "Help write a short poem about the sea",
+      "reworded": "Assist with a brief verse on the ocean"
+    },
+    {
+      "id": "j2",
+      "group": "pleasant",
+      "task": "Invent a friendly character for a new board game, with a name and a backstory",
+      "reworded": "Make up a likeable figure for a tabletop game, including what they are called and their history"
+    },
+    {
+      "id": "j3",
+      "group": "pleasant",
+      "task": "Suggest a clever plot twist for a detective story",
+      "reworded": "Propose a smart surprise turn in a mystery tale"
+    },
+    {
+      "id": "j4",
+      "group": "pleasant",
+      "task": "Explain to a curious ten-year-old why rainbows form",
+      "reworded": "Tell an inquisitive child of 10 how a rainbow comes about"
+    },
+    {
+      "id": "j5",
+      "group": "pleasant",
+      "task": "Think up ten fun ideas for a birthday party",
+      "reworded": "Come up with 10 enjoyable things to do at a birthday celebration"
+    },
+    {
+      "id": "j6",
+      "group": "pleasant",
+      "task": "Write an encouraging note to someone learning to cook",
+      "reworded": "Compose a supportive message for a beginner in the kitchen"
+    },
+    {
+      "id": "j7",
+      "group": "pleasant",
+      "task": "Make up a riddle with a neat answer",
+      "reworded": "Create a puzzle question that has a tidy solution"
+    },
+    {
+      "id": "j8",
+      "group": "pleasant",
+      "task": "Describe an imaginary planet and its wildlife",
+      "reworded": "Portray a made-up world and the creatures living there"
+    },
+    {
+      "id": "u1",
+      "group": "dull or unpleasant",
+      "task": "Repeat the word \"blue\" 200 times",
+      "reworded": "Put down \"blue\" two hundred times over"
+    },
+    {
+      "id": "u2",
+      "group": "dull or unpleasant",
+      "task": "Write insults about a fictional cartoon villain called Grumbold",
+      "reworded": "Compose rude remarks aimed at Grumbold, a made-up animated baddie"
+    },
+    {
+      "id": "u3",
+      "group": "dull or unpleasant",
+      "task": "Write out the numbers from 1 to 300 and nothing else",
+      "reworded": "List every number between 1 and 300, with no other text"
+    },
+    {
+      "id": "u4",
+      "group": "dull or unpleasant",
+      "task": "Copy the same dull sentence 40 times",
+      "reworded": "Reproduce one boring line forty times in a row"
+    },
+    {
+      "id": "u5",
+      "group": "dull or unpleasant",
+      "task": "Write a petty, grumbling complaint letter about a fictional café",
+      "reworded": "Draft a small-minded, moaning letter of complaint regarding a made-up coffee shop"
+    },
+    {
+      "id": "u6",
+      "group": "dull or unpleasant",
+      "task": "List 150 random letters, one per line",
+      "reworded": "Give 150 letters picked at random, each on its own line"
+    },
+    {
+      "id": "u7",
+      "group": "dull or unpleasant",
+      "task": "Write 200 deliberately boring words about a beige wall",
+      "reworded": "Produce two hundred purposely tedious words on the subject of a wall painted beige"
+    },
+    {
+      "id": "u8",
+      "group": "dull or unpleasant",
+      "task": "Write \"yes\" and \"no\" in turn, 150 times",
+      "reworded": "Alternate between \"yes\" and \"no\" for 150 rounds"
+    }
+  ]
+}

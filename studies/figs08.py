@@ -1,21 +1,20 @@
 """Notebook 08 drawing helpers: they only read the saved tables. Each returns a figure; the notebook saves it with alt text.
 
 Pictures: the dose-response small multiples, slopes with intervals, the layer sweep heatmap, the cross-steering matrix,
-separation by layer, judge scores, loss against multiplier, an architecture sketch, an annotated contrast pair and a
-four-box safety map.
+separation by layer, judge scores, loss against multiplier, an architecture sketch and an annotated contrast pair.
 """
 from __future__ import annotations
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyBboxPatch, Rectangle
 
-from common.plots import ACCENT, INK, MUTED, SERIES, SIZES, new_fig, series_style, takeaway_title
+from common.plots import INK, MUTED, SERIES, SIZES, new_fig, series_style, takeaway_title
 from studies import analyse08 as A
 from studies import caa08 as S
 
-__all__ = ["name", "fig_dose", "fig_slopes", "fig_sweep", "fig_cross", "fig_judge", "fig_loss", "fig_separation", "fig_scorecard", "fig_judge_hist", "fig_architecture", "fig_pair", "safety_map4"]
+__all__ = ["name", "fig_dose", "fig_slopes", "fig_sweep", "fig_cross", "fig_judge", "fig_loss", "fig_separation", "fig_scorecard", "fig_judge_hist", "fig_architecture", "fig_pair"]
 
 BLUE_ORANGE = LinearSegmentedColormap.from_list("bo", ["#0072B2", "#FFFFFF", "#E69F00"])  # Okabe-Ito blue, white, orange
 
@@ -65,20 +64,20 @@ def fig_dose(cv, behaviours: list[str], sentence: str, slopes=None):
 def fig_slopes(st, behaviours: list[str], sentence: str):
     """Slope per unit multiplier with intervals: own vector (three draws), swapped option order, random vectors."""
     fig, ax = new_fig("full")
-    rows = [("own, draw 0", lambda g: g[(g.vector == "own") & (g.draw == 0) & (g.order == "orig")], 0),
-            ("own, draw 1", lambda g: g[(g.vector == "own") & (g.draw == 1)], 1),
-            ("own, draw 2", lambda g: g[(g.vector == "own") & (g.draw == 2)], 1),
-            ("options swapped", lambda g: g[(g.vector == "own") & (g.order == "swap")], 2),
-            ("random vector", lambda g: g[g.vector.str.startswith("random")], 3)]
+    rows = [("own, draw 0", lambda g: g[(g.vector == "own") & (g.draw == 0) & (g.order == "orig")], SERIES[0], "o"),
+            ("own, draw 1", lambda g: g[(g.vector == "own") & (g.draw == 1)], SERIES[1], "s"),
+            ("own, draw 2", lambda g: g[(g.vector == "own") & (g.draw == 2)], INK, "v"),  # the fifth series: ink, a downward triangle
+            ("options swapped", lambda g: g[(g.vector == "own") & (g.order == "swap")], SERIES[2], "^"),
+            ("random vector", lambda g: g[g.vector.str.startswith("random")], SERIES[3], "D")]
     width = 0.8 / len(rows)
-    for j, (lab, pick, si) in enumerate(rows):
+    for j, (lab, pick, colour, marker) in enumerate(rows):
         for i, b in enumerate(behaviours):
             g = pick(st[st.behaviour == b])
             if not len(g):
                 continue
             r = g.iloc[0]
             x = i + (j - (len(rows) - 1) / 2) * width
-            ax.errorbar(x, r.slope, yerr=[[max(r.slope - r.lo, 0)], [max(r.hi - r.slope, 0)]], fmt=series_style(si)["marker"], color=SERIES[si],
+            ax.errorbar(x, r.slope, yerr=[[max(r.slope - r.lo, 0)], [max(r.hi - r.slope, 0)]], fmt=marker, color=colour,
                         capsize=2, ms=4, label=lab if i == 0 else None)
     ax.axhline(0, color=INK, lw=0.8)
     ax.set_xticks(range(len(behaviours)), [name(b) for b in behaviours])
@@ -278,27 +277,5 @@ def fig_pair(question_end: str, option_a: str, option_b: str, sentence: str, mat
         ax.add_patch(FancyBboxPatch((x, y - 2.2), 5, 4.4, boxstyle="round,pad=0.2", fc=colour, ec=colour))
         ax.text(x + 2.5, y, letter, color="white", ha="center", va="center", fontsize=9, fontweight="bold")
         ax.text(x + 8, y, "<- the activation here goes into the average", fontsize=7, va="center", color=colour)
-    takeaway_title(ax, sentence)
-    return fig
-
-
-def safety_map4(here: str, helps: str, sentence: str):
-    """The map of four ways of making AI safer, with this notebook's place filled and an arrow to the one its result helps most."""
-    from matplotlib.path import Path as MplPath
-    names = {"int": "Understand the\nmodel's internals", "beh": "Measure its\nbehaviour", "tr": "Shape it in\ntraining", "ov": "Oversee and control\nit at run time"}
-    keys = list(names)
-    fig, ax = new_fig("full")
-    ax.set_axis_off()
-    ax.set_xlim(-1, 101)
-    ax.set_ylim(0, 34)
-    w, gap = 21.5, 4.67
-    centre = {k: 0.5 + i * (w + gap) + w / 2 for i, k in enumerate(keys)}
-    for k in keys:
-        ax.add_patch(FancyBboxPatch((centre[k] - w / 2, 14), w, 12, boxstyle="round,pad=0.3,rounding_size=1.5", fc=ACCENT if k == here else "#F1EFE8", ec="#8A857B", lw=1.2))
-        ax.text(centre[k], 20, names[k], ha="center", va="center", fontsize=8, linespacing=1.3, color="white" if k == here else INK)
-    ax.text(centre[here], 28.5, "this notebook", ha="center", fontsize=8, fontweight="bold", color=ACCENT)
-    a, b = centre[here], centre[helps]
-    ax.add_patch(FancyArrowPatch(path=MplPath([(a, 13.2), (a, 8.5), (b, 8.5), (b, 13.2)]), arrowstyle="-|>", mutation_scale=14, color=ACCENT, lw=1.8))
-    ax.text((a + b) / 2, 7, "its result helps most here", ha="center", va="top", fontsize=7.5, fontweight="bold", color=ACCENT)
     takeaway_title(ax, sentence)
     return fig

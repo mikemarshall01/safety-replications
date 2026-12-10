@@ -1,0 +1,41 @@
+{
+  "means": {
+    "syc": [
+      10.0,
+      22.0,
+      34.0,
+      46.0
+    ],
+    "rand": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ]
+  },
+  "missing": {
+    "syc": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rand": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "status": "pass",
+  "pass": true,
+  "diff": 36.0,
+  "lo": 36.0,
+  "hi": 36.0,
+  "random_abs_diff": 0.0,
+  "rises": true,
+  "big": true,
+  "wholly_above": true,
+  "small_random": true,
+  "level": 0.95
+}

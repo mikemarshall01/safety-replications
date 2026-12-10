@@ -1,5 +1,5 @@
-"""Diagram helpers for notebook 09 that common/plots.py does not have: the autoencoder picture, the layer sketch,
-shaded tokens and the safety map. Each takes its labels from the notebook so a reader can check the picture against the code."""
+"""Diagram helpers for notebook 09 that common/plots.py does not have: the autoencoder picture, the layer sketch
+and shaded tokens. Each takes its labels from the notebook so a reader can check the picture against the code."""
 from __future__ import annotations
 
 import numpy as np
@@ -97,17 +97,3 @@ def shaded_tokens(ax, tokens: list[str], acts: list[float], vmax: float, y: floa
                     color="#8A5A00", fontweight="bold")
         x += w
     return y - line_h * 1.6
-
-
-def safety_map(here: str, helps: str, areas: dict[str, tuple[float, float]], note: str):
-    """The fixed map of safety approaches, with this notebook marked and one arrow to the approach it helps most."""
-    fig, ax = new_fig("full")
-    ax.set_axis_off()
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 50)
-    for name, (x, y) in areas.items():
-        _box(ax, x - 12, y - 4.5, 24, 9, name, face=ACCENT if name == here else "#F1EFE8", fg="white" if name == here else INK)
-    (x0, y0), (x1, y1) = areas[here], areas[helps]
-    _arrow(ax, (x0 + (x1 - x0) * 0.25, y0 + (y1 - y0) * 0.25), (x0 + (x1 - x0) * 0.75, y0 + (y1 - y0) * 0.75), "helps")
-    ax.text(50, 2, note, ha="center", fontsize=7, color=MUTED)
-    return fig, ax

@@ -1,6 +1,3 @@
 # Version 1 notebooks
 
-These are the five version 1 notebooks, run at study scale, with the scripts in `_build/` that generated them.
-They are kept here unchanged.
-The tag `v1.0-study-scale` marks the state they were published in.
-Version 2 lives in `src/` and `notebooks/`.
+This archive contains the four earlier study-scale notebooks on forecasting, behavioural evaluation, model training and model internals. Their build scripts are in `_build/`. The current series is in `notebooks/`, with source in `src/`.

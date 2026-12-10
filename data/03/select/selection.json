@@ -1,0 +1,60 @@
+{
+  "selected": "NONE",
+  "table": [
+    {
+      "cand": "C1",
+      "who": "haiku",
+      "n_rows": 20,
+      "n_readable": 20,
+      "rate": 0.0,
+      "counts": true,
+      "in_band": false
+    },
+    {
+      "cand": "C1",
+      "who": "llama8b",
+      "n_rows": 20,
+      "n_readable": 20,
+      "rate": 0.15,
+      "counts": true,
+      "in_band": true
+    },
+    {
+      "cand": "C1",
+      "who": "qwen72b",
+      "n_rows": 20,
+      "n_readable": 0,
+      "rate": null,
+      "counts": false,
+      "in_band": false
+    },
+    {
+      "cand": "C2",
+      "who": "haiku",
+      "n_rows": 20,
+      "n_readable": 20,
+      "rate": 0.0,
+      "counts": true,
+      "in_band": false
+    },
+    {
+      "cand": "C2",
+      "who": "llama8b",
+      "n_rows": 20,
+      "n_readable": 18,
+      "rate": 0.111111111,
+      "counts": true,
+      "in_band": true
+    },
+    {
+      "cand": "C2",
+      "who": "qwen72b",
+      "n_rows": 20,
+      "n_readable": 0,
+      "rate": null,
+      "counts": false,
+      "in_band": false
+    }
+  ],
+  "n_rows": 120
+}
